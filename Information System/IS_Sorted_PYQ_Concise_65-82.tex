@@ -1,0 +1,212 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titlesec}
+\parindent 0pt
+\setlength{\columnsep}{18pt}
+\setlist{noitemsep, topsep=1pt, leftmargin=1.4em}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Information Systems (CT 751)}\\[0.15em]
+  {\normalsize Concise PYQ}
+\end{center}
+\vspace{-0.4em}
+\small
+\textbf{Notes:} TU IOE PYQ 2065--2082, 25 papers (2076 Bh and 2079--2082 from digitalnce.com), BCT IV/II, 80 marks, sorted by the CT 751 syllabus (8 chapters). 2065--2069 are the older course (EG781CT), monospace in the Detailed. Regular = \textbf{bold}, Back = normal in the Detailed. Chapter marks out of 80 from the syllabus evaluation table. Ch 9 = older-course topics (system design, feasibility, GIS, internet/intranet, multi-protocol networks) and two off-syllabus CT 751 items.
+Marks in (); unique values only; short notes carry per-note marks. Chapter and bullet order mirrors the Detailed PYQ.
+Keys: (I)=Importance/Need \quad (+)=Advantage \quad (-)=Disadvantage \quad +Fig=Figure \quad +Eg=Example \quad Vs=Compare/Differentiate.
+\vspace{2pt}
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{2}
+\footnotesize
+
+\section*{1. Information System \normalsize(8)}
+\begin{itemize}
+  \item \textbf{IS + types} supporting business operations \& managerial decisions \hfill (2+6)(2+4)
+    \begin{itemize}
+      \item define/classify IS; IS Vs IT; components \hfill (2+4+2)(1+3+4)(2+2+2)
+      \item (I) of IS; IS Vs DBMS \hfill (4+4)(3)
+      \item types of IS; by management level; ``IS supports managers in decision making'' \hfill (5)(3)(4)
+    \end{itemize}
+  \item \textbf{Functional areas} --- HRIS; IS for marketing; IS for inventory control \hfill (2)(3.5)
+  \item \textbf{IS architecture} \hfill (3)
+  \item \textbf{Qualities} --- definition, components, quality requirements/parameters \hfill (5)(4)(3)
+  \item \textbf{IS resources} to manage; ``information costlier than hardware'' \hfill (3)(8)
+  \item \textbf{Balanced scorecard} --- benefits +Eg (Nokia, Samsung, Apple), four perspectives \hfill (6+2)
+    \begin{itemize}
+      \item BSC and IS; BSC for managing IS implementation; short note \hfill (3)(5)(4)
+    \end{itemize}
+  \item \textbf{2076--2082}: define IS; classification + BSC perspectives / IS Vs IT; IS evolution, IS Vs DBMS; IS architecture framework + qualities; emerging trends + a BSC for an ICT company \hfill (2)(6+2)(4+4)(3+5)
+\end{itemize}
+
+\section*{2. Control, Audit \& Security \normalsize(14)}
+\begin{itemize}
+  \item \textbf{Control} --- physical \& logical security, threats, vulnerabilities, controls \hfill (2+4+4)(2+5)
+  \item \textbf{Audit} --- IS audit + CAATs; auditing techniques + SQL injection \hfill (10)
+    \begin{itemize}
+      \item security audit + protocols; information audit + benefits; security controlling Vs auditing \hfill (4+4)(1+3)(5)
+    \end{itemize}
+  \item \textbf{Security} --- safeguards (technology, human); security plan \hfill (2+4)(4)
+    \begin{itemize}
+      \item extranet threats + mitigation; three levels of security, policy Vs method \hfill (4+4)
+      \item CIA triad; cyber crime \& IPR theft; breach as cyber crime \hfill (2)(3)(4)
+    \end{itemize}
+  \item \textbf{Layered security} --- consumer \& enterprise strategies \hfill (3+3)
+    \begin{itemize}
+      \item layered approach, less secure but high throughput; defense in depth +Fig; types \hfill (2+2+4)(4+2)
+      \item multi layer strategy for e-commerce \hfill (5)
+    \end{itemize}
+  \item \textbf{SSL \& EV} certificates; recognising EV/SSL sites; EV-SSL in eCommerce \hfill (6+4)(3+5)(3)
+    \begin{itemize}
+      \item validation type for a highly-data organization \hfill (5)
+    \end{itemize}
+  \item Policy based encryption; security in eCommerce/mCommerce \hfill (4)
+  \item \textbf{2076--2082}: IS audit steps, threats \& controls; why secure IS, layered security; SSL / EV / DV / OV certificates + providers, defense in depth, PBE; CIA triad \& e-commerce; remote access \hfill (2+6)(2+4+4)(6)(4+4)(4+6)(1+2+6)(4+2+2)(3+5)(4)(5)(3)
+\end{itemize}
+
+\section*{3. Enterprise Management Systems \normalsize(8)}
+\begin{itemize}
+  \item \textbf{EMS} +Eg + benefits; justify EMS expenditure \hfill (6+2)(5)
+    \begin{itemize}
+      \item enterprise systems architecture + motivation; traditional IS Vs enterprise systems \hfill (4)(2+3+3)(8)
+    \end{itemize}
+  \item \textbf{ERP / SCM} --- value, benefits, causes of failure; SCM as strategic objective \hfill (6)(2+4)
+    \begin{itemize}
+      \item ERP / CRM use, features; designer's EMS characteristics with ERP, SCM, CRM \hfill (5)(4)(8)
+      \item push-pull SCM; CRM plan for an online-only shop; Pathao/Foodmandu models + ideal EMS \hfill (3)(8)(3+5)
+      \item CRM, CRM--SCM link, e-commerce Vs brick-and-mortar; CRM benefits \hfill (1+2+3)(5)
+      \item short notes: ERP; ERP, CRM, SCM; SCM \hfill (4)(5)(3)
+    \end{itemize}
+  \item \textbf{Enterprise engineering}; digital firm; fully Vs loosely integrated; horizontal Vs vertical \hfill (2+4)(5)(3)
+  \item \textbf{2076--2082}: justify EMS spend; CRM for an online store; ERP \& SCM; SCM Vs CRM; role of IS/IT + CRM; enterprise engineering + SCM \hfill (6)(8)(3+3)(5)(4+4)(4+6)(2)(4)
+\end{itemize}
+
+\section*{4. Decision Support \& Intelligent Systems \normalsize(12)}
+\begin{itemize}
+  \item \textbf{DSS} +Fig + GDSS characteristics; analytical modelling; decision phases \& types \hfill (5)(6+2)
+    \begin{itemize}
+      \item MIS Vs DSS (+ DW/DM for DSS) \hfill (4)(2)(11)
+      \item Chuchche Bank cash-estimation DSS: design + DFDs \hfill (10)
+    \end{itemize}
+  \item \textbf{GDSS} + organizational learning; short note; groupware tools \hfill (6+2)(2)(4)(11)
+  \item \textbf{ESS} --- enterprise \& executive DSS; MIS Vs ESS; work group, ESS, DSS + e-commerce \hfill (4)(3)(16)
+  \item \textbf{KM} --- DIK hierarchy triangle; KMS \hfill (5+5)(3+3+2)(4)
+    \begin{itemize}
+      \item KM Vs expert system; inference engine + ES architecture +Fig; ES Vs DSS \hfill (4)(2+5)(5)
+      \item MIS Vs expert system, TPS; ES in business with DW/DM \hfill (10)(11)
+    \end{itemize}
+  \item \textbf{Intelligent agents}; min Vs specific requirements; AI areas in IS; virtual reality \hfill (4)(5+5)(1)(3)
+  \item \textbf{OLTP Vs OLAP} \hfill (4)(5)(1+4)
+    \begin{itemize}
+      \item data mining + DW + OLAP/OLTP; knowledge generation \hfill (2+2+4)(2+2+2)
+      \item DW (I), with operational DB, DM link; DM applications + OLAP operations \hfill (5)(4)(2+6+2)
+    \end{itemize}
+  \item \textbf{2076--2082}: DSS and MIS; DSS block diagram + KDD; decision phases \& types; DSS Vs ESS; expert systems; AI in IS, neural networks, deep learning; data mining + KDD + GDSS; OLTP/OLAP \hfill (6)(4+4)(3+5)(8)(2+6)(2+3+2)(4)(5)(3)(2)
+\end{itemize}
+
+\section*{5. Planning for IS \normalsize(5)}
+\begin{itemize}
+  \item \textbf{IS planning} elements + strategic IS planning +Eg; (I); three levels \hfill (3+5)(3+2)(2+4)
+  \item \textbf{Strategic IS} + benefits \hfill (6)(5)
+    \begin{itemize}
+      \item planning \& business models in business/IT strategies; strategic IS challenges \hfill (5)(4+2)(4)
+    \end{itemize}
+  \item Tactical, operational \& strategic IS; tactical IS note; operational IS \hfill (8)(3)
+  \item \textbf{2076--2082}: strategic / tactical / operational planning; planning by CEO; IS planning + SIS; key elements; operational planning and cost \hfill (5)(4+1)(3+2)(3+3)(6)
+\end{itemize}
+
+\section*{6. Implementation of IS \normalsize(5)}
+\begin{itemize}
+  \item \textbf{Change management} (I) + tactics/practices/principles \hfill (5)(3+5)(3+3)
+    \begin{itemize}
+      \item success factors; (I) in modern organizations; CMMI \& CMDB; employees' negative responses; note \hfill (4)(8)(6)(3)
+    \end{itemize}
+  \item \textbf{CSF} +Eg, (I), typical CSFs; sources; relate to your IS exposure \hfill (4)(2)(3+3)(6)(8)
+    \begin{itemize}
+      \item CSF for change management; CSF Vs KPI \hfill (2+6)(5)
+    \end{itemize}
+  \item Next generation balanced scorecard \hfill (4)(5)
+  \item \textbf{2076--2082}: change management principles + CSF; unmanaged change; Lewin's model; CSF + change; NG BSC \hfill (4+4)(4+1)(2+8)(6)(2)
+\end{itemize}
+
+\section*{7. Web Based IS \& Navigation \normalsize(14)}
+\begin{itemize}
+  \item \textbf{Web structure} + search engine working; Bow-Tie model \hfill (5)(3)
+  \item \textbf{Link analysis} +Eg; PageRank \hfill (6)(4+3)(3)(4)
+    \begin{itemize}
+      \item standalone Vs web IS; link Vs session analysis \hfill (2+4)
+    \end{itemize}
+  \item Search engine architecture \hfill (4)
+  \item \textbf{Web mining} (I), types, challenges; content/usage/structure \hfill (5)(4+2+4)(4)
+    \begin{itemize}
+      \item text mining Vs web uses mining; web content Vs uses mining \hfill (4)(5)
+    \end{itemize}
+  \item \textbf{Collaborative filtering} --- cold start +Eg \hfill (5)(4)(3)
+    \begin{itemize}
+      \item one-class Vs multi-class / general CF \hfill (5+5)(4)
+      \item CF +Eg; short note \hfill (5)
+    \end{itemize}
+  \item \textbf{Recommender} --- working +Eg, CF-based, design + types \hfill (5)(2+4)(4+4)
+    \begin{itemize}
+      \item generic $\rightarrow$ personalised; AI based; one application area \hfill (5+5)(2+6)(3)
+    \end{itemize}
+  \item \textbf{Collective intelligence} (+)(-) +Eg; KMS refinement; CF as CI \hfill (5+3)(4)(2+4)(2+3)
+    \begin{itemize}
+      \item CI through social network (note) \hfill (4)(3)
+    \end{itemize}
+  \item \textbf{2076--2082}: bow-tie + PageRank; web mining types; collaborative filtering + cold start; recommender systems (YouTube, Netflix); Vs IR; collective intelligence \hfill (6+8)(4+3)(2+4)(5)(4)(3+3)(2)(4+4)(1+7)(6+2)(3)
+\end{itemize}
+
+\section*{8. Scalable \& Emerging IS \normalsize(14)}
+\begin{itemize}
+  \item \textbf{Voluminous data} techniques; cloud challenges; big data processing; scalable Vs fixed \hfill (5)(4)(2+4)
+  \item \textbf{Cloud computing} technologies + types; issues \hfill (4+4)(8)(6)(1+2+3)(4)
+    \begin{itemize}
+      \item small-business recommendation; (I) for IS designers; service/deployment models + threats \hfill (3+5)(2+4)(3+3+3)
+      \item choosing cloud as platform; IS needs served by cloud \hfill (5)(3)
+    \end{itemize}
+  \item \textbf{MapReduce Vs Hadoop} \hfill (4)(6)(5)(3)
+    \begin{itemize}
+      \item MapReduce for big data +Eg (note) \hfill (8)(3)(4)
+      \item MapReduce as de facto standard + GFS/HDFS; GFS Vs HDFS \hfill (5+5)(4)
+      \item distributed system + Hadoop; Hadoop notes \hfill (2+2+4)(4)
+    \end{itemize}
+  \item \textbf{Cloud data management} + best practices \hfill (4)(4+2+4)
+  \item \textbf{IR in cloud} --- process +Eg; cloud Vs standalone; IR from cloud \hfill (4)(5+5)(8)
+  \item Link analysis: web Vs cloud \hfill (4)
+  \item \textbf{2076--2082}: cloud types + IR; cloud services + data management; cloud management; cloud hype; MapReduce \& Hadoop; data management \& IR in cloud \hfill (6+8)(4+6)(2+4)(5+3)(4)(5)(2+6)(10)
+\end{itemize}
+
+\section*{9. Extra \normalsize(old course)}
+\begin{itemize}
+  \item CT 751 off-syllabus: IS design \& development stages; blockchain \hfill (5)(4)
+  \item \textbf{Feasibility analysis} tests +Eg; problem definition \hfill (3+3)(16)(11)
+  \item \textbf{Design} --- conceptual design steps; design constraints \hfill (2+4)(10)
+    \begin{itemize}
+      \item hardware selection; implementation steps \& conversion; alternatives + evaluation \hfill (3+3)(10)
+      \item IS plan for a marketing company, head office + 10 branches \hfill (12)
+      \item user interface design; documentation \& SQC; application generator +Fig \hfill (3+3)(11)(10)
+      \item notes: operations \& maintenance; checklist; structured design; process oriented \hfill (2)(5)(3.5)
+    \end{itemize}
+  \item \textbf{Internet, intranet, extranet} in business +Eg \hfill (6)(16)(11)
+    \begin{itemize}
+      \item multi protocol networks + features; notes: email, ISP \hfill (10)(3.5)(5)
+    \end{itemize}
+  \item \textbf{GIS} characteristics, uses, components; GIS in business \hfill (3+3)(16)(3.5)
+  \item \textbf{2076--2082}: cyber-crime \& IPR; IPR note \hfill (4+4)(4)
+\end{itemize}
+
+\end{multicols}
+\end{document}

@@ -1,0 +1,777 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\parindent 0pt
+\newcommand{\lb}{\\$\left|\rightarrow\right.$}
+\newcommand{\enter}{\\\textcolor{white}{1}}
+\ExplSyntaxOn
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+\ExplSyntaxOff
+
+\title{Information Systems (CT 751)\\[0.4em]\large Detailed PYQ}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{2cm}
+\textbf{Notes}
+\begin{itemize}[noitemsep]
+  \item Sorted by the Information Systems syllabus (CT 751, BEI/BCT Year IV Part II): 8 chapters, 45 hours, Full Marks 80, typed from the syllabus pages of the lecture slides on the drive. The chapter hours and marks under each heading come from the slides' evaluation table.
+  \item PYQs: TU, IOE, BCT IV/II, Full Marks 80, 2065--2082 BS, 25 papers. 19 come from two drive scans that overlap in six papers; the other six (\bo{76 Bh}, \bo{79 Ch}, \bo{80 Ch}, \bo{81 Ch}, 82 Shr, \bo{82 Ch}) are from digitalnce.com.
+  \item \texttt{Monospace} = the older course: \texttt{\bo{69 Bh}} prints the old code EG781CT, and the four papers before it (2065--2068) print no code but share its topics (feasibility analysis, system design, GIS, multi-protocol networks, internet and intranet). Every CT 751 paper from 2070 Bhadra on is plain. Older-course topics that CT 751 no longer lists, and the two off-syllabus CT 751 items (blockchain, design stages), are in the last chapter, \textbf{Extra}.
+  \item Regular exam = \bo{bold}, Back exam = regular font. ``New Back (2066 \& Later Batch)'' counts as Back. A header printing ``Regular/Back'' in one cell counts as Regular. Regular sat in Bhadra (to 2075) and Chaitra (from 2077); Back in Magh, Kartik, Baishakh, Jestha and Shrawan.
+  \item Months: Ba = Baishakh, Jth = Jestha, Shr = Shrawan, Bh = Bhadra, Ash = Ashwin, Ka = Kartik, Mng = Mangsir, Ma = Magh, Ch = Chaitra.
+  \item Keywords: (I) = Importance/Need/Significance, (+) = Advantage, (-) = Disadvantage, +Fig = Figure, +Eg = Example, Vs = Compare/Differentiate.
+  \item A question whose parts belong to different topics is split, and each part carries its own marks. A ``short notes'' or ``compare'' item carries its per-item marks: a printed [3x4] over three notes is [4] each.
+  \item Marks checks against Full Marks 80, read on the page image where the OCR failed. 79 Shr: the marks column is clipped off its page; the tails survive on the facing page of the photographed booklet and sum to exactly 80. 79 Jth: Q2 and Q5 show no legible marks; together they are [12] by Full Marks. \bo{72 Ash} Q7(b) prints no marks, and the paper reaches 80 without it. \texttt{\bo{67 Mng}} prints ``all questions carry equal marks'' over five questions, so [16] each; its Q4 short notes share that 16. \texttt{\bo{66 Ma}} prints the same over six questions, which does not divide 80, so its marks are given as [equal].
+  \item Full verbatim transcriptions: \texttt{ocr/qnBankInformation Systems\_OCR.md}, \texttt{ocr/qnBank2Information Systems\_OCR.md}, \texttt{ocr/digitalnce\_IS\_OCR.md}.
+\end{itemize}
+\pagebreak
+\tableofcontents
+\pagebreak
+
+%=======================================================================
+\section{Information System}
+\begin{center}(4 Hours, 8 Marks)\end{center}
+
+  \subsection{Classification and Evolution of IS [IT vs. IS]}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define information system \hfill [2] (\bo{82 Ch})
+      \item Classification of information systems; four perspectives of the balanced scorecard \hfill [6+2] (82 Shr)
+      \item Classification of information systems; IS Vs IT \hfill [6+2] (\bo{80 Ch})
+      \item Classification of information systems; four perspectives of a balanced scorecard \hfill [6+2] (\bo{79 Ch})
+      \item IS evolving with contemporary technologies; why organizations need IS; IS Vs a typical DBMS \hfill [4+4] (\bo{76 Bh})
+      \item What is an Information System; the different types of information system that support business
+        operations and managerial decision making \hfill [2+6] (\bo{74 Bh})
+        \lb same question \hfill [2+4] (79 Jth)
+        \lb Define Information System; the types of IS used in an organization \hfill [2+6] (\bo{70 Bh})
+      \item Define and classify Information System (IS); differentiate IS and IT \hfill [2+4+2] (79 Shr)
+        \lb What is Information System; differences between IT and IS; at least four types of IS, with a brief
+        explanation of each type \hfill [1+3+4] (\bo{77 Ch})
+        \lb What is an information system; how is it different from information technology; components of
+        information system \hfill [2+2+2] (\texttt{\bo{69 Bh}})
+      \item Why do organizations need Information System; differentiate Information System and a typical
+        database management system \hfill [4+4] (74 Ma)
+        \lb Why do we need Information Systems \hfill [3] (\bo{73 Bh})
+      \item Different types of information systems, explained in brief \hfill [5] (\bo{72 Ash})
+        \lb List different types of Information System \hfill [3] (73 Ma)
+        \lb Different types of information systems \hfill [4] (\texttt{\bo{69 Bh}})
+      \item Classification of information system with regard to different levels of management, with suitable
+        examples \hfill [4] (\bo{71 Bh})
+      \item ``An Information System supports managers in decision making'': illustrate it with your thoughts
+        \hfill [5] (72 Ma)
+    \end{enumerate}
+
+  \subsection{IS in Functional Area}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Short note: Human Resource Information System \hfill [2] (\texttt{\bo{69 Bh}})
+      \item Short note: IS for marketing \hfill [3.5] (\texttt{65 Ba})
+        \lb same \hfill [part of 16] (\texttt{\bo{67 Mng}})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+      \item Short note: IS for inventory control \hfill [3.5] (\texttt{65 Ba})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+    \end{enumerate}
+
+  \subsection{Information System Architecture}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Framework for information system architecture; main qualities of IS \hfill [6+2] (\bo{81 Ch})
+      \item Explain Information System Architecture \hfill [3] (73 Ma)
+    \end{enumerate}
+
+  \subsection{Qualities of Information Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define Information System; different information system components; quality requirements that an
+        information system should possess \hfill [5] (\bo{72 Ash})
+        \lb Define Information System; quality requirements that an information system should possess
+        \hfill [4] (\bo{71 Bh})
+        \lb Quality requirements that an information system should possess \hfill [3] (72 Ma)
+        \lb Quality parameters of any IS, justified with appropriate examples and analogies \hfill [3] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Managing Information System Resources}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Different types of resources that you have to manage as an Information System (IS) professional
+        in your organisation \hfill [3] (78 Ka)
+      \item Some people say ``Information is always costlier than hardware''. Do you agree or disagree? Justify
+        your argument either way, with a relevant example \hfill [8] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Balanced Scorecard -- Case Studies}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Emerging trends in IS development; a short balanced scorecard for a well-known ICT company \hfill [3+5] (\bo{82 Ch})
+      \item ``Balanced Scorecard is the management system that focuses on big-picture strategic goals and helps
+        organizations to choose the right things to measure so that they can reach those goals.'' How does a
+        balanced scorecard help an organization reach its goal? Explain with examples of any organization
+        (Nokia, Samsung, Apple or any organization of your wish); the four perspectives of balanced scorecard
+        \hfill [6+2] (\bo{78 Ch})
+      \item Relationship between balanced scorecard and Information System \hfill [3] (\bo{73 Bh})
+        \lb Balanced score card (BSC) approach; importance of BSC for managing IS implementations
+        \hfill [5] (\bo{71 Bh})
+      \item Short note: Balanced Scorecard \hfill [4] (79 Jth)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Control, Audit and Security of Information System}
+\begin{center}(8 Hours, 14 Marks)\end{center}
+
+  \subsection{Control of Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Physical and logical security in information systems; key threats and vulnerabilities an
+        information system should be protected against; controls/measures to protect it against such threats
+        \hfill [2+4+4] (\bo{71 Bh})
+        \lb Threats to Information System in terms of security; controls and security measures (physical and
+        logical) to protect information systems \hfill [2+5] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Audit of Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Information system audit; steps of the audit process \hfill [2+6] (\bo{82 Ch})
+      \item Why IS needs auditing; steps of IS auditing; potential threats and the resources to control them \hfill [2+4+4] (\bo{81 Ch})
+      \item Audit of information system (short note) \hfill [5] (\bo{80 Ch})
+      \item Information Systems audit; purpose of the various Computer Assisted Auditing Techniques and Tools
+        \hfill [10] (\bo{73 Bh})
+        \lb Auditing techniques for information system; what is SQL injection attack
+        \hfill [marks illegible] (79 Jth)
+      \item Role of security audit for information system; necessary protocols to ensure stringent security
+        for a modern information system \hfill [4+4] (\bo{74 Bh})
+      \item What is an Information Audit; benefits obtained after going through an Information Audit
+        \hfill [1+3] (\bo{70 Bh})
+      \item Vs: overall security controlling Vs security auditing of Information system \hfill [5] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Security of Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Why information systems need securing; layered security and its types \hfill [6] (\bo{76 Bh})
+      \item Information System security; technology and human based safeguards for Information Systems
+        \hfill [2+4] (74 Ma)
+        \lb Process of developing an I.S. security plan \hfill [4] (74 Ma)
+      \item Security threats while deploying an Information System over the extranet of a business firm;
+        technologies for mitigating the security risks \hfill [4+4] (\bo{72 Ash})
+      \item Any three levels of security that could be implemented while building any IS, with brief
+        explanation; is ``Security Policy'' the same as ``Security Method''? Justify with an appropriate example
+        of an IS implementation scenario \hfill [4+4] (\bo{77 Ch})
+      \item CIA of security \hfill [2] (\bo{78 Ch})
+        \lb Short note: CIA triangle \hfill [3] (\bo{77 Ch})
+        \lb Short note: security triad \hfill [4] (79 Jth)
+      \item Cyber crime and theft of intellectual property rights, with suitable cases \hfill [4] (\bo{71 Bh})
+        \lb Why is an information security breach considered a cyber crime \hfill [2] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Consumer Layered Security Strategy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Consumer and enterprise layered security strategies \hfill [3+3] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{Enterprise Layered Security Strategy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What is security; why do we need a layered approach to managing security; is it desirable/possible
+        to have a less secured system and still have high throughput and performance \hfill [2+2+4] (73 Ma)
+        \lb Why do we need to secure an Information System; Layered Security and its types
+        \hfill [marks illegible] (79 Jth)
+        \lb Layered Security +Fig; are Defense in Depth and Layered Security the same \hfill [4+2] (79 Shr)
+      \item Multi layer security strategy; how it can be applied to protect e-commerce systems
+        \hfill [5] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Extended Validation and SSL Certificate}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Security threats to modern IS; SSL certificates for client-server connection over the web \hfill [4+4] (\bo{82 Ch})
+      \item EV and DV SSL certificates; any SSL certificate provider in detail \hfill [4+6] (82 Shr)
+      \item Policy based encryption; defense in depth Vs layered security; OV, DV and EV certificates \hfill [1+2+6] (\bo{80 Ch})
+      \item SSL certificates for client-server connection; extended validation; why a layered approach to security \hfill [4+2+2] (\bo{79 Ch})
+      \item Extended validation (short note) \hfill [4] (\bo{82 Ch})
+      \item SSL certificates for client server connections over the web; Extended Validation
+        \hfill [6+4] (\bo{70 Bh})
+        \lb Extended validation; how to recognize websites using EV and SSL certificates
+        \hfill [3+5] (\bo{75 Bh})
+        \lb Short note: EV-SSL certificate in eCommerce \hfill [3] (78 Ka)
+      \item You have an organization which contains highly data: which type of validation will be
+        suitable for your organization, and why \hfill [5] (79 Shr)
+    \end{enumerate}
+
+  \subsection{Remote Access Authentication}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Remote access authentication (short note) \hfill [3] (\bo{76 Bh})
+      \item[] (no question yet)
+    \end{enumerate}
+
+  \subsection{Content Control and Policy Based Encryption}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Policy based encryption (short note) \hfill [4] (82 Shr)
+      \item Short note: policy based encryption \hfill [4] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{Example of Security in e-Commerce Transaction}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item CIA triad; security issues in e-commerce transactions \hfill [3+5] (\bo{80 Ch})
+      \item CIA triad in e-commerce (short note) \hfill [4] (\bo{82 Ch})
+      \item Why security becomes the topmost criterion in an eCommerce or mCommerce setup \hfill [4] (78 Ka)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Enterprise Management Systems}
+\begin{center}(4 Hours, 8 Marks)\end{center}
+
+  \subsection{Enterprise Management Systems (EMS)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Justifying the huge expenditure on enterprise management systems +Eg \hfill [6] (\bo{76 Bh})
+      \item Enterprise management system (EMS) in detail with a practical example; benefits of using EMS
+        \hfill [6+2] (\bo{74 Bh})
+        \lb How can you justify the huge expenditures on an implementation of Enterprise Management Systems?
+        Explain with a practical example \hfill [5] (74 Ma)
+      \item Enterprise Systems; architecture of Enterprise systems; why organizations are motivated to
+        establish enterprise systems \hfill [4] (\bo{71 Bh})
+        \lb same \hfill [2+3+3] (\bo{70 Bh})
+      \item Differences between traditional Information Systems and Enterprise Systems +Eg \hfill [8] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Enterprise Software: ERP/SCM/CRM}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item CRM plans to convert and retain customers for an online business with no physical store \hfill [8] (\bo{80 Ch})
+      \item ERP and SCM as a top strategic objective for many organizations \hfill [3+3] (\bo{79 Ch})
+      \item SCM Vs CRM systems (one of five differences) \hfill [5] (\bo{76 Bh})
+      \item Importance of SCM (short note) \hfill [4] (\bo{82 Ch})
+      \item Supply chain management (short note) \hfill [2] (\bo{79 Ch})
+      \item Enterprise Resource Planning (ERP), business value of ERP, benefits of ERP and the causes of ERP
+        failures, in detail \hfill [6] (\bo{73 Bh})
+        \lb Supply chain Management (SCM), business value of SCM, benefits of SCM and the causes of SCM
+        failures, in detail \hfill [6] (\bo{78 Ch})
+        \lb Explain Enterprise Resource Planning; Supply Chain Management (SCM) is a top strategic objective for
+        many organizations, explain it \hfill [2+4] (79 Jth)
+      \item Use of ERP systems in an enterprise; key features and functionality of an ERP software system
+        \hfill [5] (72 Ma)
+        \lb Use of CRM systems in an enterprise; key features and functionality of a CRM system
+        \hfill [4] (\bo{71 Bh})
+      \item Typical characteristics a systems designer has to look for in any Enterprise management system,
+        in detail with the three system references ERP, SCM and CRM \hfill [8] (\bo{75 Bh})
+      \item Push-pull view of Supply Chain Management System (SCM) \hfill [3] (74 Ma)
+      \item You are assigned the customer relationship management job of an online shop that has no physical
+        store: your plans to convert and retain customers \hfill [8] (73 Ma)
+      \item Business models of Pathao (or Foodmandu) in Kathmandu; should supply chain or customer relationship
+        bear the higher importance in such a setup? As an IS professional hired by these companies, present
+        the overall ideal enterprise management system of these businesses \hfill [3+5] (78 Ka)
+      \item What is CRM; how closely is CRM associated with SCM; why are SCM and CRM becoming important in
+        e-commerce in comparison to regular brick-and-mortar commerce \hfill [1+2+3] (\bo{77 Ch})
+        \lb Benefits of customer relationship management \hfill [5] (\bo{78 Ch})
+      \item Short note: Enterprise Resource Planning \hfill [4] (\bo{73 Bh})
+        \lb Short note: ERP, CRM, SCM \hfill [5] (72 Ma)
+        \lb Short note: SCM \hfill [4] (73 Ma)
+        \lb Short note: ERP system in a large organization \hfill [3] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{Information Management and Technology of Enterprise Software}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item[] (no question yet)
+    \end{enumerate}
+
+  \subsection{Role of IS and IT in Enterprise Management}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Managing customer relationships as an organization; role of IS and IT in enterprise management \hfill [4+4] (\bo{81 Ch})
+      \item[] (no question yet)
+    \end{enumerate}
+
+  \subsection{Enterprise Engineering, Electronic Organism, Loose vs Full Integration, Process Alignment, Integrated Change}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Enterprise engineering and its importance; supply chain management in detail \hfill [4+6] (82 Shr)
+      \item What is Enterprise Engineering; why do we have to use Enterprise Engineering in an organization
+        \hfill [2+4] (79 Jth)
+      \item Electronic Organization (digital firm); the concept of Enterprise management systems
+        \hfill [5] (72 Ma)
+      \item Vs: fully integrated Vs loosely integrated enterprises \hfill [5] (\bo{77 Ch})
+        \lb Differentiate horizontal integration and vertical integration \hfill [3] (\bo{78 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Decision Support and Intelligent Systems}
+\begin{center}(7 Hours, 12 Marks)\end{center}
+
+  \subsection{DSS, Operations Research Models}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How DSS enhances MIS for decision making \hfill [6] (\bo{82 Ch})
+      \item Block diagram of DSS; the KDD process of data mining \hfill [4+4] (82 Shr)
+      \item Phases of decision making; structured, unstructured and semi-structured decisions \hfill [3+5] (\bo{81 Ch})
+      \item Define and explain DSS systems +Fig; key characteristics of GDSS systems \hfill [5] (\bo{72 Ash})
+      \item Role of analytical modeling in DSS \hfill [5] (\bo{70 Bh})
+      \item Phases of decision making; types of decisions faced in a corporate organization on a daily basis
+        \hfill [6+2] (79 Shr)
+      \item Differentiate MIS and DSS with respect to the information they present to users and the way
+        information is processed \hfill [4] (\bo{71 Bh})
+        \lb Differentiate the characteristics of a Management Information System (MIS) and a Decision support
+        system (DSS) \hfill [2] (\texttt{\bo{69 Bh}})
+        \lb Decision Support System (DSS); how it differs from Management Information System; how Data
+        Warehousing and Data Mining tools can be used for DSS applications \hfill [11] (\texttt{65 Ba})
+      \item Chuchche Bank, a famous bank in town, has a DSS built onto the FMS which, during end-of-day
+        processing, automatically estimates the cash amount every branch will need from the central treasury
+        for the next day. Present the design and DFDs of such a DSS in detail, first stating your assumptions on
+        the availability of data and other constraints \hfill [10] (\bo{75 Bh})
+      \item Short note: Decision support system \hfill [5] (\texttt{\bo{68 Bh}})
+    \end{enumerate}
+
+  \subsection{Group Decision Support Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Group Decision Support Systems (GDSS) for modern organizations; how they help organizational
+        learning \hfill [6+2] (72 Ma)
+        \lb Discuss GDSS in short \hfill [2] (79 Shr)
+        \lb Short note: GDSS \hfill [4] (73 Ma)
+        \lb Short note: group decision support system \hfill [4] (\bo{78 Ch})
+      \item Groupware tools for electronic communications, conferencing and work group management; how they
+        can enhance the collaboration of teams and work groups in a business enterprise +Eg
+        \hfill [11] (\texttt{65 Ba})
+    \end{enumerate}
+
+  \subsection{Enterprise and Executive Decision Support Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Stages of decision making; DSS Vs ESS \hfill [3+5] (\bo{82 Ch})
+      \item Enterprise and Executive decision support systems (DSS) +Eg \hfill [4] (74 Ma)
+        \lb Differences between Management Information System (MIS) and Executive Support System (ESS)
+        \hfill [3] (\bo{70 Bh})
+      \item Work group, Executive support system and Decision Support System; how internet based enterprise
+        and global electronic commerce systems are revolutionizing the operation and management of today's
+        business enterprises \hfill [16] (\texttt{\bo{67 Mng}})
+    \end{enumerate}
+
+  \subsection{Knowledge Management, Knowledge Based Expert System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Expert system architecture (short note) \hfill [4] (\bo{81 Ch})
+      \item Expert system Vs DSS (one of five differences) \hfill [5] (\bo{76 Bh})
+      \item Knowledge management (KM); its significance with the data-knowledge hierarchy triangle and
+        associated components \hfill [5+5] (\bo{73 Bh})
+        \lb Hierarchical relationship among data, information and knowledge (DIK); DIK linkages with domain
+        and system knowledge; illustrate all in a single diagram \hfill [3+3+2] (\bo{77 Ch})
+        \lb Short note: Knowledge Management System \hfill [4] (79 Jth)
+      \item Differentiate knowledge management (KM) and knowledge based expert systems \hfill [4] (74 Ma)
+      \item What is an inference engine; system architecture of an Expert System +Fig \hfill [2+5] (\bo{78 Ch})
+      \item Vs: Expert system Vs Decision support system \hfill [5] (78 Ka)
+      \item Differentiate MIS and Expert system +Eg \hfill [10] (\texttt{\bo{68 Bh}})
+        \lb What is a transaction process(ing) system; basic difference between Management Information System
+        and Expert System \hfill [11] (\texttt{65 Ba})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+      \item Expert system and its use in solving business applications; how data warehousing and data mining
+        tools are used in expert systems for business applications \hfill [equal] (\texttt{\bo{66 Ma}})
+    \end{enumerate}
+
+  \subsection{AI, Neural Networks, Virtual Reality, Intelligent Agents}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Significant role of AI in modern IS \hfill [8] (\bo{82 Ch})
+      \item Structured Vs unstructured decision; architecture of a neural network +Fig \hfill [2+6] (\bo{79 Ch})
+      \item Neural network (short note) \hfill [4] (82 Shr)
+      \item Deep learning through ANN (short note) \hfill [3] (\bo{76 Bh})
+      \item Use of Intelligent Agents for contemporary Information Systems \hfill [4] (\bo{74 Bh})
+        \lb Note on intelligent agents: the minimum requirements versus the specific requirements for any
+        software code piece to be called an intelligent agent; justify with a sample example
+        \hfill [5+5] (73 Ma)
+        \lb Define Intelligent Agent \hfill [1] (\bo{78 Ch})
+      \item Four different areas of information systems that use artificial intelligence and related techniques
+        \hfill [4] (\bo{71 Bh})
+      \item Short note: virtual reality \hfill [3] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Data Mining, Data Warehousing, OLAP, OLTP}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Data mining; steps of the KDD process; GDSS in short \hfill [2+3+2] (\bo{80 Ch})
+      \item OLTP and OLAP (short note) \hfill [2] (\bo{79 Ch})
+      \item OLTP Vs OLAP systems (one of five differences) \hfill [5] (\bo{76 Bh})
+      \item Differentiate OLTP and OLAP \hfill [4] (\bo{74 Bh}, \bo{70 Bh}, 79 Shr)
+        \lb Short note: differentiate OLTP and OLAP \hfill [4] (\bo{73 Bh})
+        \lb Short note: OLTP and OLAP \hfill [5] (\bo{72 Ash}, 72 Ma)
+        \lb What is Data Mining; relationship between OLAP and OLTP +Fig \hfill [1+4] (79 Jth)
+      \item Data mining; how it is related to data warehouse; differentiate OLAP and OLTP
+        \hfill [2+2+4] (\bo{75 Bh})
+        \lb Data Mining; how it is related to Data Warehouse; the process of generating business knowledge
+        using data mining techniques \hfill [2+2+2] (\texttt{\bo{69 Bh}})
+      \item What is a Data Warehouse; why it is needed alongside operational databases; how it is related with
+        data mining \hfill [5] (\bo{72 Ash})
+        \lb Data Warehouse; why it is required; how it is related to Data Mining +Fig \hfill [4] (\bo{71 Bh})
+        \lb Why a data warehouse is required for data mining; any three different types of typical
+        applications of data mining in the business domain; OLAP operations, with illustration
+        \hfill [2+6+2] (78 Ka)
+        \lb Short note: data mining and data ware housing \hfill [5] (\bo{72 Ash})
+      \item Four different areas of information systems that use data analytics and related techniques
+        \hfill [5] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Anomaly and Fraud Detection}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item[] (no question yet)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Planning for IS}
+\begin{center}(3 Hours, 5 Marks)\end{center}
+
+  \subsection{Strategic Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Strategic, tactical and operational planning in detail \hfill [5] (82 Shr)
+      \item Why planning is necessary in an organization; which of the three types the CEO and stakeholders do \hfill [4+1] (\bo{81 Ch})
+      \item Why IS planning is needed; strategic information system \hfill [3+2] (\bo{80 Ch})
+      \item Information system planning; key elements of IS planning \hfill [3+3] (\bo{76 Bh})
+      \item Elements of IS planning; strategic IS planning of an organization +Eg \hfill [3+5] (\bo{74 Bh})
+        \lb Why IS planning is needed for an organization; Strategic Information System \hfill [3+2] (\bo{70 Bh})
+        \lb Mention IS planning; important factors to be considered in the three levels of IS planning
+        \hfill [2+4] (79 Shr)
+      \item Strategic information system; benefits of using strategic information systems \hfill [6] (72 Ma)
+        \lb same \hfill [5] (\bo{71 Bh})
+      \item Role of planning in the development of business/IT strategies, architectures and applications
+        \hfill [5] (74 Ma)
+        \lb Role of planning and business models in the development of business/IT strategies, architectures
+        and applications \hfill [4+2] (\bo{78 Ch})
+      \item Major challenges within Strategic IS implementation \hfill [4] (79 Jth)
+    \end{enumerate}
+
+  \subsection{Tactical Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Tactical, operational and strategic Information Systems \hfill [8] (\bo{75 Bh})
+      \item Short note: Tactical Information System \hfill [3] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Operational Information System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Why planning is necessary; how operational planning reduces organizational cost \hfill [3+3] (\bo{79 Ch})
+      \item Why IS planning is necessary; how operational planning reduces organizational cost \hfill [6] (\bo{76 Bh})
+      \item What do you mean by Operational Information Systems \hfill [3] (74 Ma)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Implementation of Information Systems}
+\begin{center}(3 Hours, 5 Marks)\end{center}
+
+  \subsection{Change Management}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Key principles of change management; critical success factors and their role in IS \hfill [4+4] (\bo{82 Ch})
+      \item Reactions an organization faces when change is not managed; define critical success factor \hfill [4+1] (82 Shr)
+      \item Lewin's change model; an organization that implemented change, and whether it helped \hfill [2+8] (\bo{79 Ch})
+      \item Why change management is important during IS implementation; change management tactics to apply
+        during its execution \hfill [5] (\bo{72 Ash})
+        \lb Explain Change Management; change management tactics to apply during its execution
+        \hfill [3+5] (\bo{75 Bh})
+        \lb Why change management is considered an important activity during IS implementation; change
+        management practices to follow during implementation \hfill [5] (\bo{70 Bh})
+        \lb Why change management is required; key principles of change management, briefly in the IS context
+        \hfill [3+3] (\bo{77 Ch})
+      \item Factors one needs for successful change management in an organization \hfill [4] (\bo{74 Bh})
+        \lb Why change management is crucial for any modern organization \hfill [4] (79 Jth)
+      \item Change management in the context of any IS implementation; how closely it is associated with CMMI
+        concepts and with Configuration Management Database (CMDB) functionalities \hfill [8] (73 Ma)
+      \item Change can be a painful process for an organization if not managed properly: negative responses to
+        change by employees that the organization can face \hfill [6] (79 Shr)
+      \item Short note: Change Management \hfill [3] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Critical Success Factors}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Critical success factors; why change management is crucial for a modern organization \hfill [6] (\bo{76 Bh})
+      \item Critical success factors (short note) \hfill [2] (\bo{79 Ch})
+      \item What are critical success factors +Eg \hfill [4] (\bo{74 Bh})
+        \lb What are Critical Success Factors (CSF) \hfill [2] (79 Jth)
+        \lb What is CSF and why is it important; typical CSFs while implementing IS applications
+        \hfill [3+3] (78 Ka)
+      \item Critical success factors (CSFs) while implementing information system applications; the sources of
+        CSFs \hfill [6] (74 Ma)
+        \lb Critical success factors of an IS implementation and operation; relate your answer to any IS
+        exposure you have, or would like to see in any lousy processing you are facing these days
+        \hfill [8] (\bo{73 Bh})
+        \lb Short note: critical success factors of IS \hfill [4] (\bo{75 Bh})
+      \item Critical success factors and their importance for change management \hfill [2+6] (\bo{78 Ch})
+      \item Vs: CSF Vs KPI \hfill [5] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{Next Generation Balanced Scorecard}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Next generation balanced scorecard (short note) \hfill [2] (\bo{79 Ch})
+      \item Short note: Next Generation Balanced Scorecard \hfill [4] (\bo{73 Bh})
+        \lb same \hfill [5] (72 Ma)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Web Based Information System and Navigation}
+\begin{center}(8 Hours, 14 Marks)\end{center}
+
+  \subsection{The Structure of the Web}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Bow-tie structure of the web +Fig; working of the PageRank algorithm with a real-world example \hfill [6+8] (\bo{81 Ch})
+      \item What is a web; how is it organized; working method of a search engine with respect to the
+        structure of the web \hfill [5] (\bo{71 Bh})
+      \item Bow-Tie model of web structure \hfill [3] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{Link Analysis}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Basic concept of Google's PageRank; bow-tie structure of the web \hfill [4+3] (\bo{80 Ch})
+      \item Link analysis for the web based environment +Eg \hfill [6] (\bo{74 Bh})
+        \lb Link Analysis for the web based environment; what is PageRank \hfill [4+3] (\bo{70 Bh})
+        \lb State Link Analysis in Web Search \hfill [3] (72 Ma)
+        \lb Short note: Link Analysis \hfill [4] (73 Ma)
+        \lb Short note: link analysis as web structure mining \hfill [4] (\bo{75 Bh})
+      \item Basic concept behind Google's Page rank algorithm \hfill [4] (\bo{78 Ch})
+      \item Fundamental distinction between stand alone IS and Web based IS; in web based IS, are link analysis
+        and session (uses) analysis complementary or distinct? Justify with suitable example applications
+        \hfill [2+4] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Searching the Web}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How does a Search Engine work; its architecture \hfill [4] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Navigating the Web}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item[] (no question yet)
+    \end{enumerate}
+
+  \subsection{Web Uses Mining}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Web mining; web usage and web content mining +Eg \hfill [2+4] (\bo{79 Ch})
+      \item Types of web mining (short note) \hfill [5] (\bo{80 Ch})
+      \item Web content mining (short note) \hfill [4] (82 Shr)
+      \item Importance of web mining and its types \hfill [5] (\bo{74 Bh})
+        \lb Types of web mining and its challenges \hfill [4+2+4] (79 Shr)
+        \lb Web mining with regard to content, usage and structure mining \hfill [4] (\bo{71 Bh})
+        \lb Web mining with regard to structure mining \hfill [no marks printed] (\bo{72 Ash})
+      \item Vs: Text mining Vs Web uses mining \hfill [4] (\bo{73 Bh})
+        \lb Vs: Web content mining Vs Web uses mining \hfill [5] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{Collaborative Filtering}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Collaborative filtering; the cold start problem in it +Eg \hfill [5] (\bo{81 Ch})
+      \item Collaborative filtering and its applications; how it differs from content-based filtering; its limitations \hfill [3+3] (\bo{79 Ch})
+      \item Collaborative filtering (short note) \hfill [2] (\bo{79 Ch})
+      \item Cold start problem in collaborative filtering +Eg \hfill [5] (\bo{74 Bh})
+        \lb same \hfill [4] (79 Jth)
+        \lb Cold start problem in Collaborative Filtering \hfill [3] (\bo{70 Bh})
+      \item What is collaborative filtering; what is specific to one-class versus multi-class collaborative
+        filtering +Eg \hfill [5+5] (\bo{73 Bh})
+        \lb Vs: general collaborative filtering Vs one-class collaborative filtering \hfill [4] (73 Ma)
+      \item Collaborative filtering, with a suitable practical example \hfill [5] (\bo{71 Bh})
+        \lb Short note: collaborative filtering \hfill [5] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Recommender Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Recommender systems as in YouTube or Netflix; the cold start problem \hfill [4+4] (\bo{82 Ch})
+      \item Recommender system; an organization using one and its working mechanism \hfill [1+7] (82 Shr)
+      \item An organization using a recommender system and its type; the cold start problem \hfill [6+2] (\bo{80 Ch})
+      \item Recommender system Vs IR (search) systems (one of five differences) \hfill [5] (\bo{76 Bh})
+      \item What is a recommender system; how does it work; examples of recommender systems \hfill [5] (\bo{72 Ash})
+        \lb What is a recommender system; how does a collaborative filtering method generate potential
+        recommendations? Brief sample example \hfill [2+4] (\bo{77 Ch})
+        \lb Characteristics for the design of a typical recommender system; the different types of
+        recommender systems \hfill [4+4] (74 Ma)
+      \item What is a recommender system; what is required to transform a generic recommender system into a
+        personalized recommender system +Eg \hfill [5+5] (73 Ma)
+      \item What is an AI based recommendation system; the problem and solution of the major recommendation
+        system \hfill [2+6] (79 Shr)
+      \item Any one area in which a recommender system is used \hfill [3] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{Collective Intelligence}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Building collective intelligence (short note) \hfill [3] (\bo{76 Bh})
+      \item Pros and cons of collective intelligence +Eg \hfill [5+3] (74 Ma)
+        \lb What do you mean by Collective Intelligence \hfill [4] (\bo{70 Bh})
+      \item Define Collective Intelligence; how it helps refine the Knowledge Management System (KMS) of an
+        organization +Eg \hfill [2+4] (\bo{72 Ash})
+      \item What is collective intelligence; is collaborative filtering a typical manifestation of collective
+        intelligence derivation? Demonstrate with an example and step by step execution of such a derivation
+        \hfill [2+3] (78 Ka)
+      \item Short note: collective intelligence through social network \hfill [4] (\bo{75 Bh})
+        \lb same \hfill [3] (\bo{77 Ch})
+        \lb same \hfill [4] (79 Jth)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Scalable and Emerging Information System Techniques}
+\begin{center}(8 Hours, 14 Marks)\end{center}
+
+  \subsection{Techniques for Voluminous Data}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Techniques and methods developed to handle voluminous data; discuss two of them \hfill [5] (\bo{71 Bh})
+        \lb Key challenges in handling voluminous data in the cloud architecture \hfill [4] (\bo{71 Bh})
+      \item Explain Big Data; how is it processed \hfill [2+4] (72 Ma)
+      \item Vs: scalable infrastructure Vs fixed infrastructure based IS \hfill [5] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Cloud Computing Technologies and Their Types}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Types of cloud computing; information retrieval in the cloud +Fig \hfill [6+8] (82 Shr)
+      \item Types of cloud services; data management in the cloud +Fig \hfill [4+6] (\bo{80 Ch})
+      \item Cloud management and how it works \hfill [2+4] (\bo{79 Ch})
+      \item Cloud computing and its associated technologies; has the hype lived up to expectations \hfill [5+3] (\bo{76 Bh})
+      \item Cloud computing and its associated technologies; different types of cloud computing
+        \hfill [4+4] (\bo{74 Bh})
+        \lb Cloud computing technology and its types \hfill [8] (\bo{70 Bh})
+        \lb Brief note on cloud computing: associated technologies, their types and various issues
+        \hfill [6] (\bo{75 Bh})
+        \lb Define cloud computing; how is it important in MIS; types of cloud technology \hfill [1+2+3] (79 Jth)
+        \lb Types of cloud computing \hfill [4] (74 Ma)
+      \item Cloud computing; what type of cloud technologies would you recommend for a small business firm
+        needing a high level of accuracy and security for business transactions \hfill [3+5] (72 Ma)
+      \item Define cloud computing; why is cloud computing knowledge becoming essential for any seasoned IS
+        designing professional \hfill [2+4] (\bo{77 Ch})
+      \item Common service models and deployment models used in cloud computing; the threats posed to the
+        cloud, and major solutions to reduce the security issues of the internet in cloud computing
+        \hfill [3+3+3] (79 Shr)
+      \item Issues to consider while choosing the cloud as an information system platform \hfill [5] (\bo{71 Bh})
+        \lb Requirements of IS that are better served with a cloud computing framework based architecture
+        \hfill [3] (78 Ka)
+    \end{enumerate}
+
+  \subsection{MapReduce and Hadoop Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Hadoop and MapReduce (short note) \hfill [4] (\bo{82 Ch})
+      \item MapReduce (short note) \hfill [4] (\bo{81 Ch})
+      \item MapReduce Vs Hadoop system (one of five differences) \hfill [5] (\bo{76 Bh})
+      \item Differentiate MapReduce and Hadoop systems \hfill [4] (\bo{74 Bh})
+        \lb same \hfill [6] (\bo{70 Bh})
+        \lb Vs: MapReduce Vs Hadoop system \hfill [5] (\bo{77 Ch})
+        \lb Short but comparative note on MapReduce and Hadoop systems \hfill [3] (78 Ka)
+      \item Working mechanism of MapReduce for big data +Eg \hfill [8] (74 Ma)
+        \lb Short note: big-data processing with MapReduce \hfill [3] (\bo{77 Ch})
+        \lb same \hfill [4] (79 Jth)
+      \item What makes MapReduce the de facto standard of scalable filing systems; how closely is MapReduce
+        associated with GFS and HDFS \hfill [5+5] (\bo{73 Bh})
+        \lb Vs: GFS Vs HDFS and their corresponding architectures \hfill [4] (73 Ma)
+      \item What is a distributed system; Hadoop systems; how voluminous data is handled \hfill [2+2+4] (\bo{72 Ash})
+        \lb Short note: big-data processing using Hadoop system \hfill [4] (\bo{75 Bh})
+        \lb Short note: Hadoop system \hfill [4] (79 Jth)
+    \end{enumerate}
+
+  \subsection{Data Management in the Cloud}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Data management in the cloud; service deployment models \hfill [2+6] (\bo{82 Ch})
+      \item How data management and information retrieval are done in the cloud \hfill [10] (\bo{81 Ch})
+      \item Data Management in the cloud \hfill [4] (74 Ma)
+        \lb Why is data management important in the cloud; best practices for managing data in the cloud;
+        explain any two \hfill [4+2+4] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{Information Retrieval in the Cloud}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Process of Information Retrieval in detail +Eg \hfill [4] (\bo{74 Bh})
+        \lb Why is Information Retrieval (IR) important in the cloud but less so in standalone and local IS?
+        Justify with IR scopes and significance in these two settings \hfill [5+5] (73 Ma)
+        \lb Concept of cloud computing; process of information retrieval from cloud computing systems in detail
+        \hfill [8] (79 Shr)
+    \end{enumerate}
+
+  \subsection{Link Analysis in Cloud Setup}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Vs: link analysis in web Vs link analysis in cloud \hfill [4] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Case Studies of Voluminous Data Environment}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item[] (no question yet)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Extra (older course and off-syllabus topics)}
+\begin{center}(not in the CT 751 syllabus)\end{center}
+
+  \subsection{Off-syllabus items in CT 751 papers}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Cyber-crime and intellectual property rights +Eg \hfill [4+4] (\bo{79 Ch})
+      \item Intellectual property right (short note) \hfill [4] (\bo{81 Ch})
+      \item Stages of design and development of an organization information system \hfill [5] (79 Jth)
+      \item Short note: Blockchain \hfill [4] (\bo{78 Ch})
+    \end{enumerate}
+
+  \subsection{System Analysis, Design and Implementation (older course)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Feasibility analysis is an important activity during information system selection: the ``tests'' to
+        take care of during feasibility analysis, explained with an example IS selection situation
+        \hfill [3+3] (\texttt{\bo{69 Bh}})
+        \lb The various analyses to carry out during feasibility analysis of an information system; at what
+        stages these exercises are carried out \hfill [16] (\texttt{\bo{67 Mng}})
+        \lb All activities in problem definition and feasibility analysis; why it is important to carry out such
+        analysis; the background of the experts who carry it out \hfill [11] (\texttt{65 Ba})
+      \item Conceptual design of an Information System; steps in the conceptual design of a system
+        \hfill [2+4] (\texttt{\bo{69 Bh}})
+        \lb Constraints faced during conceptual and detailed design \hfill [10] (\texttt{\bo{68 Bh}})
+      \item Why selection of computer hardware is an important decision for any organization; factors to
+        consider during hardware selection for an information system \hfill [3+3] (\texttt{\bo{69 Bh}})
+      \item System implementation; steps in system implementation; approaches to system conversion
+        \hfill [3+3] (\texttt{\bo{69 Bh}})
+        \lb Things to be considered while implementing an information system \hfill [10] (\texttt{\bo{68 Bh}})
+        \lb Implementation alternatives; how to evaluate the implemented system \hfill [10] (\texttt{\bo{68 Bh}})
+      \item Plan an information system for a marketing company with one head office and ten branches: the IS
+        components required (hardware, system software, communication network, outsourced services and any
+        third party software), the detailed specification of each, and a top level diagram of the entire setup
+        \hfill [12] (\texttt{\bo{69 Bh}})
+      \item Standard user interface in terms of the parts of an information system; considerations while
+        designing the user interface for an information system \hfill [3+3] (\texttt{\bo{69 Bh}})
+        \lb What needs to be addressed for effective communication between human and computer while designing
+        standard user interfaces \hfill [equal] (\texttt{\bo{66 Ma}})
+      \item Documentation; why it is an essential part of the system, especially from the angle of the Software
+        Quality Control process \hfill [11] (\texttt{65 Ba})
+      \item Application generator +Fig \hfill [10] (\texttt{\bo{68 Bh}})
+      \item Short note: system operations and maintenance stage \hfill [2] (\texttt{\bo{69 Bh}})
+      \item Short note: check list methodology for system design \hfill [2] (\texttt{\bo{69 Bh}})
+        \lb Short note: checklist oriented methodology \hfill [5] (\texttt{\bo{68 Bh}})
+      \item Short note: structured design \hfill [2] (\texttt{\bo{69 Bh}})
+      \item Short note: process oriented methodology \hfill [3.5] (\texttt{65 Ba})
+        \lb same \hfill [part of 16] (\texttt{\bo{67 Mng}})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+    \end{enumerate}
+
+  \subsection{Internet, Intranet and Networks (older course)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How Internet, Intranet and Extranet technologies are massively used by 21st-century organizations
+        to operate their business and gain competitive edge in managing customers, employees and partners +Eg
+        \hfill [6] (\texttt{\bo{69 Bh}})
+        \lb Internet and intranet; several ways in which companies are using the internet and intranet for
+        business applications +Eg \hfill [16] (\texttt{\bo{67 Mng}})
+        \lb Describe intranet; major ways companies are using the Internet and Intranet for business
+        applications +Eg \hfill [11] (\texttt{65 Ba})
+        \lb Major ways enterprises are using internet and intranet for business applications +Eg; the power of
+        GIS and examples of powerful applications of GIS \hfill [equal] (\texttt{\bo{66 Ma}})
+      \item Multi protocol networks and their special features \hfill [10] (\texttt{\bo{68 Bh}})
+        \lb Multi protocol techniques; features of multi protocol; issues to focus on in communication media for
+        any organization \hfill [equal] (\texttt{\bo{66 Ma}})
+        \lb Short note: multi protocol networks \hfill [3.5] (\texttt{65 Ba})
+        \lb same \hfill [part of 16] (\texttt{\bo{67 Mng}})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+      \item Short note: Email \hfill [5] (\texttt{\bo{68 Bh}})
+      \item Short note: ISP \hfill [5] (\texttt{\bo{68 Bh}})
+    \end{enumerate}
+
+  \subsection{Geographic Information System (older course)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Characteristics of a Geographic Information System (GIS); at least five different uses of GIS for
+        scientific/business purposes \hfill [3+3] (\texttt{\bo{69 Bh}})
+        \lb Why GIS is necessary; different components of GIS, with some case studies \hfill [16] (\texttt{\bo{67 Mng}})
+        \lb Short note: GIS application in business \hfill [3.5] (\texttt{65 Ba})
+        \lb same \hfill [equal] (\texttt{\bo{66 Ma}})
+    \end{enumerate}
+
+\end{document}

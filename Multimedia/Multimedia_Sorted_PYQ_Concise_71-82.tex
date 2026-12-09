@@ -1,0 +1,108 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titlesec}
+\parindent 0pt
+\setlength{\columnsep}{18pt}
+\setlist{noitemsep, topsep=1pt, leftmargin=1.4em}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Multimedia System (CT 785 03)}\\[0.15em]
+  {\normalsize Concise PYQ}
+\end{center}
+\vspace{-0.4em}
+\small
+\textbf{Notes:} TU IOE PYQ 2071--2082, 15 papers (2076--2082 from digitalnce.com) (BCT; 2071 Bhadra also BEX), Elective III, IV/II, 80 marks, sorted by the syllabus (8 chapters). Every paper asks one question per chapter: 9, 10, 9, 11, 14, 9, 9, 9. Regular = \textbf{bold}, Back = normal in the Detailed. Chapter marks out of 80 from the syllabus evaluation scheme.
+Marks in (); unique values only. Chapter and bullet order mirrors the Detailed PYQ.
+Keys: (I)=Importance/Need \quad (+)=Advantage \quad (-)=Disadvantage \quad +Fig=Figure \quad +Eg=Example \quad Vs=Compare/Differentiate.
+\vspace{2pt}
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{2}
+\footnotesize
+
+\section*{1. Introduction \normalsize(9)}
+\begin{itemize}
+  \item \textbf{Global structure} of multimedia system +Fig; global structure views \hfill (9)(5)
+    \begin{itemize}
+      \item application Vs system Vs device domain \hfill (9)
+    \end{itemize}
+  \item Components used to build multimedia systems \hfill (9)
+  \item \textbf{2076--2082}: types of medium; global structure + media; device \& application domain \hfill (3)(5)(5+4)(4)
+\end{itemize}
+
+\section*{2. Sound / Audio System \normalsize(10)}
+\begin{itemize}
+  \item \textbf{Audio hardware} \& audio software \hfill (5)(4)
+  \item Computer representation of sound +Eg \hfill (6)
+  \item \textbf{File size} numerical: 30\,s 8-bit, 20\,s 16-bit, 20\,s 8-bit, 10\,s 16-bit, all 44.1\,kHz stereo \hfill (5)(6)
+  \item \textbf{MIDI} Vs digital audio; MIDI Vs WAV \hfill (5)(4)
+  \item Speech recognition \& generation process \hfill (5)
+  \item \textbf{2076--2082}: sound representation / MIDI Vs digital audio / quality Vs size + file-size numericals; MIDI devices; speech recognition \& generation; speech analysis \hfill (6+5)(5+5)(2+3+5)(4+5)
+\end{itemize}
+
+\section*{3. Images and Graphics \normalsize(9)}
+\begin{itemize}
+  \item \textbf{Dithering} technique \hfill (5)(3)
+  \item Bitmap images; (+)/(-) of bitmap over vector \hfill (3+6)
+  \item \textbf{Image recognition} steps +Eg \hfill (10)(6)
+  \item Image Vs graphics + image synthesis, analysis, transmission / computer image processing \hfill (3+6)
+  \item Image enhancement + colour of pixels from indexed image and colour index table \hfill (3+6)
+  \item \textbf{2076--2082}: processing steps / representation + RGB Vs CMY(K); RGB, CMY, HSB; dithering + transmission, bitmap Vs vector; dithering + colour models; synthesis, analysis, transmission \hfill (5+4)(4+5)(3+7)(11)(3+4+4)(3+8)
+\end{itemize}
+
+\section*{4. Video and Animation \normalsize(11)}
+\begin{itemize}
+  \item \textbf{Video Vs animation} + colour models (RGB \& CMY; HSB \& YUV) \hfill (4+7)(5+6)
+    \begin{itemize}
+      \item RGB Vs CMY +Eg; HSB Vs YUV \hfill (6)
+      \item CMYK model, application, reason \hfill (3+3+5)
+    \end{itemize}
+  \item Video Vs animation + animation techniques + animation software tools \hfill (4+7)
+  \item \textbf{2076--2082}: video Vs animation + software; animation stages + types; 3D software; animation languages \hfill (5+6)(5+4)(6+6)(5+5)(4+7)
+\end{itemize}
+
+\section*{5. Data Compression \normalsize(14)}
+\begin{itemize}
+  \item \textbf{Huffman code tree} steps +Eg, with: compression methods/techniques, need for compression, lossless Vs lossy, how Huffman reduces file size \hfill (4+10)(6+8)(4+6)
+  \item Lossy preferred over lossless + \textbf{Huffman numerical} (5 symbols A--E) \hfill (4+5+5)
+  \item \textbf{JPEG} compression steps \hfill (9)
+  \item JPEG Vs MPEG \hfill (4)
+  \item \textbf{2076--2082}: Huffman (trees, numerical) + lossy Vs lossless; DCT modes; LZW; JPEG basics / steps; MPEG Vs JPEG \hfill (6+6)(5+8)(5+6)(5+9)(4+10)(4+5+5)(9)
+\end{itemize}
+
+\section*{6. User Interfaces \normalsize(9)}
+\begin{itemize}
+  \item \textbf{UI design process} +Fig; steps of UI design +Eg \hfill (9)
+  \item \textbf{Design guidelines} for multimedia UI +Eg; + interface components \hfill (9)(5+4)
+  \item \textbf{2076--2082}: UI design process + components; hypermedia \& hyperlinks; UI types; design tips; audio \& video in UI design \hfill (5+4)(4+5)(6+4)(5+5)(9)
+\end{itemize}
+
+\section*{7. Abstractions for Programming \normalsize(9)}
+\begin{itemize}
+  \item \textbf{Abstraction levels} of multimedia programming +Fig \hfill (9)
+  \item Higher programming language Vs object-oriented approaches; libraries, system software, HLL, OO \hfill (9)
+  \item \textbf{2076--2082}: abstraction levels + libraries / toolkits / object-oriented approaches \hfill (10)(6+3)(6+4)(9)
+\end{itemize}
+
+\section*{8. Multimedia Application \normalsize(9)}
+\begin{itemize}
+  \item \textbf{Application development} stages / phases / method \hfill (3+6)(9)(4)
+  \item Applications in video conference, tele-services; in education \hfill (9)
+  \item \textbf{Media entertainment}: interactive TV \& VoD, interactive video \& audio, media communication \hfill (9)
+  \item \textbf{2076--2082}: development phases / life cycle; media integration \& VR; video conferencing; health \& education in Nepal; telemedicine, e-learning, entertainment \hfill (6)(4)(9)(4+5)(5)(5+4)
+\end{itemize}
+
+\end{multicols}
+\end{document}

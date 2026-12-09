@@ -1,0 +1,104 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titlesec}
+\parindent 0pt
+\setlength{\columnsep}{18pt}
+\setlist{noitemsep, topsep=1pt, leftmargin=1.4em}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Big Data Technologies (CT 765 07)}\\[0.15em]
+  {\normalsize Concise PYQ}
+\end{center}
+\vspace{-0.4em}
+\small
+\textbf{Notes:} TU IOE PYQ 2071--2082, 18 papers (2073 Bh--2075 Bh from the drive; the rest from digitalnce.com), CT 765 07 (IV/II, Elective II, 80 marks), sorted by its 6-chapter syllabus. Regular = \textbf{bold}, Back = normal in the Detailed. Chapter marks out of 80 from the syllabus evaluation scheme.
+Marks in (); unique values only. Chapter and bullet order mirrors the Detailed PYQ.
+Keys: (I)=Importance/Need \quad (+)=Advantage \quad (-)=Disadvantage \quad +Fig=Figure \quad +Eg=Example \quad Vs=Compare/Differentiate.
+\vspace{2pt}
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{2}
+\footnotesize
+
+\section*{1. Introduction to Big Data \normalsize(12)}
+\begin{itemize}
+  \item \textbf{Overview} --- current trends, technical challenges, characteristics of big data \hfill (10)
+  \item Why the data analytics process is needed \hfill (5)
+  \item \textbf{Distributed system} in big data +Eg; role / need of distributed computing \hfill (8)(5)
+    \begin{itemize}
+      \item clock synchronization in DFS; client-server Vs master-slave \hfill (10)(2)
+    \end{itemize}
+  \item \textbf{Role of data scientist} \hfill (4)(5)
+  \item \textbf{2071--2082}: 5Vs, characteristics, big Vs traditional data, revenue \hfill (4+5)(2+8)(6+6)(3)(1+5)
+  \item challenges + analytics process; real-time phases; distributed systems' role, warehousing limits, clock sync; data scientist roles \hfill (5+5)(3+7)(12)(4+6)
+\end{itemize}
+
+\section*{2. Google File System \normalsize(13)}
+\begin{itemize}
+  \item \textbf{GFS architecture}; why single master is not a bottleneck \hfill (8)(5+5)
+    \begin{itemize}
+      \item master's role in read/write, data \& control flow +Fig \hfill (10)
+      \item GFS Vs other file systems, five differences \hfill (5)
+    \end{itemize}
+  \item \textbf{Availability} \& fault tolerance; shadow master \& Chubby \hfill (5)
+  \item Large fixed-size chunks + demerits \hfill (10)
+  \item \textbf{2071--2082}: master metadata, write mutation; read/write algorithm; why GFS + assumptions; single master; control \& data flow; chunk-server sizing numerical \hfill (4+6)(4+4+4)(2+8)(2+2+6)(8+5)(7)(6)(4)
+  \item availability, fault tolerance, 64~MB chunks; garbage collection \& stale replicas; YouTube read scenario \hfill (2+4+4)(8)
+\end{itemize}
+
+\section*{3. Map-Reduce Framework \normalsize(18)}
+\begin{itemize}
+  \item Functional programming \hfill (5)
+  \item \textbf{Data flow} / work flow / how MapReduce works, each step +Eg \hfill (8)(10)(5+5)
+  \item \textbf{Real world}: max marks per college from a table (map/reduce I/O); max \& min word occurrence \hfill (10)
+  \item Vertical Vs horizontal scalability \hfill (5)
+  \item \textbf{Fault tolerance} of map/reduce node failures \hfill (10)
+  \item Optimization \& data locality; combiner function +Eg \hfill (4)(10)
+  \item \textbf{2071--2082}: FP advantages, higher-order, lambda, pure/impure; MapReduce working, steps, data flow, job components \& failures \hfill (3+2)(2+3)(3+9)(6+6)(4+8)(4+4+3)(2)
+  \item fault tolerance; parallel efficiency; scalability; word-count / max-marks / output numericals; combiner \hfill (3+7)(6)
+\end{itemize}
+
+\section*{4. NoSQL \normalsize(11)}
+\begin{itemize}
+  \item Structured Vs unstructured + NoSQL taxonomy; hybrid data +Eg \hfill (8)(10)
+  \item \textbf{NoSQL + CAP theorem} +Fig; CAP note \hfill (3+7)(5)
+  \item Row- Vs column-oriented (HBase, Cassandra, MongoDB) +Eg \hfill (10)
+  \item \textbf{HBase architecture}; Cassandra eventual \& tunable consistency \hfill (10)(5)
+  \item \textbf{2071--2082}: structured / semi / unstructured; CAP, eventual \& tunable consistency; SQL Vs NoSQL; NoSQL types; row Vs column \hfill (2+3)(5+5)(3+3+4)(3)(4)(2)
+  \item HBase architecture \& commands (health-data scenario); NoSQL \& ACID; MongoDB modelling; Cassandra \hfill (2+3+5)(9)(4+6)(6)(6+6)
+\end{itemize}
+
+\section*{5. Searching and Indexing Big Data \normalsize(13)}
+\begin{itemize}
+  \item \textbf{Components} of indexing \& searching / of a search application \hfill (8)(10)
+  \item \textbf{Lucene} architecture \& indexing approach; analyzers \hfill (10)(5)
+  \item Elasticsearch \hfill (5)
+  \item \textbf{2071--2082}: Lucene + search components; indexing steps \& analyzers; TF-IDF, read/write congestion; Elasticsearch components, distributed search \hfill (2+8)(4+6)(3+7)(5+5)(6+5)(2+3+5)(4)
+\end{itemize}
+
+\section*{6. Case Study: Hadoop \normalsize(13)}
+\begin{itemize}
+  \item \textbf{Hadoop components}; daemons; role of HDFS \hfill (10)(8)(3+7)(4)
+    \begin{itemize}
+      \item Zookeeper; Oozie; Sqoop \& Flume \hfill (2)
+    \end{itemize}
+  \item DFS + client write in HDFS +Fig \hfill (10)
+  \item Pig \& Hive \hfill (2)
+  \item Amazon cloud \hfill (5)
+  \item \textbf{2071--2082}: HDFS \& MapReduce roles; daemons; ecosystem + HDFS commands; setup modes \& cloud; cluster workflow; GFS Vs HDFS \hfill (5+6)(8+2)(6+4)(4+4)(6+6)(2+6+4)(2+8)
+\end{itemize}
+
+\end{multicols}
+\end{document}

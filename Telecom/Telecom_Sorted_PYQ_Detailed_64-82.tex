@@ -1,0 +1,621 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\parindent 0pt
+\newcommand{\lb}{\\$\left|\rightarrow\right.$}
+\newcommand{\enter}{\\\textcolor{white}{1}}
+\ExplSyntaxOn
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+\ExplSyntaxOff
+
+\title{Telecommunication (EX 756 / EX 703)\\[0.4em]\large Detailed PYQ}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{3cm}
+\textbf{Notes}
+\begin{itemize}[noitemsep]
+  \item Sorted by the syllabus of EX 756, the Telecommunication course BEI takes in Year IV Part II (2076 curriculum): 8 chapters, 45 hours, Full Marks 80, typed from the syllabus on the drive. The chapter marks under each heading come from its evaluation scheme.
+  \item PYQs: TU, IOE, 2064--2082 BS, 22 papers. 5 are EX 756 itself (BEI, IV/II): \texttt{\bo{79 Ch}}, \texttt{\bo{80 Ch}}, \texttt{\bo{81 Ch}}, \texttt{82 Shr}, \texttt{\bo{82 Ch}}, from digitalnce.com. Their codes are set in \texttt{this monospace style} and each sits first in its list. The other 26 are the old course EX 703 (BEX, IV/I, Full Marks 80): 17 from two scans on the drive (2064--2075 Ashwin) and 9 from digitalnce.com (\bo{75 Ch}, 76 Ash, \bo{76 Ch}, \bo{78 Bh}, \bo{79 Bh}, 80 Ba, \bo{80 Bh}, 81 Ba, \bo{81 Bh}); from 2078 the EX 703 Regular sits in Bhadra and the Back in Baishakh. 80 Ba prints only 78 marks (checked on the page image). A typed old-question collection on the drive adds five older papers (2062 Bhadra, 2063 Kartik, 2063 Falgun, 2067 Mangsir, 2067 Chaitra) with no marks; they are not included.
+  \item \textit{Italic} = the one paper printing the older code EG772EX, \textit{\bo{69 Bh}}. Papers before it print no code but belong to the same older course: fewer, longer questions, and topics (DTMF sets, line coding, protocols and LANs) that the syllabus no longer lists. Those questions are in the last chapter, \textbf{Extra}.
+  \item Regular exam = \bo{bold}, Back exam = regular font. ``New Back (2066 \& Later Batch)'' counts as Back. A header printing ``Regular/Back'' in one cell counts as Regular. Regular sat in Chaitra; Back in Shrawan, Ashad, Ashwin and Kartik.
+  \item Months: Ba = Baishakh, Asa = Ashad, Shr = Shrawan, Bh = Bhadra, Ash = Ashwin, Ka = Kartik, Ma = Magh, Po = Poush, Ch = Chaitra. Ash and Asa are different months.
+  \item Keywords: (I) = Importance/Need/Significance, (+) = Advantage, (-) = Disadvantage, +Fig = Figure, +Eg = Example, Vs = Compare/Differentiate.
+  \item A question whose parts belong to different chapters is split, and each part carries its own marks.
+  \item Marks checked against the page image where the OCR disagreed with Full Marks 80: \bo{70 Ch} Q10 is [9+9], \textit{\bo{69 Bh}} Q2 is [6+6], 71 Shr Q10 is [6]. \bo{71 Ch} Q7 prints no marks and is [10] by Full Marks.
+  \item Full verbatim transcriptions: \texttt{ocr/Telecommunication (EX703)\_OCR.md}, \texttt{ocr/Telecommunication Old Question\_OCR.md}, \texttt{ocr/digitalnce\_Telecom\_BEI\_8th\_OCR.md}, \texttt{ocr/digitalnce\_Telecom\_BEX\_7th\_OCR.md}.
+\end{itemize}
+\pagebreak
+\tableofcontents
+\pagebreak
+
+%=======================================================================
+\section{Telecommunication Networks}
+\begin{center}(4 Hours, 7 Marks)\end{center}
+
+  \subsection{Evolution of Telecommunications}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What is telecommunication; its evolution with reference to the development of switching system \hfill [2+6] (\texttt{\bo{82 Ch}})
+      \item What is telecommunication; its evolution with reference to the evolution of switching system \hfill [2+6] (\texttt{\bo{79 Ch}})
+      \item Switching hierarchy used in the telecommunication switching system; evolution of telecommunication until the telephone \hfill [5+3] (\texttt{\bo{81 Ch}})
+      \item Evolution of telecommunication; functions of digital switching system \hfill [4+4] (\texttt{82 Shr})
+      \item What is telecommunication (according to CCITU, Geneva 1992); it came through an evolutionary process;
+        historical background of telecommunication in Nepal since 1913 A.D. \hfill [8] (\bo{74 Ch})
+        \lb What is telecommunication; historical background of telecommunication in Nepal since 1913 A.D.
+        \hfill [8] (74 Ash)
+        \lb Why digital switching is preferred over manual switching; evolution of telecommunication in Nepal
+        \hfill [4+4] (75 Ash)
+      \item Explain the evolution of telecommunication \hfill [8] (\bo{69 Ch})
+        \lb Major milestones in the evolution of telecommunication \hfill [7] (71 Shr)
+        \lb What is a telecommunication; from its evolution, explain the concept of switching system
+        \hfill [2+10] (\textit{\bo{69 Bh}})
+      \item Switching hierarchy used in telecommunication switching system; working principle of Marconi's
+        induction coil radio transmitter \hfill [4+4] (73 Shr)
+        \lb How Marconi's induction coil radio transmitter functions as wireless technology \hfill [4] (72 Ka)
+      \item Evolution of telecommunication from telegraphy to fiber optics and wireless; the key breakthroughs \hfill [4+4] (\bo{81 Bh})
+      \item Definition of electronic communication and its network per the Electronics and Communication Act, Norway 2003; main components of telecommunication networks \hfill [3+5] (\bo{80 Bh})
+      \item Telecommunication per CCITU, Geneva 1992; classify switching systems; history of telecommunication in Nepal since 1913 A.D. \hfill [2+2+3] (\bo{76 Ch})
+      \item What is telecommunication; its evolution with reference to the development of switching system \hfill [2+6] (\bo{75 Ch})
+      \item Development of the telecommunication sector in Nepal from 1913 A.D. (short note) \hfill [4] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{Classification of Switching System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What is an exchange and its types; essential features of an exchange showing major equipment \hfill [3+5] (\texttt{\bo{80 Ch}})
+      \item Classify switching systems in telecommunication; functions of digital switching system \hfill [4+4] (\bo{73 Ch})
+        \lb Digital switching system; functions of switching system in telecommunication \hfill [8] (\bo{72 Ch})
+        \lb Role of logic or digital electronics in upgrading electromechanical switching into digital switching
+        \hfill [7] (\bo{70 Ch})
+      \item Roles and operations of an exchange; demerits of manual switching \hfill [7+3] (72 Ka)
+        \lb Basic functions of a conventional exchange \hfill [4] (\bo{74 Ch})
+        \lb What is a telephone exchange; major types of telephone exchanges \hfill [3+4] (70 Asa)
+      \item What is a telephone exchange; switching hierarchy of the telecommunication switching system \hfill [3+5] (81 Ba)
+      \item Role and need of an exchange or branch office \hfill [4] (80 Ba)
+      \item In the Strowger system, the two design approaches for subscriber access \hfill [4] (\bo{79 Bh})
+      \item Concept of exchange; telecommunication switching hierarchy \hfill [3+4] (\bo{78 Bh})
+      \item (a) Drawbacks of manual exchanges; (b) working of the Strowger mechanism, and why it began automatic switching \hfill [2] [4] (76 Ash)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Transmission Media}
+\begin{center}(4 Hours, 7 Marks)\end{center}
+
+  \subsection{Transmission Media Characteristics}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Compare twisted pair, coaxial cable and optical fiber; types of communication impairments \hfill [6+4] (\texttt{82 Shr})
+      \item Guided and unguided transmission media used in telecommunication +Fig \hfill [8] (74 Ash)
+        \lb Guided and unguided media for radio signals; compare them \hfill [10] (72 Ka)
+      \item Advantages of fiber optic cable over copper cable; suitable application of both \hfill [4+3] (\bo{70 Ch})
+      \item Mobile Vs nomadic \hfill [2] (72 Ka)
+      \item In telecommunications: (a) transmission of radio signal in twisted pair and coaxial cable; (b) role of
+        characteristic impedance in the flow of radio signal between equipment; (c) role of hybrid transformer or
+        circuit \hfill [2] [2] [2] (\bo{69 Ch})
+      \item Working of wireless technologies (high-frequency radio, microwave); their typical error rates \hfill [4+4] (\bo{81 Bh})
+      \item Transmission media used in telecommunication \hfill [8] (\bo{80 Bh})
+      \item (+) of optical fiber over twisted pair and coaxial cable; wireless transmission media in brief \hfill [2+5] (\bo{76 Ch})
+    \end{enumerate}
+
+  \subsection{Transmission Lines}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Subscriber loop or line plant in the structure of a telephone office or exchange \hfill [7] (71 Shr)
+        \lb Define subscriber loop; subscriber loop system showing cable hierarchy \hfill [1+5] (70 Asa)
+      \item Technical structure of a telephone office +Fig; the distribution plant \hfill [10] (\bo{71 Ch})
+        \lb Technical structure of a telephone exchange \hfill [4] (75 Ash)
+      \item (a) Incremental length of a transmission line with distributed L, C, R and G; (b) a 10~mW signal over 100~km at 2~dB/km must arrive at 10~mW, line noise $-138$~dBm, amplifiers of 50~dB gain and 7~dB noise factor: output SNR in dB; (c) a four-wire circuit with 20~ms round-trip delay, two-wire ends of 1~ms and 6~dB, balance return loss 3~dB, stability margin 3~dB: talker-echo attenuation and delay, listener-echo attenuation \hfill [2] [3] [3] (80 Ba)
+    \end{enumerate}
+
+  \subsection{Hybrid Transformer and Circuits}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Guided Vs unguided transmission media; operation of the hybrid transformer \hfill [3+5] (\texttt{\bo{82 Ch}})
+      \item Types of transmission media with their classes and basic characteristics; working principle of a hybrid transformer \hfill [6+4] (\texttt{\bo{81 Ch}})
+      \item Compare guided transmission media; operation of the hybrid transformer \hfill [4+4] (\texttt{\bo{80 Ch}})
+      \item What is noise and its types; need and operating mechanism of the two-wire to four-wire converter +Fig \hfill [1+3+4] (\texttt{\bo{79 Ch}})
+      \item Hybrid transformer and balancing network as a four-wire/two-wire termination set; how it eliminates
+        the singing problem \hfill [6+2] (\bo{73 Ch})
+        \lb Wireless Vs wired media +Eg; four-wire transmission system and operation of hybrid \hfill [3+5] (\bo{74 Ch})
+        \lb Types of transmission media; four-wire transmission system and operation of hybrid \hfill [2+6] (\bo{72 Ch})
+        \lb Causes of cross talk; operation of two-wire to four-wire hybrid transformer \hfill [3+5] (75 Ash)
+      \item Two Vs four wire communication; four-wire communication \hfill [4+6] (\bo{71 Ch})
+      \item Wired Vs wireless media +Eg; four-wire transmission and operation of the hybrid \hfill [3+5] (81 Ba)
+      \item Guided Vs unguided media +Eg; need and working of the two-wire to four-wire hybrid converter +Fig \hfill [3+4] (\bo{78 Bh})
+      \item How one twisted pair keeps a full duplex connection in the local loop; the two-wire to four-wire converter +Fig \hfill [2+4] (76 Ash)
+      \item Guided Vs unguided media; how two-wire to four-wire transmission is done \hfill [2+6] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{Signal and Noise Measurement}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Sources of attenuation and distortion +Fig \hfill [8] (73 Shr)
+      \item Guidelines for the transmission plan defined by CCITT in recommendation Q.40 \hfill [4] (\bo{69 Ch})
+      \item Impairments to voice channel transmission: attenuation distortion, phase distortion and noise \hfill [2+6] (\bo{79 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Signal Multiplexing}
+\begin{center}(4 Hours, 7 Marks)\end{center}
+
+  \subsection{Frequency Division and Wavelength Division Multiplex}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Explain multiplexing; compare FDM, TDM and WDM +Fig \hfill [2+6] (74 Ash)
+        \lb Compare and contrast the multiplexing techniques used in telecommunication \hfill [10] (\bo{71 Ch})
+        \lb Digital carrier system; (+) and (-) of various multiplexing techniques \hfill [6+4] (72 Ka)
+      \item Wavelength division multiplexing; its light sources' characteristics and their differences \hfill [4+4] (73 Shr)
+        \lb Why multiplexing is needed; wavelength division multiplexing \hfill [2+5] (71 Shr)
+        \lb Why pulse stuffing is needed; LED Vs LASER light sources \hfill [4+4] (\bo{74 Ch})
+      \item Define multiplexing; FDM and TDM with block diagrams \hfill [2+6] (80 Ba)
+      \item Define multiplexing; compare FDM, TDM and WDM +Fig \hfill [1+6] (\bo{78 Bh})
+      \item Define multiplexing; working of an FDM system with block diagram \hfill [7] (\bo{76 Ch})
+    \end{enumerate}
+
+  \subsection{Time Division Multiplex; North American TDM System, The European E1}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Compare FDM, TDM and WDM; T1 carrier system with frame structure, multiplexing levels and data rates \hfill [3+4] (\texttt{\bo{82 Ch}})
+      \item North American TDM Vs European E1 hierarchy, with data rates and numbers of users +Fig \hfill [8] (\texttt{\bo{81 Ch}})
+      \item What is TDM; how statistical TDM recovers the weakness of TDM; STDM frame format \hfill [4+2+2] (\texttt{\bo{80 Ch}})
+      \item Time division multiplexing; digital carrier standards T1 and E1 \hfill [2+6] (\texttt{\bo{79 Ch}})
+      \item Analog Vs digital multiplexing; the American 24 voice channel mux system \hfill [8] (\texttt{82 Shr})
+      \item T1 Vs E1 systems, showing the levels of multiplexing and data rates \hfill [8] (\bo{73 Ch})
+        \lb Working principle of TDM; T1 carrier system with frame structure and multiplexing levels \hfill [2+5] (\bo{69 Ch})
+        \lb FDM hierarchy; T carrier system with T1 frame structure, multiplexing levels and data rates \hfill [3+5] (\bo{70 Ch})
+        \lb European TDM system \hfill [7] (70 Asa)
+        \lb Frame and time slot in TDM +Eg; for first-order PCM, the American 24 voice channel multiplex system
+        \hfill [6+10] (\bo{64 Po})
+        \lb Hierarchies in digital transmission system (short note) \hfill [8] (65 Ba)
+      \item Multiplexing; why pulse stuffing is needed; TDM of analog and digital sources; complete TDM PCM system
+        with data rates \hfill [2+2+4] (\bo{72 Ch})
+      \item Strengths and weaknesses of TDM and statistical TDM; how STDM recovers TDM's weakness; STDM frame
+        format \hfill [4+2+2] (75 Ash)
+      \item Role of pulse stuffing in keeping TDM synchronized; how it keeps digital carrier data accurate \hfill [5+3] (\bo{81 Bh})
+      \item TDM and its types; pulse stuffing and why TDM needs it \hfill [3+2+3] (81 Ba)
+      \item Analog Vs digital multiplexing; the American 24 voice channel multiplex system \hfill [3+5] (\bo{80 Bh})
+      \item Wavelength division multiplexing; T carrier system with T1 frame structure, levels and data rates \hfill [3+5] (\bo{79 Bh})
+      \item North American (T1) and European (E1) frame structures and hierarchies, with the bit rate of each level \hfill [6] (76 Ash)
+      \item Multiplexing techniques; North American and European TDM standards with hierarchies and data rates \hfill [4+4] (\bo{75 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Digital Switching}
+\begin{center}(8 Hours, 14 Marks)\end{center}
+
+  \subsection{Digital Telephone Exchange}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Three modes of dual-processor architecture in an electronic switching system using centralized SPC \hfill [8] (\texttt{\bo{82 Ch}})
+      \item Working principle of the digital telephone exchange \hfill [4] (\texttt{82 Shr})
+      \item Stored program control (SPC) in digital exchange (short note) \hfill [4] (\texttt{\bo{80 Ch}})
+      \item Working principle of a digital telephone exchange \hfill [10] (70 Asa)
+        \lb Working principle of a digital telephone exchange with block diagram \hfill [12] (\textit{\bo{69 Bh}})
+        \lb Working principle of an electronic exchange +Fig \hfill [4+12] (65 Ba)
+        \lb Digital telephone exchange (short note) \hfill [10] (\bo{65 Ma})
+      \item Three modes of dual-processor architecture in an electronic switching system using centralized SPC
+        \hfill [8] (\bo{73 Ch})
+        \lb Configurations of a dual processor architecture in a digital or SPC exchange \hfill [6] (\bo{69 Ch})
+      \item Economic and technical (+) of PCM switching compared to analog switching \hfill [4] (\bo{74 Ch})
+      \item (+) and issues of PCM switching; stored program control (SPC) \hfill [4+4] (81 Ba)
+      \item Working principle of the digital telephone exchange; cross points in three-stage switching \hfill [4+4] (\bo{80 Bh})
+      \item Modes of operation of the dual processor configuration in a centralized digital exchange \hfill [6] (\bo{79 Bh})
+      \item Stored program control (SPC); modes of dual processor architecture in centralized SPC \hfill [2+5] (\bo{76 Ch})
+      \item Dual processor architecture in SPC exchanges (short note) \hfill [4] (76 Ash)
+    \end{enumerate}
+
+  \subsection{Space (S) Switch}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item (+) of multi-stage over single-stage switching; cross points in a three-stage switching system with arrays of 4 input lines and 5 second-stage arrays; draw it \hfill [3+5] (\texttt{\bo{79 Ch}})
+      \item Design a space switch with the input trunks, output trunks and connection memory below; how many
+        virtual paths are required; write each output channel of the output trunks in time $t_0$ to $t_3$ with
+        respect to the decode logic \hfill [5+1+2] (74 Ash)
+        {\small\setlength{\tabcolsep}{3.5pt}
+        \\ \mbox{}\hfill
+        \begin{tabular}{|c|*{20}{c|}}
+          \hline
+          Input trunk & \multicolumn{4}{c|}{I$_1$} & \multicolumn{4}{c|}{I$_2$} & \multicolumn{4}{c|}{I$_3$} & \multicolumn{4}{c|}{I$_4$} & \multicolumn{4}{c|}{I$_5$} \\ \hline
+          Channels & A$_4$ & A$_3$ & A$_2$ & A$_1$ & B$_4$ & B$_3$ & B$_2$ & B$_1$ & C$_4$ & C$_3$ & C$_2$ & C$_1$ & D$_4$ & D$_3$ & D$_2$ & D$_1$ & E$_4$ & E$_3$ & E$_2$ & E$_1$ \\ \hline
+        \end{tabular}\hfill\mbox{}
+        \\ \mbox{}\hfill
+        \begin{tabular}{|c|*{20}{c|}}
+          \hline
+          Connection memory & \multicolumn{5}{c|}{O$_1$} & \multicolumn{5}{c|}{O$_2$} & \multicolumn{5}{c|}{O$_3$} & \multicolumn{5}{c|}{O$_4$} \\ \hline
+          $t_0$ & 0&0&1&0&0 & 0&1&0&0&0 & 1&0&0&0&0 & 0&0&0&1&0 \\ \hline
+          $t_1$ & 1&0&0&0&0 & 0&0&1&0&0 & 0&1&0&0&0 & 0&0&0&0&1 \\ \hline
+          $t_2$ & 0&0&0&0&1 & 0&0&0&1&0 & 0&0&1&0&0 & 1&0&0&0&0 \\ \hline
+          $t_3$ & 0&1&0&0&0 & 1&0&0&0&0 & 0&0&0&1&0 & 0&0&1&0&0 \\ \hline
+        \end{tabular}\hfill\mbox{}
+        \\ \mbox{}\hfill (connection memory $\rightarrow$ decode logic)\hfill\mbox{}}
+      \item Basic switching functions; how many cross points in a three-stage switching system with first-stage
+        arrays of 4 input lines and 4 second-stage arrays; draw it \hfill [3+5] (\bo{72 Ch})
+        \lb (+) and issues of PCM switching against analog switching; cross points in a three-stage switching
+        system with arrays of 4 input lines and 5 second-stage arrays; draw it \hfill [3+5] (73 Shr)
+      \item Working principle of the space switch (S) in digital switching, with block and logical diagram; why TST,
+        and not TS or ST, switches are used \hfill [6+6] (\textit{\bo{69 Bh}})
+        \lb Space switch and its working; working principle and drawbacks of two-stage space-time switch; solving
+        the drawbacks \hfill [2+6+6+6] (\bo{65 Ma})
+      \item Cross points and switching arrays; three-stage switching and its number of cross points \hfill [2+6] (\bo{81 Bh})
+      \item Design a three-stage 200 $\times$ 200 switch with groups of n = 20 lines and k = 4 middle-stage crossbars; redesign it by the Clos criterion with minimum cross points \hfill [8] (\bo{78 Bh})
+      \item TST Vs STS; design a three-stage switch with first-stage arrays of 5 input lines and 6 second-stage arrays; total cross points \hfill [3+6] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{Time (T) Switch}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Time (T) switch used in digital telephone exchange \hfill [5] (70 Asa)
+        \lb Principle of time division switching; operation of time division space switch \hfill [2+5] (71 Shr)
+        \lb Time (T) switch and its working; can a two-stage time-space (TS) switch make a switching network; if not,
+        why, and how it is solved \hfill [1+4+1+10] (\bo{64 Po})
+        \lb Working principle of time switch and space switch; their drawbacks and how they are solved
+        \hfill [5+5+4] (\bo{68 Bh})
+      \item Working of the TSI (time switch) in random read, sequential write mode \hfill [8] (81 Ba)
+      \item Working of the TSI switch in sequential read, random write mode \hfill [8] (\bo{76 Ch})
+      \item In a time slot interchanger, compare sequential write / random read with random write / sequential read \hfill [5] (76 Ash)
+    \end{enumerate}
+
+  \subsection{ST, TS, STS and TST Switch; Comparison between TST and STS Switch}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Operation of TST and STS switches +Fig \hfill [4+4] (\texttt{\bo{82 Ch}})
+      \item Define the Clos network; derive the blocking probability of STS and TST switches and compare them \hfill [2+3+3] (\texttt{\bo{81 Ch}})
+      \item (+) of multi-stage switching; TST Vs STS switch +Fig with their blocking probabilities \hfill [2+6] (\texttt{\bo{80 Ch}})
+      \item S and T switches; show that a 3-stage STS or TST network minimizes the problems of a 2-stage TS or ST network \hfill [2+6] (\texttt{82 Shr})
+      \item Compare TST and STS switches used in digital telephone exchange \hfill [6] (72 Ka)
+        \lb TST Vs STS switch \hfill [4] (75 Ash)
+        \lb Space switch and time switch; STS Vs TST, with telephone switching diagram \hfill [8] (\bo{73 Ch})
+        \lb TST and STS (short note) \hfill [4] (74 Ash)
+      \item Drawbacks of ST and TS switches and how the STS switch solves them \hfill [2+2+4] (\bo{70 Ch})
+        \lb Space and time switches; show that a 3-stage STS or TST network minimizes the problems of a 2-stage ST or
+        TS network \hfill [2+6] (\bo{69 Ch})
+      \item (+) of multi-stage over single-stage switching; TST switching +Fig and its blocking probability
+        \hfill [2+6] (73 Shr)
+        \lb Multistage switching; STS switching +Fig and its blocking probabilities \hfill [2+6] (\bo{72 Ch})
+        \lb Combination switch; working principle of a 3-stage combination switch with block diagram \hfill [2+6] (71 Shr)
+        \lb Principles of digital exchange; non-blocking switches with a 3-stage switching matrix \hfill [4+6] (\bo{71 Ch})
+      \item Roles of time and space switches in digital exchanges; how combinations such as STTS and TSST extend networks \hfill [4+4] (\bo{81 Bh})
+      \item Blocking and non-blocking switching; the condition for a digital switch to be non-blocking +Eg \hfill [3+5] (\bo{80 Bh})
+      \item (a) Derive the blocking probability of STS and TST and show TST's is lower; (b) a TST switch with a 120-slot secondary multiplex: slots needed in the space stage for non-blocking, and blocking probability with 120, 150 and 200 slots \hfill [6] [6] (80 Ba)
+      \item (+) of multi-stage switching; TST switching +Fig and its blocking probability \hfill [3+4] (\bo{79 Bh})
+      \item Multistage switching; TST switching +Fig and its blocking probability \hfill [2+5] (\bo{78 Bh})
+      \item Derive the necessary conditions for a 3-stage network to be strictly non-blocking \hfill [7] (76 Ash)
+      \item ST switch (short note) \hfill [4] (81 Ba)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Signaling System}
+\begin{center}(4 Hours, 7 Marks)\end{center}
+
+  \subsection{Classification of Signaling Systems: CAS and CCS}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Signaling in communication systems; its forms and types in a telecom network \hfill [10] (\bo{71 Ch})
+        \lb Signaling; channel associated Vs common channel signaling \hfill [2+5] (71 Shr)
+      \item Block diagram of channel associated signaling; how CCS gives faster call set-up and better trunking efficiency \hfill [4] (\bo{79 Bh})
+      \item Design considerations for an in-channel multi-frequency signaling system \hfill [4] (76 Ash)
+    \end{enumerate}
+
+  \subsection{ITU Common Channel Signaling System \#7 (SS7)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Common channel signaling (CCS); SS7 protocol stack with block diagram \hfill [2+5] (\texttt{\bo{82 Ch}})
+      \item Importance of signaling; major building blocks and protocols of the SS7 network \hfill [4+4] (\texttt{\bo{81 Ch}})
+      \item In-channel Vs common channel signaling; types of signaling links in an SS7 network \hfill [4+4] (\texttt{\bo{80 Ch}})
+      \item Common channel signaling; basic call set-up using SS7 \hfill [2+6] (\texttt{\bo{79 Ch}})
+      \item CCS7 terminology \hfill [4] (\texttt{82 Shr})
+      \item Common channel signaling system (SS7) protocol structure \hfill [8] (\bo{74 Ch})
+        \lb CCS7 protocol stack; why common channel is preferred over in-channel signaling \hfill [6+2] (\bo{73 Ch})
+        \lb Why signaling is important; SS7 protocol stack \hfill [2+6] (\bo{72 Ch})
+      \item Signaling system; reason behind the development of SS7 \hfill [2+6] (74 Ash)
+        \lb Common channel signaling; working principle of SS7 \hfill [2+6] (\bo{69 Ch})
+        \lb (+) of SS7; its working principle \hfill [2+5] (\bo{70 Ch})
+        \lb CCS; basic call set-up in SS7 \hfill [2+6] (75 Ash)
+      \item Major building blocks of an SS7 network; the links used in it \hfill [5+3] (70 Asa)
+      \item Message transfer parts; addressing of the signaling units \hfill [6+4] (72 Ka)
+        \lb Signaling connection control part; its message structure \hfill [2+6] (73 Shr)
+      \item Main signaling points of SS7 and their roles; functions of STPs, SSPs and SCPs \hfill [4+4] (\bo{81 Bh})
+      \item Why signaling is important; the ITU-T common channel signaling system 7 \hfill [2+6] (81 Ba)
+      \item CCS7 network architecture; CCS7 terminology \hfill [4+4] (\bo{80 Bh})
+      \item SS7; steps of call set-up and release \hfill [2+6] (80 Ba)
+      \item Purpose of the message transfer part; functions and frame formats of MTP levels 1, 2 and 3 \hfill [4] (\bo{79 Bh})
+      \item Why signaling is required; signaling activities in a telephone system; SS7 protocol architecture with labels \hfill [1+2+4] (\bo{78 Bh})
+      \item Sequence of steps during a call in SS7 \hfill [7] (\bo{76 Ch})
+      \item SS7 stack Vs the OSI layers; purpose and format of MTP-L2 signal units \hfill [2+6] (76 Ash)
+      \item In-channel Vs common channel signaling; CCS7 architecture with block diagram and protocol stack \hfill [3+5] (\bo{75 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Telephone Traffic}
+\begin{center}(9 Hours, 16 Marks)\end{center}
+
+  \subsection{Network Traffic Load and Parameters}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Formulas used in the traffic engineering decision tree; 20 servers carry 10 erlangs, average call 3 minutes: calls put through by a single server and by the group in one hour \hfill [3+5] (\texttt{\bo{79 Ch}})
+      \item A trunk group carries all traffic offered by a Poisson process of two calls per minute, average holding time 2 min: (a) percentage of traffic carried by the first five circuits, (b) traffic carried by all the remaining circuits \hfill [4+4] (\texttt{82 Shr})
+      \item In telecommunications: (a) the role of traffic engineering; (b) two methods of calculating traffic
+        intensity \hfill [9] [6] (\bo{69 Ch})
+        \lb Importance of traffic engineering and its unit \hfill [12] (\bo{65 Ma})
+        \lb Major tasks and goals of traffic engineering; types of busy hour defined by CCITT in recommendation E.600
+        \hfill [3+3] (70 Asa)
+        \lb Guidelines of CCITT to measure the busy hour in recommendation E.600 \hfill [4] (\bo{73 Ch})
+        \lb Telephone traffic engineering (short note) \hfill [10] (\textit{\bo{69 Bh}})
+        \lb Traffic engineering (short note) \hfill [10] (\bo{68 Bh})
+      \item Define traffic intensity; its measurement in CCS, CM and CS \hfill [3+5] (\bo{70 Ch})
+      \item A group of 30 servers carry traffic of 15 E; average call duration 3 minutes; find the number of calls put
+        through by a single server and by the group as a whole in 1 hour \hfill [5] (71 Shr)
+        \lb Same numbers (30 servers, 15 E, 3 minutes) \hfill [5] (70 Asa)
+        \lb A group of 25 servers carry traffic of 5 E; average call duration 4 minutes; same two quantities
+        \hfill [10] (\bo{71 Ch})
+      \item On average one call arrives every 5 seconds; during a period of 10 seconds find the probability that
+        (i) no call arrives, (ii) one call arrives, (iii) two calls arrive, (iv) more than two calls arrive
+        \hfill [8] (\bo{74 Ch})
+      \item Traffic intensity and GoS; average call 2 minutes, a call has lasted 4 minutes: probability it (a) lasts at least another 4 minutes, (b) ends within the next 4 minutes \hfill [2+2+2+2] (\bo{76 Ch})
+      \item A device must start within an average 10~ms of a calling signal: (i) held 50~ms per call, how many calls an hour; (ii) for 18,000 calls an hour, the maximum average holding time \hfill [2+4] (76 Ash)
+    \end{enumerate}
+
+  \subsection{Loss System: Grade of Service (GOS) and Blocking Probability}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item In the busy hour 30 E is offered to a group of trunks; all trunks are busy for 12 s in total and two calls are lost: (a) average calls carried, (b) average call duration, (c) show the average calls offered during one average call duration is 30 \hfill [3] [3] [2] (\texttt{\bo{82 Ch}})
+      \item Define lost calls and grade of service; in a busy hour 600 calls are offered and 40 lost, average call duration 120 s: traffic offered, carried, lost, GoS and duration of congestion \hfill [2+6] (\texttt{\bo{80 Ch}})
+      \item Infinite system and pure loss system; the teletraffic Engset model \hfill [4+4] (\texttt{\bo{80 Ch}})
+      \item Objectives of traffic engineering; the Engset formula \hfill [3+5] (\texttt{82 Shr})
+      \item Grade of service (short note) \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Extended Erlang B (short note) \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Define blockage, lost calls and grade of service; in a busy hour 800 calls are offered to a group of
+        trunks and 50 are lost, average call duration 3 minutes; find traffic offered, carried traffic, lost traffic,
+        GoS and duration of congestion \hfill [2+6] (74 Ash)
+        \lb In the busy hour 1200 calls are offered to a group of trunks and 6 are lost, average call duration
+        3 minutes; find (a) traffic offered, (b) traffic carried, (c) traffic lost, (d) GoS, (e) total duration of
+        congestion \hfill [2+2+2+1+1] (\bo{73 Ch})
+        \lb In the busy hour 30 E is offered to a group of trunks; all trunks are busy for 12 s in total and two calls
+        are lost; find (i) average number of calls carried, (ii) average call duration; (iii) show that the average
+        number of calls offered during one average call duration is 30 \hfill [3+3+2] (75 Ash)
+      \item Define GOS and blocking probability in a loss system and differentiate them \hfill [3] (\bo{74 Ch})
+      \item Formulas used in the telecommunication traffic engineering decision tree; blocking formulas for
+        infinite sources \hfill [4+4] (73 Shr)
+        \lb Same, with the blocking formulas for finite sources \hfill [4+4] (\bo{72 Ch})
+      \item Pure loss system; the teletraffic binomial model \hfill [2+6] (\bo{72 Ch})
+        \lb Pure loss system; Engset model \hfill [4+6] (72 Ka)
+      \item GOS and blocking probability in a loss system; how they are used to design and evaluate networks \hfill [4+4] (\bo{81 Bh})
+      \item Define GOS and busy hour; 1400 calls offered and 14 lost, average 3 minutes: traffic offered, GOS, traffic carried \hfill [2+2+2+2] (81 Ba)
+      \item Objectives of traffic engineering; the Engset formula \hfill [3+5] (\bo{80 Bh})
+      \item 1000 calls offered and 5 lost in the busy hour, average 4 minutes: (a) traffic offered, (b) carried, (c) lost, (d) GoS, (e) total congestion time \hfill [8] (80 Ba)
+      \item Blocking formulas for infinite sources; 40 subscribers make calls totalling 4800 s in 20 minutes: offered load and average subscriber traffic \hfill [4+4] (\bo{79 Bh})
+      \item GOS Vs blocking probability; 600 calls offered and 40 lost, average 2.5 minutes: offered, carried and lost traffic, GoS and congestion time \hfill [2+6] (\bo{78 Bh})
+      \item 40 E offered; all trunks busy for 20 s in total and four calls lost: (i) average calls carried, (ii) average call duration, (iii) show that the calls offered during one average call duration is 40 \hfill [3+3+2] (\bo{75 Ch})
+      \item Tele-traffic models with finite and infinite sources (short note) \hfill [4] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{Delay System: Queuing Theory}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Queuing system; characteristics of a simple system in Kendall's notation \hfill [4+4] (\texttt{\bo{81 Ch}})
+      \item Queuing system; characteristics of a simple system in Kendall's notation \hfill [2+6] (\texttt{82 Shr})
+      \item Kendall's notation; a PCO in a busy part of town is used by 150 persons a day, average holding time 1.5 minutes, and the public asks for another; analyse using M/M/1 \hfill [3+5] (\texttt{\bo{79 Ch}})
+      \item Queuing system; characteristics of simple queuing systems with Kendall's notation \hfill [2+6] (73 Shr)
+        \lb Characteristics of a simple queuing system; Kendall-Lee notation \hfill [2+6] (75 Ash)
+        \lb Queuing theory in delay system (short note) \hfill [10] (\bo{65 Ma})
+      \item A public call office in a busy part of town is used by 300 persons a day, average holding time
+        5 minutes; the public asks for a second one because waits are long; analyse using an M/M/1 queue whether the
+        suggestion deserves serious consideration \hfill [5] (\bo{70 Ch})
+      \item Principles of queuing theory in delay systems; how it manages delays and improves service \hfill [8] (\bo{81 Bh})
+      \item Kendall-Lee notation for queuing systems +Eg \hfill [8] (\bo{80 Bh})
+      \item Queuing system; characteristics of simple queuing systems in Kendall's notation \hfill [3+5] (\bo{79 Bh})
+      \item Kendall-Lee notation of Erlang's delay model; derive its blocking probability \hfill [7] (76 Ash)
+      \item Kendall-Lee notation for queuing system (short note) \hfill [4] (\bo{76 Ch})
+    \end{enumerate}
+
+  \subsection{Numbering Plans, Charging Plans}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Basic charging plan needs of a telecommunication company \hfill [4] (\texttt{\bo{81 Ch}})
+      \item A numbering plan as per ITU rules and regulation \hfill [4] (\texttt{\bo{80 Ch}})
+      \item National numbering planning according to E.164 (short note) \hfill [4] (\texttt{82 Shr})
+      \item National and international numbering plans, with types and examples \hfill [8] (\bo{73 Ch})
+        \lb Numbering plan for national and international telephony \hfill [4] (75 Ash)
+        \lb Numbering plan for land line telephone exchange (short note) \hfill [8] (71 Shr)
+        \lb Telephone numbering in PSTN (short note) \hfill [4] (74 Ash)
+      \item National numbering plan according to E.164 \hfill [5] (\bo{74 Ch})
+        \lb E.164 for Nepal \hfill [4] (73 Shr)
+      \item Charging plan used in a telephone network \hfill [4] (70 Asa)
+        \lb Basic charging plan needs of a telecommunication company \hfill [4] (\bo{72 Ch})
+      \item Numbering plan; international and national numbering plans with format \hfill [2+6] (81 Ba)
+      \item Traffic intensity and GoS; national numbering plan with standard format \hfill [4+4] (80 Ba)
+      \item E.164 for Nepal \hfill [3] (80 Ba)
+      \item As a telecom engineer planning telephone service extension to a remote area: the network services and plans to consider, argued \hfill [7] (\bo{78 Bh})
+      \item National and international numbering plans with types and examples \hfill [8] (\bo{76 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Telecommunication Regulation}
+\begin{center}(2 Hours, 4 Marks)\end{center}
+
+  \subsection{Purpose of ITU}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Purposes of ITU; how NTA helps regulation and development of telecom in Nepal \hfill [3+5] (\texttt{\bo{82 Ch}})
+      \item Purpose, duties and responsibilities of ITU \hfill [10] (\bo{71 Ch})
+        \lb Purpose of ITU \hfill [6] (71 Shr)
+        \lb Roles of ITU \hfill [4] (75 Ash)
+        \lb Purpose of ITU; how NTA helps regulation and development of telecom in Nepal \hfill [3+5] (\bo{74 Ch})
+      \item Standards matter to the systematic development of the sector; strategic objectives of ITU-T activities
+        that realize the mission of the telecommunication standardization sector \hfill [8] (74 Ash)
+      \item Main activities and purpose of ITU \hfill [3+5] (\bo{80 Bh})
+      \item (a) Functions of ITU-R, ITU-D and ITU-T; (b) roles of member states, regulators and service providers in removing ICT accessibility barriers \hfill [5] [3] (\bo{79 Bh})
+      \item Purpose and roles of ITU; how NTA regulates and develops telecom in Nepal \hfill [3+4] (\bo{76 Ch})
+      \item Functions of the three sectors of ITU \hfill [4] (76 Ash)
+    \end{enumerate}
+
+  \subsection{NTA (Nepal Telecommunications Authority)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Functions and duties of NTA; what IEEE, ITU-R, ITU-T and FCC stand for and their roles \hfill [4+2] (\texttt{82 Shr})
+      \item Regulations of Nepal Telecommunications Authority \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Role of NTA in developing the telecommunication sector of Nepal \hfill [4] (\texttt{\bo{80 Ch}})
+      \item Functions and duties of NTA \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Role of NTA in developing the telecommunication sector of Nepal \hfill [4] (\bo{70 Ch})
+        \lb Roles NTA plays in the development of telecommunication in Nepal \hfill [4] (73 Shr)
+        \lb Functions and duties of NTA; sectors of ITU \hfill [4] (\bo{73 Ch})
+        \lb Regulations of Nepal Telecommunications Authority \hfill [4] (\bo{72 Ch})
+        \lb Nepal Telecommunications Authority (short note) \hfill [4] (70 Asa)
+      \item Important features of Nepal Telecommunication Act 2053 \hfill [4] (72 Ka)
+      \item NTA's role in promoting competition and fair practice; how it handles monopoly and consumer rights \hfill [4+4] (\bo{81 Bh})
+      \item Role NTA plays in developing telecommunication in Nepal \hfill [3] (80 Ba)
+      \item Roles of NTA in Nepal's telecommunication; major roles of ITU \hfill [4+2] (\bo{78 Bh})
+      \item Role of NTA in Nepal's telecommunication sector \hfill [5] (\bo{75 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Data Communication}
+\begin{center}(10 Hours, 18 Marks)\end{center}
+
+  \subsection{Switching Techniques in Data Communication}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Operation of circuit switching and message switching +Fig \hfill [6] (\texttt{\bo{82 Ch}})
+      \item Types of switching strategies used in data communication \hfill [8] (\texttt{\bo{80 Ch}})
+      \item Packet switching (short note) \hfill [4] (\texttt{82 Shr})
+      \item Datagram network (short note) \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Switching techniques in data communication \hfill [2+14] (65 Ba)
+        \lb Switching techniques in data communication (short note) \hfill [10] (\textit{\bo{69 Bh}})
+      \item Virtual-circuit network (short note) \hfill [4] (\bo{74 Ch})
+      \item Datagram network (short note) \hfill [4] (\bo{81 Bh})
+      \item Virtual-circuit network (short note) \hfill [4] (81 Ba)
+      \item Datagram network (short note) \hfill [4] (\bo{80 Bh})
+      \item Datagram switching Vs virtual circuit switching \hfill [2] (76 Ash)
+      \item Circuit switching Vs packet switching \hfill [4] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{IP Switching}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item IP switching with its switch structure \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Voice over IP (VoIP) (short note) \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Nepal Telecom lets you call an ordinary phone from a PC, so the voice passes through both the internet
+        and the telephone network; discuss how this might be done \hfill [8] (74 Ash)
+      \item IP telephony or IP switching or VoIP (short note) \hfill [12] (70 Asa)
+        \lb IP telephone system (short note) \hfill [9] (\bo{70 Ch})
+        \lb IP switching (short note) \hfill [5] (72 Ka)
+      \item IP switching (short note) \hfill [4] (81 Ba)
+      \item IP telephone system, briefly \hfill [5] (\bo{79 Bh})
+      \item How IP switching and soft switching let a PC running Skype call a telephone on the PSTN \hfill [5] (76 Ash)
+    \end{enumerate}
+
+  \subsection{Soft Switching}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Soft switching, in brief \hfill [4] (\texttt{\bo{82 Ch}})
+      \item Soft switching; its architecture and management \hfill [2+4] (\texttt{\bo{81 Ch}})
+      \item Soft switching (short note) \hfill [4] (\texttt{82 Shr})
+      \item Soft switching (short note) \hfill [4] (\texttt{\bo{80 Ch}})
+      \item Soft switching; its architecture, functions and management \hfill [2+6] (73 Shr)
+      \item Soft switching (short note) \hfill [4] (\bo{81 Bh})
+      \item Soft switching (short note) \hfill [4] (\bo{80 Bh})
+      \item Soft switching; its architecture and management \hfill [2+4] (80 Ba)
+      \item Soft switching; its architecture, functions and management \hfill [2+6] (\bo{78 Bh})
+    \end{enumerate}
+
+  \subsection{Routing and Flow Control}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Routing and flow control (short note) \hfill [4] (\texttt{82 Shr})
+      \item Adaptive and non-adaptive routing algorithms in data communication \hfill [8] (74 Ash)
+        \lb Adaptive and non adaptive algorithm (short note) \hfill [4] (75 Ash)
+        \lb Routing algorithm in data communication (short note) \hfill [10] (\textit{\bo{69 Bh}})
+        \lb Routing algorithm in data communication (short note) \hfill [10] (\bo{65 Ma})
+      \item (I) of routing and flow control in data communication; dynamic routing \hfill [2+2+3] (71 Shr)
+        \lb Flow control in a data communication network \hfill [4] (\bo{69 Ch})
+      \item Adaptive and non-adaptive routing algorithms in data communication \hfill [4+4] (81 Ba)
+      \item Link-state and distance-vector routing with Dijkstra's and Bellman-Ford algorithms \hfill [6] (80 Ba)
+      \item Static and dynamic routing algorithms in data communication \hfill [6] (\bo{76 Ch})
+      \item Show by example that link-state routing is an adaptive algorithm \hfill [6] (76 Ash)
+      \item Types of flow control mechanisms in data communication \hfill [6] (\bo{75 Ch})
+    \end{enumerate}
+
+  \subsection{ISDN}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Explain ISDN; types of ISDN channels \hfill [6+2] (\texttt{\bo{82 Ch}})
+      \item ISDN and the types of ISDN channels in detail \hfill [8] (\texttt{\bo{81 Ch}})
+      \item What is ISDN; its architecture, services and channels \hfill [1+3+2+2] (\texttt{\bo{79 Ch}})
+      \item ISDN with its interfaces; its channels \hfill [8] (\bo{74 Ch})
+        \lb Integrated services digital network; types of ISDN channels \hfill [6+2] (\bo{73 Ch})
+        \lb Interfaces available in ISDN \hfill [5] (71 Shr)
+      \item ISDN service connections \hfill [10] (\bo{71 Ch})
+        \lb Basic services in ISDN with its architecture \hfill [4+4] (\bo{69 Ch})
+        \lb Architecture of ISDN network (short note) \hfill [4] (75 Ash)
+      \item ISDN (short note) \hfill [10] (\bo{68 Bh})
+        \lb ISDN (short note) \hfill [9] (\bo{70 Ch})
+        \lb ISDN (short note) \hfill [5] (72 Ka)
+        \lb ISDN (short note) \hfill [4] (\bo{72 Ch})
+      \item Interfaces and channels available in ISDN \hfill [4+4] (\bo{78 Bh})
+      \item ISDN; its architecture with block diagram; its channels \hfill [2+4+2] (\bo{75 Ch})
+      \item ISDN (short note) \hfill [4] (\bo{76 Ch})
+      \item ISDN structure, services, reference points and channels (short note) \hfill [4] (76 Ash)
+    \end{enumerate}
+
+  \subsection{DSL}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Digital subscriber line (DSL) (short note) \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Working principle, topology and modem connection of ADSL \hfill [8] (75 Ash)
+        \lb Operation of ADSL showing modem connection and its topology \hfill [6] (71 Shr)
+        \lb Operation of ADSL showing modem connection and its topology \hfill [6] (\bo{69 Ch})
+      \item DSL and ADSL (short note) \hfill [9] (\bo{70 Ch})
+        \lb DSL and ADSL (short note) \hfill [5] (72 Ka)
+        \lb DSL (Digital Subscriber Line) (short note) \hfill [6] (70 Asa)
+        \lb ADSL (short note) \hfill [4] (\bo{74 Ch})
+        \lb ADSL (short note) \hfill [4] (\bo{72 Ch})
+      \item Asynchronous Vs synchronous DSL; modems used in ADSL \hfill [2+4] (\bo{79 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Extra (older course, outside the syllabus)}
+\begin{center}(DTMF sets, line coding, protocols and LANs: asked up to 2072, not in the 2076 syllabus)\end{center}
+
+  \subsection{DTMF Telephone Set}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item DTMF Vs pulse dialing telephone set; design features of the DTMF telephone set \hfill [2+14] (\bo{64 Po})
+        \lb (+) of DTMF over conventional pulse dialing; design features of the DTMF set \hfill [4+12] (\bo{68 Bh})
+        \lb ``Talk off'' in a DTMF set connected to a digital exchange; design features that protect it from talk off
+        \hfill [2+2+12] (65 Ba)
+        \lb (+) and (-) of the DTMF telephone set \hfill [8] (\bo{70 Ch})
+        \lb (+) and (-) of the DTMF telephone set \hfill [4] (72 Ka)
+      \item Operation of a rotary dial and its drawbacks \hfill [4] (80 Ba)
+      \item (a) Pulse dialing waveform for the number 401; (b) time to dial 011-91-44-414630 on a rotary dial: 600~ms per digit rotation, 10 pulses/s with 10\% tolerance, 200~ms inter-digit gap, 33\% duty ratio \hfill [1] [3] (\bo{79 Bh})
+    \end{enumerate}
+
+  \subsection{Line Coding in PCM}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Why line coding is needed before PCM signals go to the digital line; justify that unipolar NRZ, RZ and
+        bipolar AMI cannot be used \hfill [4+12] (\bo{65 Ma})
+        \lb Why line coding is required in PCM; can NRZ, RZ and AMI be used; if not, why, and which coding solves it
+        \hfill [2+1+8+5] (65 Ba)
+        \lb Line coding principles in PCM system (short note) \hfill [10] (\bo{64 Po})
+    \end{enumerate}
+
+  \subsection{Protocols, OSI and LANs}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Communication protocol and why data communication needs it \hfill [12] (\textit{\bo{69 Bh}})
+        \lb Communication protocol and why data communication needs it \hfill [1+11] (\bo{65 Ma})
+        \lb Protocol and why it is needed in data communication \hfill [2+10] (\bo{64 Po})
+        \lb Communication protocol; OSI architecture in data communication \hfill [2+14] (\bo{68 Bh})
+        \lb OSI architecture in data communication (short note) \hfill [8] (65 Ba)
+      \item Ethernet; its working principle in view of CSMA and CSMA/CD \hfill [2+10] (\textit{\bo{69 Bh}})
+        \lb Ethernet (short note) \hfill [10] (\bo{64 Po})
+      \item Internet structure +Fig; role of repeater, bridge, router and gateway \hfill [4+10] (\bo{68 Bh})
+      \item IBM ring LAN (short note) \hfill [10] (\bo{68 Bh})
+        \lb Network topologies and IBM ring LAN (short note) \hfill [10] (\bo{64 Po})
+        \lb Cambridge ring LAN (short note) \hfill [8] (65 Ba)
+    \end{enumerate}
+
+\end{document}

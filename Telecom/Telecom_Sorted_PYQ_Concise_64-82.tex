@@ -1,0 +1,159 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titlesec}
+\parindent 0pt
+\setlength{\columnsep}{18pt}
+\setlist{noitemsep, topsep=1pt, leftmargin=1.4em}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries Telecommunication (EX 756 / EX 703)}\\[0.15em]
+  {\normalsize Concise PYQ}
+\end{center}
+\vspace{-0.4em}
+\small
+\textbf{Notes:} TU IOE PYQ 2064--2082, 31 papers: 26 old course EX 703 (BEX, IV/I, 80 marks; 2075 Ch--2081 Bh from digitalnce.com) and 5 of the BEI course EX 756 itself (IV/II, 2079--2082, bullets marked EX 756), sorted by the EX 756 syllabus (8 chapters). Regular = \textbf{bold}, Back = normal in the Detailed. Chapter marks out of 80 from the syllabus evaluation scheme. Ch 9 = older-course topics (DTMF, line coding, protocols, LANs).
+Marks in (); unique values only. Chapter and bullet order mirrors the Detailed PYQ.
+Keys: (I)=Importance/Need \quad (+)=Advantage \quad (-)=Disadvantage \quad +Fig=Figure \quad +Eg=Example \quad Vs=Compare/Differentiate.
+\vspace{2pt}
+\hrule
+\vspace{4pt}
+
+\begin{multicols}{2}
+\footnotesize
+
+\section*{1. Telecommunication Networks \normalsize(7)}
+\begin{itemize}
+  \item \textbf{Evolution} --- definition (CCITU 1992) + history in Nepal since 1913; digital Vs manual + Nepal \hfill (8)(4+4)
+    \begin{itemize}
+      \item evolution; milestones; evolution $\rightarrow$ concept of switching \hfill (8)(7)(2+10)
+      \item switching hierarchy + Marconi's induction coil transmitter \hfill (4+4)(4)
+    \end{itemize}
+  \item \textbf{Switching systems} --- classify + functions of digital switching; digital electronics replacing electromechanical \hfill (4+4)(8)(7)
+    \begin{itemize}
+      \item exchange roles + demerits of manual switching; conventional exchange functions; types of exchange \hfill (7+3)(4)(3+4)
+    \end{itemize}
+  \item \textbf{EX 756}: evolution w.r.t. switching; switching hierarchy + evolution to the telephone; evolution + digital switching functions; exchange types + features \hfill (2+6)(5+3)(4+4)(3+5)
+  \item \textbf{EX 703, 2075--2081}: telegraphy-to-fiber evolution; Norway-Act definition + network components; CCITU definition + switching classes + Nepal since 1913; exchange + hierarchy; manual drawbacks, Strowger \hfill (4+4)(3+5)(2+2+3)(2+6)(3+4)(4)(2)
+\end{itemize}
+
+\section*{2. Transmission Media \normalsize(7)}
+\begin{itemize}
+  \item \textbf{Guided \& unguided} media +Fig, compare \hfill (8)(10)
+    \begin{itemize}
+      \item fiber Vs copper + applications; mobile Vs nomadic; twisted pair / coax, characteristic impedance, hybrid role \hfill (4+3)(2)
+    \end{itemize}
+  \item \textbf{Subscriber loop} / line plant + cable hierarchy; telephone office structure + distribution plant \hfill (7)(1+5)(10)(4)
+  \item \textbf{Hybrid} + balancing network, singing; four-wire system + hybrid (+ wired Vs wireless, media types, cross talk); two Vs four wire \hfill (6+2)(3+5)(2+6)(4+6)
+  \item Attenuation \& distortion sources +Fig; CCITT transmission plan Q.40 \hfill (8)(4)
+  \item \textbf{EX 756}: guided Vs unguided / media classes + hybrid; twisted pair, coax, fiber + impairments; noise + two-to-four-wire converter \hfill (3+5)(6+4)(4+4)(1+3+4)
+  \item \textbf{EX 703, 2075--2081}: HF radio \& microwave; media; fiber (+) \& wireless; line constants + SNR + echo numericals; four-wire, hybrid, full duplex; voice impairments \hfill (4+4)(8)(2+5)(3)(3+5)(3+4)(2+4)(2+6)
+\end{itemize}
+
+\section*{3. Signal Multiplexing \normalsize(7)}
+\begin{itemize}
+  \item \textbf{FDM, TDM, WDM} compared; digital carrier system + (+)/(-) of techniques \hfill (2+6)(10)(6+4)
+    \begin{itemize}
+      \item WDM + light sources; why multiplex; pulse stuffing + LED Vs LASER \hfill (4+4)(2+5)
+    \end{itemize}
+  \item \textbf{TDM} --- T1 Vs E1; T1 frame + levels; FDM hierarchy + T carrier; European TDM; frame \& time slot, 24-channel PCM; digital hierarchies \hfill (8)(2+5)(3+5)(7)(6+10)
+    \begin{itemize}
+      \item TDM of analog \& digital sources, TDM-PCM with data rates, pulse stuffing \hfill (2+2+4)
+      \item TDM Vs statistical TDM, STDM frame \hfill (4+2+2)
+    \end{itemize}
+  \item \textbf{EX 756}: FDM/TDM/WDM + T1; North American Vs E1; STDM; T1 \& E1; analog Vs digital mux, 24-channel \hfill (3+4)(8)(4+2+2)(2+6)
+  \item \textbf{EX 703, 2075--2081}: pulse stuffing; TDM types; FDM / TDM / WDM; 24-channel; T1 \& E1 with bit rates \hfill (5+3)(3+2+3)(2+6)(1+6)(7)(3+5)(6)(4+4)
+\end{itemize}
+
+\section*{4. Digital Switching \normalsize(14)}
+\begin{itemize}
+  \item \textbf{Digital telephone exchange} working (+ block diagram); electronic exchange \hfill (10)(12)(4+12)
+    \begin{itemize}
+      \item dual-processor modes in SPC; (+) of PCM over analog switching \hfill (8)(6)(4)
+    \end{itemize}
+  \item \textbf{Space switch} --- design from connection memory ($t_0$--$t_3$), virtual paths \hfill (5+1+2)
+    \begin{itemize}
+      \item cross points in a 3-stage network \hfill (3+5)
+      \item S switch + why TST not TS/ST; 2-stage ST drawbacks + remedy \hfill (6+6)(2+6+6+6)
+    \end{itemize}
+  \item \textbf{Time switch}; time division space switch; 2-stage TS impossible?; T \& S drawbacks \hfill (5)(2+5)(1+4+1+10)(5+5+4)
+  \item \textbf{TST Vs STS} +Fig \hfill (6)(4)(8)
+    \begin{itemize}
+      \item ST / TS drawbacks solved by STS; 3-stage minimizes 2-stage problems \hfill (2+2+4)(2+6)
+      \item multistage (+), TST / STS blocking; combination switch; non-blocking 3-stage matrix \hfill (2+6)(4+6)
+    \end{itemize}
+  \item \textbf{EX 756}: dual-processor SPC; DTE working; SPC note; cross points; TST \& STS operation; Clos network + blocking; TST Vs STS blocking; 3-stage minimizes 2-stage \hfill (8)(4)(3+5)(4+4)(2+3+3)(2+6)
+  \item \textbf{EX 703, 2075--2081}: PCM switching + SPC; dual processor; cross points \& 200 $\times$ 200 Clos design; TSI read/write modes; STTS/TSST; blocking derivations, TST slots; strictly non-blocking \hfill (4+4)(6)(2+5)(2+6)(3+6)(8)(5)(3+5)(3+4)(7)
+\end{itemize}
+
+\section*{5. Signaling System \normalsize(7)}
+\begin{itemize}
+  \item Signaling forms \& types; CAS Vs CCS \hfill (10)(2+5)
+  \item \textbf{SS7} protocol structure / stack; why common channel \hfill (8)(6+2)(2+6)
+    \begin{itemize}
+      \item why SS7 was developed; working principle; basic call set-up \hfill (2+6)(2+5)
+      \item network building blocks \& links; MTP addressing; SCCP message structure \hfill (5+3)(6+4)(2+6)
+    \end{itemize}
+  \item \textbf{EX 756}: CCS + SS7 stack; SS7 blocks \& protocols; in-channel Vs CCS + SS7 links; call set-up; CCS7 terminology \hfill (2+5)(4+4)(2+6)(4)
+  \item \textbf{EX 703, 2075--2081}: STP/SSP/SCP; SS7 call set-up \& release; MTP levels; CCS7 architecture; SS7 Vs OSI; in-channel MF design \hfill (4+4)(2+6)(3+5)(1+2+4)(7)(4)
+\end{itemize}
+
+\section*{6. Telephone Traffic \normalsize(16)}
+\begin{itemize}
+  \item \textbf{Traffic engineering} role / importance / tasks; busy hour (E.600); short notes \hfill (9)(6)(12)(3+3)(4)(10)
+    \begin{itemize}
+      \item traffic intensity in CCS, CM, CS \hfill (3+5)
+      \item calls per server \& per group (30 servers 15 E; 25 servers 5 E) \hfill (5)(10)
+      \item Poisson arrivals: one call per 5 s, probabilities in 10 s \hfill (8)
+    \end{itemize}
+  \item \textbf{Loss system} --- GoS numericals (800/50; 1200/6; 30 E) \hfill (2+6)(2+2+2+1+1)(3+3+2)
+    \begin{itemize}
+      \item GOS Vs blocking probability \hfill (3)
+      \item decision-tree formulas + blocking (infinite / finite sources); pure loss: binomial, Engset \hfill (4+4)(2+6)(4+6)
+    \end{itemize}
+  \item \textbf{Delay system} --- queuing + Kendall notation; M/M/1 public call office \hfill (2+6)(10)(5)
+  \item \textbf{Numbering} national \& international; E.164 (Nepal); charging plans \hfill (8)(4)(5)
+  \item \textbf{EX 756}: decision tree + 20 servers 10 E; Poisson trunk group; 30 E numerical; 600/40 GoS; Engset; GoS / extended Erlang B notes; Kendall + PCO M/M/1; charging; ITU / E.164 numbering \hfill (3+5)(4+4)(3)(2)(2+6)(4)
+  \item \textbf{EX 703, 2075--2081}: GoS numericals (1400/14, 1000/5, 600/40, 40 E); call-duration probability; device holding time; Engset; Kendall-Lee, Erlang delay model; numbering plans, E.164; remote-area network planning \hfill (2+2+2+2)(2+4)(7)(8)(3+3+2)(3+5)(4+4)(2+6)
+\end{itemize}
+
+\section*{7. Telecommunication Regulation \normalsize(4)}
+\begin{itemize}
+  \item \textbf{ITU} purpose, duties, roles (+ NTA); ITU-T strategic objectives \hfill (10)(6)(4)(3+5)(8)
+  \item \textbf{NTA} role, functions, regulations; Telecom Act 2053 \hfill (4)
+  \item \textbf{EX 756}: ITU purposes + NTA; NTA functions + IEEE, ITU-R, ITU-T, FCC; NTA regulation / role \hfill (3+5)(4+2)(4)
+  \item \textbf{EX 703, 2075--2081}: ITU activities, three sectors, ITU-R/D/T; NTA competition, consumer rights, role \hfill (3+5)(5)(3)(3+4)(4)(4+4)(4+2)
+\end{itemize}
+
+\section*{8. Data Communication \normalsize(18)}
+\begin{itemize}
+  \item Switching techniques in data communication; virtual-circuit network \hfill (2+14)(10)(4)
+  \item \textbf{IP switching} --- PC-to-phone call through internet + PSTN; IP telephony / VoIP notes \hfill (8)(12)(9)(5)
+  \item Soft switching architecture \hfill (2+6)
+  \item \textbf{Routing} adaptive \& non-adaptive; routing \& flow control, dynamic routing \hfill (8)(4)(10)(2+2+3)
+  \item \textbf{ISDN} interfaces, channels, services, architecture; short notes \hfill (8)(6+2)(5)(10)(4+4)(4)(9)
+  \item \textbf{ADSL} operation, topology, modem; DSL / ADSL notes \hfill (8)(6)(9)(5)(4)
+  \item \textbf{EX 756}: circuit \& message switching; switching strategies; packet / datagram notes; IP switching; VoIP; soft switching; routing \& flow control; ISDN; DSL \hfill (6)(8)(4)(2+4)(6+2)(1+3+2+2)
+  \item \textbf{EX 703, 2075--2081}: datagram / virtual circuit / circuit Vs packet; Skype-to-PSTN; adaptive \& link-state routing; flow control; ISDN; synchronous Vs asynchronous DSL \hfill (2)(4)(5)(6)(2+4+2)(2+4)
+\end{itemize}
+
+\section*{9. Extra \normalsize(older course)}
+\begin{itemize}
+  \item DTMF set: Vs pulse dialing, design features, talk off, (+)/(-) \hfill (2+14)(4+12)(2+2+12)(8)(4)
+  \item Line coding in PCM: why NRZ, RZ, AMI fail \hfill (4+12)(2+1+8+5)(10)
+  \item Protocols \& OSI; Ethernet (CSMA/CD); internet structure; ring LANs \hfill (12)(1+11)(2+10)(2+14)(8)(10)(4+10)
+  \item \textbf{EX 703}: rotary dial; pulse-dialing waveform and dialing-time numerical \hfill (4)(1)(3)
+\end{itemize}
+
+\end{multicols}
+\end{document}

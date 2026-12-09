@@ -1,0 +1,603 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\parindent 0pt
+\newcommand{\lb}{\\$\left|\rightarrow\right.$}
+\newcommand{\enter}{\\\textcolor{white}{1}}
+\ExplSyntaxOn
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+\ExplSyntaxOff
+
+\title{Engineering Professional Practice (CE 752)\\[0.4em]\large Detailed PYQ}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{3cm}
+\textbf{Notes}
+\begin{itemize}[noitemsep]
+  \item Sorted by the syllabus of CE 752, Year IV Part II, all programmes except B.Arch.\ (2076 curriculum), 7 chapters, 30 hours, Full Marks 40. The chapter marks under each heading come from its evaluation scheme. The course content has not changed across curricula, so every paper sorts into it; the one topic outside it (computer crimes) is in the last chapter, \textbf{Extra}.
+  \item PYQs: TU, IOE, 2064--2082 BS, 30 papers. 23 come from two drive scans and 7 from digitalnce.com: two new papers (\bo{81 Ch}, 82 Shr) and scans of four papers that were first known only from a typed chapter-wise compilation (78 Ka, 79 Jth, 79 Shr, 81 Shr). The scans confirm the compilation's wording; where they differ, the scan wins.
+  \item \texttt{Monospace} = a paper printing the old course code EG766CE (for the 2065 and earlier batches): \texttt{\bo{69 Bh}}, and the 2071 Magh Old Back paper \texttt{71 Ma}, which is a different paper from the 2071 Magh New Back paper (71 Ma). Papers before 2069 print no code.
+  \item Regular exam = \bo{bold}, Back exam = regular font. ``New Back (2066 \& Later Batch)'' counts as Back. A header printing ``Regular/Back'' in one cell counts as Regular. Regular sat in Bhadra until 2076 (Ashwin in 2072) and in Chaitra from 2077; Back sat in Magh. Back also sat in Kartik, Jestha and Shrawan in 2078--2082.
+  \item Months: Ba = Baishakh, Jth = Jestha, Shr = Shrawan, Bh = Bhadra, Ash = Ashwin, Ka = Kartik, Mng = Mangsir, Po = Poush, Ma = Magh, Ch = Chaitra.
+  \item Keywords: (I) = Importance/Need/Significance, (+) = Advantage, (-) = Disadvantage, +Eg = Example, Vs = Compare/Differentiate.
+  \item A question whose parts belong to different chapters is split, and each part carries its own marks. Where one printed mark covers parts filed in different places, each piece shows [part of n]. \texttt{71 Ma} prints ``All questions carry equal marks'' with no marks on parts, so each of its questions is [10].
+  \item Source defects recorded as printed: \bo{72 Ash} says ``Attempt any Four questions'' but its five [8] questions total 40. The compilation tagged the Shashikala case ``2081 Chaitra, Q7''; the scan shows it is 2081 Shrawan Q7.
+  \item Full verbatim transcriptions: \texttt{ocr/Past Questions\_OCR.md}, \texttt{ocr/qnbank\_OCR.md}, \texttt{ocr/digitalnce\_EPP\_OCR.md}, \texttt{ocr/Chapterwise Past Questions\_extract.md}.
+\end{itemize}
+\pagebreak
+\tableofcontents
+\pagebreak
+
+%=======================================================================
+\section{History of Engineering Practices}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Man and Society}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define social change; major factors bringing change in society \hfill [4] (\bo{81 Ch})
+      \item Why is society necessary for engineers; what roles can an engineer play in the society \hfill [5] (\bo{70 Bh})
+        \lb Why society is important for engineers; key roles that an engineer plays in the society \hfill [4] (\bo{78 Ch})
+        \lb Why is society necessary to a man, or to an engineer \hfill [4] (\bo{76 Bh})
+        \lb Why are men and society so important to engineering profession \hfill [4] (73 Ma)
+        \lb Define society; how engineers can contribute in the development of the rural society \hfill [1+4] (\bo{67 Mng})
+        \lb Define society; society Vs community; role of engineers in developing the nation, specific to your
+        study area \hfill [10] (\texttt{71 Ma})
+      \item Define society and community; role of engineers in social change \hfill [1+3] (\bo{80 Ch})
+        \lb Society and community; characteristics of society; theories of origin of society \hfill [5] (\bo{64 Po})
+        \lb Characteristic features of society; elements of community \hfill [5] (\bo{74 Bh})
+        \lb Society, social structure and community; elements of community \hfill [3+2] (\bo{66 Ma})
+        \lb Define society; elements of society; relationship between man and society \hfill [part of 10] (72 Ma)
+        \lb Define society; types of society in the sociological point of view \hfill [4] (79 Shr)
+        \lb Explain criteria of society \hfill [4] (74 Ma)
+      \item Define society; fundamental social needs to be addressed for the survival of every type of society
+        \hfill [4] (71 Ma)
+        \lb Major activities to be governed by the society for its survival; impacts of computer on Nepalese society
+        \hfill [4] (\bo{73 Bh})
+      \item How individual freedom balances societal goals \hfill [4] (\bo{73 Bh})
+        \lb Why the conflict exists between an individual's freedom and the social goal \hfill [5] (70 Ma)
+      \item Theories of social change +Eg \hfill [1+3] (81 Shr)
+        \lb Community Vs society; theories of social change \hfill [2+3] (\texttt{\bo{69 Bh}})
+        \lb Social change and its theories; roles of engineers in transforming Nepalese society towards
+        ``New Nepal'' \hfill [1+4] (65 Ba)
+        \lb Conflict theory of social change and its relevance in Nepal \hfill [1+3] (78 Ka)
+        \lb Which type of social change theory is suitable for your society \hfill [4] (\bo{75 Bh})
+        \lb Theories of social change (short note) \hfill [5] (\bo{68 Bh})
+        \lb Conflict theory of social change (short note) \hfill [2.5] (\bo{67 Mng})
+      \item Role of engineers in social development (short note) \hfill [5] (\bo{68 Bh})
+        \lb Society and development (short note) \hfill [2] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Technology and Society}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Social change; factors causing social change; role of technology in social change \hfill [8] (\bo{72 Ash})
+        \lb Technology and social change; factors governing social change \hfill [5] (\bo{64 Po})
+        \lb Relate technology with social change; factors causing social change \hfill [2+3] (\bo{66 Ma})
+        \lb Define society and social change; how digital technology helps our society in economic development
+        \hfill [2+2] (\bo{77 Ch})
+      \item Impact of technology on the society; relationship between human and society \hfill [3+2] (\bo{79 Ch})
+        \lb Impact of technology on the society \hfill [4] (\bo{71 Bh})
+        \lb Impacts of technology and its changes on society in this 21st century \hfill [5] (\texttt{\bo{69 Bh}})
+        \lb Technology and society (short note) \hfill [4] (79 Shr)
+        \lb Technology and society (short note) \hfill [2] (73 Ma)
+      \item Impact of computers in society (short note) \hfill [2] (\bo{72 Ash})
+        \lb Society and Information Communication Technology (ICT) (short note) \hfill [5] (\bo{79 Ch})
+      \item Which technologies Nepal should focus on to develop the rural infrastructure rapidly, specific to your
+        program of study \hfill [4] (78 Ka)
+    \end{enumerate}
+
+  \subsection{History of Engineering Practice in Eastern and Western Society}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Significant contributions of eastern societies to engineering, with specific achievements \hfill [4] (82 Shr)
+      \item From the history of engineering profession, what lessons would freshly graduated engineers learn
+        \hfill [5] (79 Jth)
+    \end{enumerate}
+
+  \subsection{Engineering Practices in Nepal}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Engineering practice in Nepal \hfill [4] (\bo{71 Bh})
+      \item Sectors in which engineers in Nepal can practise their profession \hfill [5] (79 Jth)
+      \item Perception of the general public towards engineers and their professional works in Nepal
+        \hfill [2] (81 Shr)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Profession and Ethics}
+\begin{center}(6 Hours, 8 Marks)\end{center}
+
+  \subsection{Profession: Definition and Characteristics}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define professionalism; its key characteristics \hfill [4] (\bo{81 Ch})
+      \item Define profession; its characteristics \hfill [4] (\bo{73 Bh})
+        \lb Define profession; illustrate the characteristics of a profession \hfill [4] (71 Ma)
+        \lb Define profession; characteristics of profession \hfill [1+4] (\bo{67 Mng})
+        \lb Define profession; illustrate elements of profession \hfill [4] (\bo{76 Bh})
+        \lb Define profession; features of profession briefly \hfill [4] (78 Ka)
+        \lb Describe engineering profession; significant features of profession \hfill [2+3] (\texttt{\bo{69 Bh}})
+        \lb Define a profession; principles of engineering profession \hfill [8] (\bo{75 Bh})
+        \lb Fundamental characteristics of profession; core ethical values to develop a code of conduct for
+        professionals; define vicarious liability \hfill [4] (73 Ma)
+      \item What is profession; do you agree with ``Engineers are professional''; give reasons \hfill [1+4] (65 Ba)
+      \item Profession and professionalism; features of profession; factors affecting morale of profession;
+        fundamental ethical values for code of ethics \hfill [1+1+1+2] (\bo{66 Ma})
+      \item Impact of engineering profession (short note) \hfill [2.5] (\texttt{\bo{69 Bh}})
+    \end{enumerate}
+
+  \subsection{Professional Institutions}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Roles and responsibilities of the main professional engineering institutions in Nepal that help your career \hfill [4] (82 Shr)
+      \item As a member of NEA, what would you suggest to promote the professional capacity of a fresh engineer \hfill [6] (82 Shr)
+      \item Define profession and professional association; objectives of professional association \hfill [2+2] (\bo{80 Ch})
+        \lb Professional association; principal objectives of a professional body; provision of engineering
+        professional practice in Nepal \hfill [1+2+2] (\bo{66 Ma})
+        \lb Professional association; principal objectives of a professional body; introduce NEA and NEC
+        \hfill [5] (\bo{64 Po})
+        \lb Professional institutions (short note) \hfill [2] (\bo{72 Ash})
+      \item Define profession and professional association; role of NEA for engineering professional development
+        in Nepal \hfill [2+2] (\bo{77 Ch})
+        \lb Professional association; evaluate the role of NEA as a professional association of Nepalese engineers
+        \hfill [2+3] (65 Ba)
+        \lb NEA celebrated its golden jubilee in 2069; are you satisfied with its role in upgrading the profession and
+        the welfare of engineers; justify \hfill [5] (\texttt{\bo{69 Bh}})
+        \lb Objectives of NEA; how NEA can establish itself as the leading professional association in Nepal
+        \hfill [part of 10] (\texttt{71 Ma})
+        \lb Objectives of Nepal Engineers Association (short note) \hfill [2.5] (\bo{67 Mng})
+        \lb Nepal Engineers Association (short note) \hfill [2] (\bo{73 Bh})
+      \item An engineer was assaulted publicly by some group of people in Terai; role professional associations
+        should play so that such incidents do not repeat \hfill [4] (78 Ka)
+      \item NEA Vs NEC \hfill [2] (\bo{80 Ch})
+        \lb NEA Vs NEC \hfill [2] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Relation of an Engineer with Client, Contractor and Fellow Engineers}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Professional practice; relation of engineer with client, contractor and fellow engineers \hfill [10] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Ethics, Code of Ethics and Engineering Ethics}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Ethical considerations of the extensive use of AI in engineering \hfill [4] (82 Shr)
+      \item Etiquette, moral, law and ethics (short note) \hfill [4] (82 Shr)
+      \item Ethics; why are codes of conduct required for professionals \hfill [5] (\bo{70 Bh})
+        \lb Ethics; why is it necessary for a professional to follow codes of conduct \hfill [4] (\bo{78 Ch})
+        \lb Define ethics; justify ``Engineering is a Profession''; define moral, ethics and code of conduct; why
+        code of conduct is necessary for engineers \hfill [10] (\texttt{71 Ma})
+        \lb Moral and ethics; code of conduct to be followed by engineers \hfill [5] (\bo{64 Po})
+        \lb Ethics; code of ethics for engineering profession \hfill [4] (\bo{73 Bh})
+        \lb Codes of ethics for engineers according to NEC \hfill [4] (\bo{71 Bh})
+        \lb Professional code of conduct issued by NEC; professional benefit you will get from NEA \hfill [4] (\bo{76 Bh})
+        \lb Profession; code of ethics for engineers; tort and liability \hfill [8] (\bo{72 Ash})
+        \lb Profession; liability and negligence; code of conduct to be followed by engineers \hfill [5] (70 Ma)
+        \lb Five most important rules of conduct for a professional engineer, considering the code of ethics
+        prevalent in Nepal \hfill [4] (\bo{68 Bh})
+        \lb Code of conduct (short note) \hfill [2.5] (\bo{67 Mng})
+      \item Moral and ethics; how NEA and NEC contribute to keep the profession ethical \hfill [5] (\bo{79 Ch})
+        \lb Ethical standard of engineers in Nepal; role of NEC in maintaining it \hfill [2+3] (\bo{67 Mng})
+        \lb Professional ethics; why engineers behave unethically; role of NEC to control immoral acts of engineers
+        \hfill [1+1+2] (78 Ka)
+      \item Ethics; moral and non-moral action; perspectives of professional ethics \hfill [5] (\bo{74 Bh})
+        \lb Engineering morals, ethics and professionalism \hfill [8] (74 Ma)
+        \lb Why are ethics and moral necessary in engineering profession \hfill [4] (79 Jth)
+        \lb Define moral and immoral actions \hfill [2] (81 Shr)
+        \lb Professional ethics Vs moral behaviour \hfill [part of 4] (71 Ma)
+      \item Factors affecting the morale of a professional engineer; how to have and maintain professional and moral
+        ethics in Nepal \hfill [2+3] (\texttt{\bo{69 Bh}})
+        \lb Factors which can affect your moral while practising your profession; core ethical values to prepare a
+        code of ethics \hfill [4] (\bo{76 Bh})
+      \item Conflict of interest in profession (short note) \hfill [5] (\bo{79 Ch})
+    \end{enumerate}
+
+  \subsection{Moral Dilemma and Ethical Decision Making}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How does a moral dilemma occur; bases to solve it \hfill [4] (\bo{71 Bh})
+        \lb Define moral dilemma; fundamental laws of ethics to overcome it \hfill [4] (71 Ma)
+        \lb Moral dilemma; ways to overcome dilemmas \hfill [5] (70 Ma)
+        \lb Moral dilemma and vicarious liability +Eg; priority while making ethical decision \hfill [1+3] (\bo{80 Ch})
+      \item Bases of making ethical decision \hfill [6] (79 Jth)
+        \lb Define ethics; ``Utilitarianism'' and ``Distributive Justice'' theories in making the right decision
+        \hfill [1+4] (65 Ba)
+    \end{enumerate}
+
+  \subsection{Detailed Duties of an Engineer and Architect}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Duties and liability of an engineer and architect \hfill [5] (\bo{74 Bh})
+        \lb Detailed duties of an engineer in the profession \hfill [5] (\bo{70 Bh})
+        \lb Detailed duties and liabilities of designers/professionals \hfill [2+3] (\bo{67 Mng})
+        \lb Detailed duties and liabilities of an engineer and architect (short note) \hfill [2] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Liability and Negligence}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Tort and liability (short note) \hfill [4] (\bo{81 Ch})
+      \item Negligence, tort and liability; elements of negligence \hfill [5] (\bo{74 Bh})
+        \lb Define ethics; negligence, tort and liability +Eg \hfill [2+2] (\bo{77 Ch})
+        \lb Secular methods of making ethical decisions; define negligence, tort and liability \hfill [1+3] (81 Shr)
+        \lb Negligence, vicarious liability and liability of partners in tort \hfill [part of 10] (\texttt{71 Ma})
+        \lb Negligence; vicarious liability \hfill [5] (\bo{68 Bh})
+        \lb Tort liabilities Vs vicarious liabilities; conditions necessary to prove professional negligence in
+        engineering practice \hfill [4] (79 Shr)
+        \lb Tort; reasons behind introducing tort law in the society \hfill [1+1] (\texttt{\bo{69 Bh}})
+      \item What kind of liability do engineers most suffer from \hfill [5] (\bo{70 Bh})
+      \item Liability and negligence (short note) \hfill [4] (\bo{78 Ch})
+        \lb Liability and negligence (short note) \hfill [4] (71 Ma)
+        \lb Negligence, liability and tort (short note) \hfill [5] (\bo{66 Ma})
+        \lb Tort, negligence, liability and vicarious liability (short note) \hfill [part of 10] (\bo{64 Po})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Professional Practices in Nepal}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Public Sector Practices}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Detailed job responsibilities of a gazetted third class officer in the engineering profession
+        \hfill [4] (\bo{77 Ch})
+      \item Practical engineering profession; list at least 5 organizations each in public and private sector
+        \hfill [4] (73 Ma)
+    \end{enumerate}
+
+  \subsection{Private Sector Practices}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Public Vs private sectors for engineering practice \hfill [part of 10] (72 Ma)
+    \end{enumerate}
+
+  \subsection{General Job Descriptions of Fresh Graduates in both Public and Private Sector}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Detailed duties / terms of reference (TOR) of a fresh graduate engineer of your discipline in the public and private sector \hfill [6] (\bo{81 Ch})
+      \item Job description of a freshly graduated engineer in a public sector \hfill [5] (\bo{75 Bh})
+        \lb Job description of a fresh engineer appointed in a public organization \hfill [5] (\bo{70 Bh})
+        \lb Job description of a fresh engineering graduate appointed to a public organization \hfill [4] (\bo{78 Ch})
+        \lb Job description of a freshly graduated engineer in a public sector of Nepal \hfill [5] (79 Jth)
+        \lb Job description of a freshly graduated engineer working in public sector in Nepal \hfill [4] (81 Shr)
+        \lb Job description for a freshly graduated engineer in government sector \hfill [4] (73 Ma)
+        \lb General job description of engineers working in the public sectors \hfill [4] (74 Ma)
+      \item Job description of a freshly graduated engineer working in private sector in Nepal \hfill [4] (\bo{80 Ch})
+        \lb Job description of a freshly graduated engineer in a private sector \hfill [4] (\bo{76 Bh})
+        \lb Job description of an engineer appointed to a private sector \hfill [4] (79 Shr)
+      \item Job description of an engineer working in private and public sectors \hfill [4] (\bo{79 Ch})
+        \lb Job description of fresh engineers in public and private sector (short note) \hfill [2.5] (72 Ma)
+        \lb Job description of fresh graduates (short note) \hfill [2] (\bo{73 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Contract Management}
+\begin{center}(6 Hours, 8 Marks)\end{center}
+
+  \subsection{Methods of Work Execution/Contracting and Types of Contracts}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Methods of contracting \hfill [4] (\bo{76 Bh})
+        \lb Methods of work execution; any three mostly practised types of contract \hfill [2+2] (\bo{80 Ch})
+        \lb Procurement types (sealed bidding, sealed quotation and direct purchase) as per Public Procurement Act
+        2063 \hfill [4] (79 Shr)
+      \item Methods of recruitment of consultant; purpose of EOI and RFP \hfill [5] (\bo{74 Bh})
+        \lb Methods of recruitment of consultant; purpose of Expression of Interest (EOI) and Request for Proposal
+        (RFP) \hfill [2+2] (78 Ka)
+    \end{enumerate}
+
+  \subsection{Tendering Procedure}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item National and international contract bidding (NCB and ICB) (short note) \hfill [4] (82 Shr)
+      \item Define tender; purpose of tender; essential information to be contained in the tender notice
+        \hfill [5] (\bo{70 Bh})
+        \lb Tender; purpose of tender; essential information in the tender notice published for public purpose
+        \hfill [4] (\bo{78 Ch})
+        \lb Define tender; essential information to be given in the tender notice \hfill [4] (\bo{71 Bh})
+        \lb Information you need to provide in a tender notice \hfill [4] (\bo{76 Bh})
+        \lb Information required to provide in a tender notice \hfill [5] (79 Jth)
+        \lb Define tender; why is tendering so important; essential information in a published tender notice
+        \hfill [4] (79 Shr)
+        \lb Information which should customarily appear in an advertisement for tenders \hfill [5] (65 Ba)
+        \lb Tender, tender notice, earnest money and performance bond; contents of tender notice \hfill [5] (\bo{64 Po})
+        \lb Define tender and tender notice; their process \hfill [2+2] (\bo{77 Ch})
+        \lb Tender and elements of tender (short note) \hfill [2.5] (72 Ma)
+      \item As project manager of a consulting firm in Jumla, prepare a tender notice inviting contractors to build
+        a temporary office building of approximate cost Rs 2,00,00,000 \hfill [4] (\bo{80 Ch})
+        \lb In a government office, prepare a notice for a building construction of Rs 10 crore; contents to be
+        included in the notice \hfill [5] (\bo{79 Ch})
+      \item Tendering; why do works/services require tendering in government sector \hfill [4] (73 Ma)
+      \item Preparations before inviting competitive bidding notice; interpreting the contract in case of ambiguity;
+        percentage contract and the procurement category it is adopted in \hfill [4] (\bo{73 Bh})
+      \item Define tender; bid security Vs performance security \hfill [part of 10] (\texttt{71 Ma})
+        \lb How knowledge of contract helps your professional career; bid validity period Vs bid security validity
+        period \hfill [2+2] (81 Shr)
+      \item Benefits of prequalification (short note) \hfill [2.5] (\texttt{\bo{69 Bh}})
+    \end{enumerate}
+
+  \subsection{Contract Agreement}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Importance, essentials and types of a valid contract \hfill [6] (\bo{81 Ch})
+      \item Contract; essential elements of contract \hfill [5] (70 Ma)
+        \lb Define contract; essential elements of contract \hfill [5] (\bo{64 Po})
+        \lb Elements of contract \hfill [4] (\bo{76 Bh})
+        \lb Elements of contract \hfill [4] (\bo{71 Bh})
+        \lb Contract; elements of contract \hfill [2+2] (\bo{77 Ch})
+        \lb Define contract; any four important elements of contract \hfill [1+4] (\bo{67 Mng})
+        \lb Define contract; essential elements of a valid contract \hfill [5] (\bo{74 Bh})
+        \lb Define contract; essential elements; in which condition the contract will be void \hfill [4] (\bo{78 Ch})
+        \lb Contract document; essential elements of contract \hfill [1+3+4] (\bo{75 Bh})
+        \lb Contract Vs agreement; (I) of contract; elements of contract \hfill [2+3] (\bo{79 Ch})
+        \lb Contract; tendering process and contract agreement; essential elements of contract \hfill [8] (\bo{72 Ash})
+        \lb Conditions regarding ``offer and acceptance''; other essential aspects of contract \hfill [3+2] (65 Ba)
+      \item Any four elements of contract; void Vs voidable contract \hfill [2+2] (81 Shr)
+        \lb Void Vs voidable contract; general conditions of contract and their essential contents
+        \hfill [2+3] (\texttt{\bo{69 Bh}})
+        \lb Valid, void and voidable contract (short note) \hfill [5] (\bo{66 Ma})
+        \lb General condition of contract (short note) \hfill [2] (73 Ma)
+      \item Contract document; priorities of contract documents; rules of contract interpretation \hfill [4] (71 Ma)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Regulatory Environment}
+\begin{center}(5 Hours, 6 Marks)\end{center}
+
+  \subsection{Nepal Engineering Council Act}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How the NEC Act helps ensure public safety and maintain professional standards \hfill [4] (\bo{81 Ch})
+      \item ``You should not practice Engineering without acquiring a license''; justify \hfill [4] (79 Shr)
+      \item Engineering council code of conduct and council act 2055 BS \hfill [6] (74 Ma)
+      \item Detailed duties and responsibilities of NEC \hfill [part of 4] (71 Ma)
+        \lb Jurisdiction of Nepal Engineering Council (short note) \hfill [2] (\bo{73 Bh})
+        \lb Scope of Nepal Engineering Council (short note) \hfill [2.5] (72 Ma)
+        \lb Scope of Nepal Engineering Council (short note) \hfill [2] (73 Ma)
+        \lb Nepal Engineering Council (short note) \hfill [5] (\bo{68 Bh})
+        \lb Nepal Engineering Council (short note) \hfill [2.5] (\texttt{\bo{69 Bh}})
+      \item Provisions in the Nepalese legal system related to the practice of engineering profession in Nepal
+        \hfill [5] (\bo{66 Ma})
+    \end{enumerate}
+
+  \subsection{Labor Law}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Labour law; why we should be aware of it while working in public or private organisations \hfill [3+2] (\bo{79 Ch})
+        \lb Why be aware of labour law; what will you do if a construction worker dies by falling from height on your
+        site \hfill [4] (71 Ma)
+        \lb Labor law (short note) \hfill [4] (79 Shr)
+      \item Provisions on working hours and on health and safety according to labor law \hfill [2] (\bo{80 Ch})
+        \lb Health and safety provision of labour law \hfill [5] (70 Ma)
+        \lb ``Employees'' and ``workers'' as per labor act; ``health and safety'' of labours under the Labor Act
+        \hfill [1+4] (65 Ba)
+        \lb Occupational health and safety provisions in labor law 2048 BS (short note) \hfill [5] (\bo{66 Ma})
+        \lb Health and safety provision of Labor Law 2048 BS (short note) \hfill [part of 10] (\bo{64 Po})
+        \lb Welfare provisions in labor law (short note) \hfill [2.5] (\bo{67 Mng})
+        \lb As engineer-in-charge of a new brick factory: regulating working hours and overtime; facilities for
+        labourers under the prevailing labor law \hfill [5] (\bo{68 Bh})
+      \item General principles of leave and holidays; steps of disciplinary action for misconduct as per the Labor
+        Act 2074 \hfill [4] (\bo{78 Ch})
+      \item Business law and labour law in Nepal \hfill [4] (\bo{73 Bh})
+        \lb Contract law and labour law in Nepal \hfill [8] (74 Ma)
+        \lb Labour and business law (short note) \hfill [2] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Intellectual Property Right}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Intellectual property right and its related policies and regulations \hfill [4] (82 Shr)
+      \item Copyright and patents (short note) \hfill [4] (\bo{81 Ch})
+      \item Define intellectual property; trademark, service mark, patent and copyright \hfill [8] (\bo{77 Ch})
+        \lb Define intellectual property; trademark, service mark, patent and copyright \hfill [4] (\bo{76 Bh})
+        \lb Define intellectual property; trademark and copyright \hfill [1+4] (\bo{79 Ch})
+        \lb Intellectual property rights, copyrights, trademark and patent rights \hfill [part of 10] (72 Ma)
+        \lb Intellectual property right; patent, design and trade mark \hfill [2+3] (\bo{66 Ma})
+        \lb Copyright act, patent right and trademark \hfill [6] (74 Ma)
+        \lb Define copy right, patent right and trade mark; important features of trade mark in Nepal
+        \hfill [part of 10] (\texttt{71 Ma})
+        \lb Define copy right, patent right, design right and trademarks; punishment for violating the copy right act
+        in Nepal (an OR option) \hfill [2+2] (78 Ka)
+        \lb Intellectual property right (short note) \hfill [4] (\bo{78 Ch})
+        \lb Copyrights, patent and trademarks (short note) \hfill [4] (71 Ma)
+        \lb Trade marks, patents, design (short note) \hfill [2] (73 Ma)
+        \lb Trade mark (short note) \hfill [2.5] (\texttt{\bo{69 Bh}})
+        \lb Trademark (short note) \hfill [2.5] (\bo{67 Mng})
+      \item Intellectual property right; copyright Vs patent right \hfill [2+3] (65 Ba)
+        \lb Copy right Vs patent right \hfill [5] (\bo{67 Mng})
+        \lb Copyright Vs patent right \hfill [3] (\texttt{\bo{69 Bh}})
+        \lb Copyright and patent right; their (I); major features of the copyright act in Nepal \hfill [2+4+4] (\bo{68 Bh})
+        \lb Patent right Vs trademark right; characteristics of company business organization; sources of business
+        law in Nepal \hfill [4] (\bo{71 Bh})
+      \item Intellectual property; procedure of registration of copyright \hfill [5] (70 Ma)
+        \lb Intellectual property rights; process of registering copyrights in Nepal; penalty for violating copyright
+        \hfill [1+2+2] (81 Shr)
+        \lb Intellectual property right and why it is necessary \hfill [5] (79 Jth)
+      \item Intellectual property right; working hour provision of labour law; public Vs private company
+        \hfill [4] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Building Codes and Bylaws}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How can building codes help the people to be safe \hfill [5] (70 Ma)
+        \lb Building codes and by laws (short note) \hfill [2] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Company Registration}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Characteristics, (+) and (-) of a sole proprietorship firm, a partnership firm and a limited company \hfill [3+3] (82 Shr)
+      \item Company registration process (short note) \hfill [4] (82 Shr)
+      \item Necessities of a company registration in Nepal \hfill [3] (\bo{75 Bh})
+        \lb Intellectual property right; company registration procedure in Nepal \hfill [4] (73 Ma)
+        \lb Define intellectual property right; process of registering a company in Nepal \hfill [1+3] (78 Ka)
+        \lb Company registration process (short note) \hfill [2.5] (72 Ma)
+        \lb Registration process of an engineering consulting firm (short note) \hfill [2] (73 Ma)
+      \item What type of business concern should a team of five engineers establish to be a design/supervision
+        consultant in Nepal, and why; (-) of a public limited company \hfill [5] (\bo{68 Bh})
+        \lb If you want to establish a consulting firm immediately after graduation \hfill [part of 10] (\texttt{71 Ma})
+        \lb Public limited company Vs private limited company \hfill [5] (\texttt{\bo{69 Bh}})
+        \lb Characteristics of private Ltd.\ company (short note) \hfill [2.5] (\bo{67 Mng})
+        \lb Types of business enterprises (short note) \hfill [5] (\bo{79 Ch})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Contemporary Issues in Engineering}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Globalization and Cross Cultural Issues}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Globalization and cross cultural issues \hfill [4] (\bo{73 Bh})
+        \lb Globalization and cross cultural issues \hfill [4] (74 Ma)
+      \item Globalization transfers technology to developing countries but loosens confidence in nationality; how
+        can people work for development within their own culture with others as guide \hfill [10] (\bo{70 Bh})
+      \item Challenges of globalization for the engineering profession \hfill [3] (81 Shr)
+      \item Globalization +Eg; public private partnership (PPP) +Eg \hfill [4] (79 Shr)
+        \lb Define globalization and public private partnership; levels and sources of conflict in the organization;
+        objective of safety engineering \hfill [4] (73 Ma)
+    \end{enumerate}
+
+  \subsection{Public Private Partnership}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Public private partnership (short note) \hfill [4] (\bo{81 Ch})
+      \item Define PPP; (I) of private sector in development \hfill [1+2] (\bo{80 Ch})
+        \lb How the PPP model helps development activities; its significance in a developing country like Nepal
+        \hfill [4] (\bo{71 Bh})
+        \lb How PPP models help development activities; merits and demerits of globalization for developing
+        countries like Nepal \hfill [4] (\bo{78 Ch})
+        \lb Public private partnership in Nepal; methods to resolve conflict \hfill [2+3] (\bo{75 Bh})
+        \lb Risk factors in public private partnership projects; methods to resolve dispute \hfill [4] (\bo{76 Bh})
+        \lb ``Public private partnership'' in detail \hfill [part of 10] (72 Ma)
+        \lb Public private partnership (short note) \hfill [4] (71 Ma)
+    \end{enumerate}
+
+  \subsection{Safety, Risk and Benefit Analysis}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item ``Engineering profession always emphasizes on safety first in engineering delivery''; describe +Eg
+        \hfill [8] (\bo{72 Ash})
+      \item Safety, risk and benefit analysis in engineering practice; how to resolve conflicts and disputes arising
+        in professional practice \hfill [10] (72 Ma)
+        \lb Safety, risk and benefit analysis (short note) \hfill [4] (79 Shr)
+    \end{enumerate}
+
+  \subsection{Development and Environment}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Development and environment (short note) \hfill [4] (82 Shr)
+      \item Why is a participatory approach necessary in development activities; its benefits in Nepal \hfill [4] (78 Ka)
+      \item ``Construction is Destruction to Environment''; do you agree; give reasons \hfill [3] (81 Shr)
+    \end{enumerate}
+
+  \subsection{Conflict and Dispute Management}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Conflict is an inevitable outcome of behavioural interaction: is it sensible to have conflict, or should it be avoided; justify \hfill [4] (82 Shr)
+      \item Conflict and dispute management (short note) \hfill [4] (\bo{81 Ch})
+      \item Define dispute and conflict; methods of resolving conflict \hfill [1+2] (\bo{80 Ch})
+        \lb Conflict; causes of conflict and methods to mitigate them \hfill [4] (\bo{77 Ch})
+        \lb Conflict; dispute resolution process \hfill [5] (70 Ma)
+        \lb Why is dispute management in any project necessary; reasons and your solutions \hfill [5] (79 Jth)
+        \lb Conflict and dispute management (short note) \hfill [4] (\bo{78 Ch})
+        \lb Conflict and dispute management (short note) \hfill [2] (\bo{72 Ash})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Case Studies based on Engineering Practices}
+\begin{center}(4 Hours, 6 Marks)\end{center}
+
+  \subsection{Conflict of Interest: Friends and Favours}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item You are an engineer from a consulting firm in Gorkha; your friend Mr.\ John is the contractor's
+        project engineer on the same project, invites you to dinner every Saturday and asks you to share his guest
+        house; what would you do; prepare a case study based on the code of ethics \hfill [4] (\bo{78 Ch})
+        \lb Same situation with contractor friend Er.\ Hari, dinner every Friday to celebrate ``good Friday'' and the
+        guest house; what would you do to maintain both the code of ethics and the friendship \hfill [8] (71 Ma)
+      \item You are the consulting engineer on a project where your best friend is supplying material; the community
+        asks you to quit because you cannot control the quality of the material; how do you cope; ethical aspects
+        \hfill [10] (65 Ba)
+      \item Er.\ Narendra Sah controls quality for the contractor on a Kathmandu housing complex; his friend Ramchandra,
+        the material supplier, cannot supply specified sand and aggregates because of blockades, asks to use slightly
+        sub-standard nearby material, claims the concrete strength will still meet specification, and offers 50\%
+        of the cost saved; judge both on ethical grounds \hfill [6+4] (\bo{66 Ma})
+      \item Shashikala, a municipality engineer, convinces her college friend Pran, whose consulting firm won the
+        road survey and design by open bidding, to route the road through her land; the design is approved; as a
+        member of the investigation committee, whom would you declare guilty and why \hfill [5] (81 Shr)
+      \item In a telecommunication project you are the client's engineer; the contractor asks you to prepare his
+        final bill, because his own engineer has quit, and offers a handsome amount; how should you respond
+        \hfill [6] (\bo{68 Bh})
+      \item An engineer who is also a political leader pressurizes a contractor into low quality construction and
+        bargains for unwanted payment; write for and against it \hfill [4] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{Whistle-blowing and Public Safety}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item A factory's chemical-waste storage tank leaks, hazardous to health and environment; engineer A reports
+        it, and the boss asks him to stay silent and hints he may lose his job; if you were A, what would you do
+        \hfill [6] (\bo{79 Ch})
+        \lb Same case with Er.\ X in an industry; if you were Er.\ X what would you do \hfill [part of 10] (\texttt{71 Ma})
+      \item A team building a dam for irrigation, water supply and hydropower in a remote area finds the site is a
+        pristine ecosystem with endangered species and sites sacred to indigenous communities, who may be
+        displaced; discuss and recommend your views \hfill [6] (\bo{80 Ch})
+      \item On a quality-control visit to a remote village you find a building, 20\% complete and built to
+        specification, on a river bank where floods will damage it; the survey was done by your friend with the
+        local people's consent; your job is quality only; continue the construction or not \hfill [10] (\bo{67 Mng})
+    \end{enumerate}
+
+  \subsection{Failures, Liability and Negligence}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Structural and settlement cracks appear within two years in a building designed by an engineer and approved by the municipality; it emerges that no soil investigation was done and the structural design and reinforcement detailing were prepared during construction: (a) the house owner's position, (b) the engineer's role, (c) the municipality's role, (d) who is ultimately responsible \hfill [8] (\bo{81 Ch})
+      \item An RCC bridge designed for 20 tons cracks six months after opening; the design was fine, but the steel
+        was not duly tested, supervision by the consultant was lacking, heavier vehicles used it, and the consultant
+        is the contractor's friend; as a probe-team member, judge the failure \hfill [10] (\bo{74 Bh})
+        \lb Same bridge case, where the workmanship was also found not as per specification \hfill [8] (78 Ka)
+      \item The Bheri suspension bridge at Shubhaghat, Surkhet (span 187 m, completed 2063/064) collapsed on
+        25 December 2007 under a crowd going to a fair; about 18 died and 70 are missing; the DTO had told the
+        contractor to tighten the bulldog-grip nuts of the main cables, and the grips seem to be faulty; judge the
+        incident on professional ethics \hfill [10] (\bo{64 Po})
+      \item Severe cracks appear within one year in a building designed by an engineer and approved by the
+        municipality; advise the house owner on getting a remedy, in view of liability and negligence
+        \hfill [5] (\bo{68 Bh})
+      \item ABC Pvt.\ Ltd.'s engineer Ram, unhappy with his job, installs a WAN/LAN at XYZ negligently; the repair
+        costs NRs.\ 2 lakhs; ABC claims it, XYZ refuses to pay; who is to blame and on what grounds
+        \hfill [5] (\bo{75 Bh})
+      \item A sub-contractor is beaten by labourers unpaid for seven months; the client did not pay because the
+        consultant held back the bill report over defective work, while the contractor says this was never raised on
+        site and accuses the consultant of wanting covert money; discuss under contract law, tort, liability and
+        negligence \hfill [8] (\bo{71 Bh})
+      \item Mr.\ Ronaldo estimated 1000 telephone lines for five years for a new city near Lalitpur, but demand
+        reached 2000 in three years; discuss with reference to the reasonable skill and competency of a professional
+        \hfill [4] (79 Shr)
+    \end{enumerate}
+
+  \subsection{Professional Integrity and Intellectual Property}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Engineers arrested by the MPCD for fake degrees had studied at recognised colleges but failed some
+        exams, and were performing well at esteemed companies; judge their act, and suggest how to keep it from
+        happening again \hfill [4] (73 Ma)
+      \item Samsung was ordered by an American court to pay Apple billions of dollars in compensation; what do you
+        know about the case; are you satisfied with the verdict (an OR option) \hfill [10] (\texttt{\bo{69 Bh}})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Extra (outside the syllabus)}
+\begin{center}(Computer crimes: in the old course, not in the 2076 syllabus)\end{center}
+
+  \subsection{Computer Crimes}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item IT specific crimes in the society (short note) \hfill [5] (\bo{68 Bh})
+        \lb Computer crimes and computer virus (short note) \hfill [5] (\bo{66 Ma})
+        \lb Computer crimes (short note) \hfill [2.5] (72 Ma)
+        \lb Computer crimes (short note) \hfill [part of 10] (\bo{64 Po})
+    \end{enumerate}
+
+\end{document}

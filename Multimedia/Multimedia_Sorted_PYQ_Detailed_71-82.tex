@@ -1,0 +1,367 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\parindent 0pt
+\newcommand{\lb}{\\$\left|\rightarrow\right.$}
+\newcommand{\enter}{\\\textcolor{white}{1}}
+\ExplSyntaxOn
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+\ExplSyntaxOff
+
+\title{Multimedia System (CT 785 03)\\[0.4em]\large Detailed PYQ}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{3cm}
+\textbf{Notes}
+\begin{itemize}[noitemsep]
+  \item Sorted by the Multimedia System syllabus (Elective III, Year IV Part II, BCT and BEI/BEX): 8 chapters, 45 hours, Full Marks 80, typed from the official IOE elective booklet on the drive. The chapter marks under each heading come from its evaluation scheme.
+  \item PYQs: TU, IOE, CT 785 03 (printed CT78503), 2071--2082 BS, 15 papers: 2071--2075 (7) from an ioenotes scan, and 2076 Bhadra -- 2082 Chaitra (8) from digitalnce.com: the ``Old Question'' PDF on ioenotes.edu.np. No paper before 2071 Bhadra or after 2075 Bhadra has been found. Every paper prints programme BCT; 2071 Bhadra prints BEX, BCT. One course code throughout, so there is no monospace axis.
+  \item Regular exam = \bo{bold}, Back exam = regular font. ``New Back (2066 \& Later Batch)'' counts as Back. A header printing ``Regular/Back'' in one cell counts as Regular. Regular sat in Bhadra and Ashwin; Back in Magh.
+  \item Months: Bh = Bhadra, Ash = Ashwin, Ma = Magh.
+  \item Keywords: (I) = Importance/Need/Significance, (+) = Advantage, (-) = Disadvantage, +Fig = Figure, +Eg = Example, Vs = Compare/Differentiate.
+  \item A question whose parts belong to different syllabus subsections is split, and each part carries its own marks. The papers use colour models (RGB, CMY, CMYK, HSB, YUV) in the 11-mark Video and Animation slot, so they are filed under Video Signal Representation; dithering is filed under Digital Image Representation.
+  \item Every paper has the same skeleton, one question per chapter: 9, 10, 9, 11, 14, 9, 9, 9. Marks checked against the page image where the OCR disagreed with Full Marks 80: \bo{73 Bh} Q1 is [9], \bo{72 Ash} Q8 is [9], 72 Ma Q6 and \bo{71 Bh} Q6 are [9].
+  \item Full verbatim transcriptions: \texttt{ocr/Multimedia\_CT785-03\_71-75\_ioenotes\_OCR.md}, \texttt{ocr/digitalnce\_Multimedia\_OCR.md}.
+\end{itemize}
+\pagebreak
+\tableofcontents
+\pagebreak
+
+%=======================================================================
+\section{Introduction}
+\begin{center}(5 Hours, 9 Marks)\end{center}
+
+  \subsection{Global Structure of Multimedia}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Global structure of multimedia system; types of medium \hfill [5+4] (\bo{78 Ch})
+      \item Device domain and application domain in the multimedia system structure \hfill [4] (\bo{79 Ch})
+      \item Explain the global structure of multimedia system with diagram \hfill [9] (\bo{72 Ash})
+        \lb Explain the global structures of multimedia system with diagram \hfill [9] (\bo{71 Bh})
+        \lb Explain the global structure views for multimedia systems \hfill [5] (\bo{75 Bh})
+      \item Compare among application domain, system domain and device domain \hfill [9] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Medium}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Types of medium \hfill [3] (\bo{82 Ch})
+      \item Types of medium \hfill [5] (82 Shr)
+    \end{enumerate}
+
+  \subsection{Multimedia System and Properties}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Explain the components used to build the multimedia systems \hfill [9] (74 Ma)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Sound / Audio System}
+\begin{center}(6 Hours, 10 Marks)\end{center}
+
+  \subsection{Concepts of Sound System}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Computer representation of sound; file size in bytes of a 60 s recording at 44.1 kHz, 16 bits, stereo \hfill [6+5] (\bo{82 Ch})
+      \item Quality Vs file size; file size in bytes of a 60 s recording at 44.1 kHz, 8 bits, stereo \hfill [5+5] (\bo{76 Bh})
+      \item Explain about audio hardware and audio software \hfill [5] (\bo{74 Bh})
+        \lb Explain the audio hardware \hfill [5] (72 Ma)
+        \lb Explain the audio software \hfill [4] (\bo{71 Bh})
+      \item Explain the computer representation of sound with example \hfill [6] (\bo{72 Ash})
+      \item Calculate the file size in bytes for a 30 second recording at 44.1 KHz, 8 bits resolution stereo sound \hfill [5] (\bo{75 Bh})
+        \lb Calculate the file size in bytes for a 20 second recording at 44.1 KHz, 16 bits resolution stereo sound \hfill [5] (\bo{73 Bh})
+        \lb Calculate the file size if we record the 20 second of stereo music at 44.1 KHz with 8 bits \hfill [5] (72 Ma)
+        \lb Calculate the file size if we record the 10 second of stereo music at 44.1 KHz with 16 bits \hfill [6] (\bo{71 Bh})
+    \end{enumerate}
+
+  \subsection{Music and Speech}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item MIDI Vs digital audio; file size in bytes of a 60 s recording at 44.1 kHz, 16 bits, stereo \hfill [6+5] (\bo{81 Ch})
+      \item MIDI Vs digital audio; file size in bytes of a 60 s recording at 44.1 kHz, 16 bits, stereo \hfill [6+5] (\bo{79 Ch})
+      \item Why MIDI devices are needed; components of MIDI devices; file size of a 60 s recording at 44.1 kHz, 8 bits, stereo \hfill [2+3+5] (\bo{78 Ch})
+      \item How MIDI sounds are synthesized; MIDI files Vs digital audio \hfill [5+5] (\bo{77 Ch})
+      \item Differentiate between MIDI over digital audio \hfill [5] (\bo{74 Bh})
+        \lb Differentiate between MIDI and digital audio \hfill [4] (\bo{72 Ash})
+        \lb Differentiate between MIDI and WAV audio formats \hfill [5] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Speech Generation}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Speech recognition and generation; file size in bytes of a 40 s recording at 44.1 kHz, 8 bits, mono \hfill [6+5] (82 Shr)
+      \item Explain in detail the process of speech recognition and generation \hfill [5] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Speech Analysis}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Speech analysis process; file size in bytes of 30 s of stereo music at 44.1 kHz, 8 bits \hfill [4+5] (\bo{80 Ch})
+    \end{enumerate}
+
+  \subsection{Speech Transmission}
+
+\pagebreak
+%=======================================================================
+\section{Images and Graphics}
+\begin{center}(5 Hours, 9 Marks)\end{center}
+
+  \subsection{Digital Image Representation}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Image processing steps; RGB Vs CMY colour model \hfill [5+4] (\bo{82 Ch})
+      \item How an image is represented in digital media; RGB Vs CMY colour model \hfill [4+5] (\bo{80 Ch})
+      \item Digital image representation; RGB Vs CMYK colour model +Eg \hfill [3+7] (\bo{79 Ch})
+      \item Compare RGB, CMY and HSB colour models \hfill [11] (\bo{76 Bh})
+      \item Explain the dithering technique \hfill [5] (74 Ma)
+        \lb What is dithering technique? \hfill [5] (72 Ma)
+        \lb Define dithering \hfill [3] (\bo{73 Bh})
+    \end{enumerate}
+
+  \subsection{Image and Graphics Format}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What are bitmap images? Explain the advantages and disadvantages of bitmap over vector images \hfill [3+6] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Image Synthesis, Analysis and Transmission}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Dithering; image transmission; (+) of bitmap over vector images \hfill [3+4+4] (82 Shr)
+      \item Dithering; types of colour model used in image and video \hfill [3+8] (\bo{81 Ch})
+      \item Image synthesis, analysis and transmission; colour models in brief \hfill [4+5] (\bo{78 Ch})
+      \item Explain the image recognition steps in detail \hfill [10] (74 Ma)
+        \lb Explain in detail the image recognition steps with example \hfill [6] (\bo{73 Bh})
+      \item Distinguish between image and graphics. Explain about image synthesis, analysis and transmission \hfill [3+6] (\bo{71 Bh})
+        \lb Differentiate between image and graphics. Explain the computer image processing with example \hfill [3+6] (72 Ma)
+      \item What is image enhancement? The table on the left below represents an indexed image. The table on the right is the colour index table. What is the colour of the following pixels: (0,2), (1,1), (1,3), (2,1), (2,2), (3,0)? \hfill [3+6] (\bo{72 Ash})
+        \\[0.4em]
+        \mbox{}\hfill
+        \begin{tabular}{|c|c|c|c|c|}
+          \hline
+            & 0 & 1 & 2 & 3 \\ \hline
+          0 & 2 & 3 & 0 & 3 \\ \hline
+          1 & 7 & 2 & 1 & 5 \\ \hline
+          2 & 5 & 6 & 4 & 4 \\ \hline
+          3 & 2 & 7 & 5 & 0 \\ \hline
+        \end{tabular}
+        \qquad
+        \begin{tabular}{|c|c|c|c|}
+          \hline
+            & R & G & B \\ \hline
+          0 & 0 & 255 & 0 \\ \hline
+          1 & 255 & 0 & 0 \\ \hline
+          2 & 0 & 0 & 255 \\ \hline
+          3 & 0 & 0 & 0 \\ \hline
+          4 & 255 & 255 & 0 \\ \hline
+          5 & 127 & 127 & 127 \\ \hline
+          6 & 255 & 0 & 255 \\ \hline
+          7 & 255 & 255 & 255 \\ \hline
+        \end{tabular}
+        \hfill\mbox{}
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Video and Animation}
+\begin{center}(6 Hours, 11 Marks)\end{center}
+
+  \subsection{Video Signal Representation}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Differentiate between video and animation. Explain the RGB color model and CMY colour model \hfill [4+7] (\bo{72 Ash})
+        \lb Explain the video and animation. Differentiate between RGB color model and CMY colour model \hfill [5+6] (\bo{71 Bh})
+        \lb Compare between video and animation. Explain the HSB color model and YUV colour model \hfill [4+7] (\bo{73 Bh})
+      \item Differentiate between RGB and CMY colour models with example \hfill [6] (74 Ma)
+        \lb Differentiate between HSB color model and YUV colour model \hfill [6] (72 Ma)
+      \item Different colour models are often used in different applications. What is the CMYK colour model? Give an application in which this colour model is mostly used and explain the reason \hfill [3+3+5] (\bo{74 Bh})
+    \end{enumerate}
+
+  \subsection{Computer Video Format}
+
+  \subsection{Computer-Based Animation}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Video Vs animation; types of animation software +Eg \hfill [5+6] (\bo{82 Ch})
+      \item Stages of computer-based animation; types of animation in multimedia application development \hfill [5+4] (82 Shr)
+      \item Stages of computer-based animation; types of animation in multimedia application development \hfill [5+4] (\bo{81 Ch})
+      \item Computer-based animation +Eg; 3D animation software +Eg \hfill [6+6] (\bo{80 Ch})
+      \item Steps of computer-based animation; types of animation software \hfill [5+5] (\bo{79 Ch})
+      \item Steps of computer-based animation; animation software and types of animation \hfill [5+6] (\bo{78 Ch})
+      \item Differentiate between video and animation. Explain the various techniques associated with animation and also explain the various software tools available for animation nowadays \hfill [4+7] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Animation Language}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Process to generate computer-based animation; animation languages \hfill [4+7] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{Methods of Controlling Animation}
+
+  \subsection{Display of Animation}
+
+  \subsection{Transmission of Animation}
+
+\pagebreak
+%=======================================================================
+\section{Data Compression}
+\begin{center}(8 Hours, 14 Marks)\end{center}
+
+  \subsection{Storage Space}
+
+  \subsection{Coding Requirements}
+
+  \subsection{Source, Entropy and Hybrid Coding}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item How Huffman coding reduces file size +Eg; lossy sequential DCT-based Vs expanded lossy DCT-based mode \hfill [6+6] (\bo{82 Ch})
+      \item Lossless Vs lossy compression; LZW compression and decompression with your own example \hfill [5+8] (82 Shr)
+      \item Why lossy is preferred over lossless; Huffman code tree for symbols A--E with P = 0.15, 0.40, 0.08, 0.25, 0.12 \hfill [5+6] (\bo{81 Ch})
+      \item Role of data compression; building a Huffman tree +Eg and how it reduces file size \hfill [5+8] (\bo{80 Ch})
+      \item Lossless Vs lossy compression; Huffman coding steps +Eg and how it reduces file size \hfill [5+8] (\bo{79 Ch})
+      \item Data compression; LZW decompression algorithm with your own example \hfill [5+9] (\bo{77 Ch})
+      \item Lossy compression; Huffman code tree +Eg and how it reduces file size \hfill [4+10] (\bo{76 Bh})
+      \item What do you mean by data compression techniques? What are the steps to create a Huffman code tree? Explain with example \hfill [4+10] (\bo{71 Bh})
+        \lb Explain the data compression methods. Explain the steps to create Huffman code tree with example \hfill [6+8] (\bo{72 Ash})
+        \lb Differentiate between loss-less and lossy data compression. What are the steps to create the Huffman code tree? Explain with example \hfill [6+8] (\bo{73 Bh})
+        \lb Why do we need data compression? Explain the Huffman coding algorithm with example \hfill [4+10] (74 Ma)
+        \lb Explain the Huffman coding and also explain the steps to create Huffman code tree with example \hfill [4+10] (72 Ma)
+        \lb What are the steps to create the Huffman code tree? Explain with example how Huffman code reduces the file size \hfill [4+6] (\bo{75 Bh})
+      \item Explain why lossy data compression is sometimes preferred over lossless. Justify. A certain source emits symbols \{A, B, C, D, E\} with corresponding probabilities $P(A)=0.06$, $P(B)=0.48$, $P(C)=0.02$, $P(D)=0.20$, $P(E)=0.24$. Create a Huffman code tree and also derive the Huffman code for each symbol \hfill [4+5+5] (\bo{74 Bh})
+    \end{enumerate}
+
+  \subsection{Lossy Sequential DCT-Based Mode}
+
+  \subsection{Expanded Lossy DCT-Based Mode}
+
+  \subsection{JPEG and MPEG}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Basics of JPEG compression; Huffman coding algorithm +Eg; how it reduces file size \hfill [4+5+5] (\bo{78 Ch})
+      \item MPEG Vs JPEG compression process \hfill [9] (\bo{77 Ch})
+      \item Steps of the JPEG compression process in detail +Eg \hfill [9] (\bo{76 Bh})
+      \item Explain the steps of the JPEG compression process in detail \hfill [9] (\bo{74 Bh})
+        \lb What are the steps of the JPEG compression process? Explain \hfill [9] (74 Ma)
+      \item Compare JPEG and MPEG \hfill [4] (\bo{75 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{User Interfaces}
+\begin{center}(5 Hours, 9 Marks)\end{center}
+
+  \subsection{Basic Design Issues}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item User interface design process; multimedia design components +Eg \hfill [5+4] (\bo{82 Ch})
+      \item Main components of a multimedia interface; user interface design process \hfill [4+5] (82 Shr)
+      \item Multimedia interface components +Eg; role of hypermedia and hyperlinks \hfill [6+4] (\bo{81 Ch})
+      \item Types of components in user interface design; general design tips for multimedia interfaces \hfill [5+5] (\bo{80 Ch})
+      \item Types of user interface +Eg; user interface design process \hfill [5+4] (\bo{79 Ch})
+      \item Multimedia interface components +Eg \hfill [9] (\bo{78 Ch})
+      \item Multimedia interface components +Eg \hfill [9] (\bo{76 Bh})
+      \item Discuss the user interface design process for multimedia with block diagram \hfill [9] (\bo{75 Bh})
+        \lb Explain the steps of the multimedia user interface design with example \hfill [9] (74 Ma)
+      \item What are the design guidelines for designing the multimedia user interface for multimedia system? Explain with example \hfill [9] (\bo{72 Ash})
+        \lb Discuss the design guidelines for multimedia user interface with example \hfill [9] (\bo{73 Bh})
+        \lb Explain the general design guidelines for designing the multimedia user interface for multimedia system with example \hfill [9] (72 Ma)
+        \lb Explain with example of the structure guidelines for designing good user interface for multimedia system \hfill [9] (\bo{71 Bh})
+        \lb Explain the general design guidelines for the multimedia user interface design and also mention the multimedia interface components \hfill [5+4] (\bo{74 Bh})
+    \end{enumerate}
+
+  \subsection{Video and Audio at the User Interface}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Steps of multimedia user interface design in audio and video +Eg \hfill [9] (\bo{77 Ch})
+    \end{enumerate}
+
+  \subsection{User-Friendliness as the Primary Goal}
+
+\pagebreak
+%=======================================================================
+\section{Abstractions for Programming}
+\begin{center}(5 Hours, 9 Marks)\end{center}
+
+  \subsection{Abstraction Levels}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Abstraction levels of multimedia programming with block diagram \hfill [10] (\bo{82 Ch})
+      \item Abstraction levels with block diagram; libraries and object-oriented approaches \hfill [6+3] (82 Shr)
+      \item Abstraction levels with block diagram; libraries and toolkits \hfill [6+4] (\bo{81 Ch})
+      \item Abstraction levels of programming with diagram \hfill [9] (\bo{80 Ch})
+      \item Abstraction levels of programming with block diagram \hfill [9] (\bo{79 Ch})
+      \item Abstraction levels of programming with block diagram \hfill [9] (\bo{78 Ch})
+      \item Abstraction levels of programming with diagram \hfill [9] (\bo{77 Ch})
+      \item Abstraction levels of programming with block diagram \hfill [9] (\bo{76 Bh})
+      \item Explain the abstraction levels of the programming of multimedia with block diagram \hfill [9] (\bo{75 Bh})
+        \lb Explain the abstraction levels of the programming used in multimedia system with block diagram \hfill [9] (\bo{74 Bh})
+        \lb What are the abstraction levels of the programming of multimedia system? Explain with block diagram \hfill [9] (74 Ma)
+        \lb Explain the abstraction levels of the programming with respect to multimedia data and their relations with block diagram \hfill [9] (\bo{73 Bh})
+        \lb What are the abstract levels of programming of multimedia systems? Explain \hfill [9] (72 Ma)
+    \end{enumerate}
+
+  \subsection{Libraries}
+
+  \subsection{System Software}
+
+  \subsection{Toolkits}
+
+  \subsection{Higher Programming Languages}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Differentiate between higher programming language approaches and object oriented approaches \hfill [9] (\bo{71 Bh})
+      \item Explain the libraries, system software, higher programming languages and object-oriented approaches in terms of multimedia system \hfill [9] (\bo{72 Ash})
+    \end{enumerate}
+
+  \subsection{Object-Oriented Approaches}
+
+\pagebreak
+%=======================================================================
+\section{Multimedia Application}
+\begin{center}(5 Hours, 9 Marks)\end{center}
+
+  \subsection{Media Preparation and Composition}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Phases in the development of a multimedia application \hfill [6] (\bo{82 Ch})
+      \item Phases in the development of a multimedia application \hfill [4] (82 Shr)
+      \item Stages of multimedia application development \hfill [9] (\bo{81 Ch})
+      \item Multimedia application development life cycle +Eg \hfill [9] (\bo{80 Ch})
+      \item Phases of multimedia application development, each with its deliverable \hfill [9] (\bo{77 Ch})
+      \item Application development life cycle of multimedia systems \hfill [9] (\bo{76 Bh})
+      \item What are the different stages in multimedia application development? Explain with example \hfill [3+6] (\bo{74 Bh})
+        \lb Explain the various phases of multimedia application development \hfill [9] (\bo{73 Bh})
+        \lb Briefly explain the multimedia application development method \hfill [4] (\bo{75 Bh})
+    \end{enumerate}
+
+  \subsection{Media Integration and Communication}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Multimedia in media integration and virtual reality \hfill [9] (\bo{82 Ch})
+      \item Multimedia in media integration and virtual reality \hfill [9] (\bo{81 Ch})
+      \item Why VR is popular in multimedia development; multimedia in video conferencing +Eg \hfill [4+5] (\bo{80 Ch})
+      \item Multimedia to enhance the health and education sectors of Nepal \hfill [5] (\bo{79 Ch})
+      \item Multimedia in video conferencing and virtual reality \hfill [9] (\bo{78 Ch})
+      \item Multimedia in video conferences; its benefit in education \hfill [5+4] (\bo{77 Ch})
+      \item Multimedia in telemedicine and e-learning \hfill [9] (\bo{76 Bh})
+      \item Explain the applications of multimedia in video conference system with example \hfill [9] (\bo{74 Bh})
+        \lb Explain the applications of multimedia in tele-services \hfill [9] (72 Ma)
+      \item What are the applications of multimedia in educations? Explain \hfill [9] (\bo{71 Bh})
+    \end{enumerate}
+
+  \subsection{Media Entertainment}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Multimedia in e-learning and entertainment \hfill [9] (82 Shr)
+      \item Why VR is popular in multimedia entertainment; video conferencing in multimedia systems \hfill [4+5] (\bo{79 Ch})
+      \item Explain the applications of multimedia in media entertainment such as interactive TV and video on demand \hfill [9] (\bo{75 Bh})
+        \lb Explain the applications of multimedia in media entertainment such as interactive video and audio \hfill [9] (\bo{73 Bh})
+        \lb Explain the applications of multimedia in media entertainment \hfill [9] (\bo{72 Ash})
+        \lb Explain the applications of multimedia in media communication and entertainment \hfill [9] (74 Ma)
+    \end{enumerate}
+
+\end{document}

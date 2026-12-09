@@ -1,0 +1,74 @@
+# Staging area for newly-received scans. Once a subject is merged, its
+# source PDF is copied into the subject folder and tracked there.
+New PYQ/
+
+# Third-party / reference material, not authored here (~650 MB combined).
+Old Sorted PYQ/
+Prajit Notes/
+Data Mining/Notes/
+Wireless/Notes/
+AI/Notes/
+AI/Books/
+RF-Microwave/Notes/
+RF-Microwave/Books/
+DSAP/Notes/
+DSAP/Books/
+O&M/Notes/
+O&M/Books/
+BEI IV-I(1).pdf
+
+# Extracted full text of copyrighted textbooks and lecture slides.
+# Kept locally as a build input; never published.
+Data Mining/ocr/notes_text/
+Data Mining/ocr/pc_text/
+Wireless/ocr/notes_text/
+Wireless/ocr/rappaport/
+AI/ocr/notes_text/
+DSAP/ocr/notes_text/
+O&M/ocr/notes_text/
+
+# Internal working notes, not for publication.
+handoff.txt
+handoff-current.txt
+Data Mining/NOTES-BUILD-PROGRESS.md
+Wireless/NOTES-BUILD-PROGRESS.md
+AI/NOTES-BUILD-PROGRESS.md
+DSAP/NOTES-BUILD-PROGRESS.md
+O&M/NOTES-BUILD-PROGRESS.md
+New Text Document.txt
+
+# Vendored binaries — fetch the toolchain instead of committing it.
+*.exe
+
+# Python bytecode cache.
+__pycache__/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.gz
+
+# Loose scratch images in the project root; images/ folders are tracked.
+/*.png
+
+# Raw RapidOCR drafts from tools/ocr_page.py. Intermediate only - the
+# verbatim transcription lands in <Subject>/ocr/*_OCR.md, which IS tracked.
+ocr_raw/
+
+# Anki build intermediates: downscaled copies of ExamNotes figures, packed
+# into the .apkg. The .apkg and its .tsv fallback ARE tracked.
+*/Anki/_media/
+*/Anki/preview.html
+
+# figs.py contact sheet: a review intermediate, like Anki _media/
+DSAP/ExamNotes/src/figs/_sheet.png
+AI/ExamNotes/src/figs/_resgraph/
+AI/ExamNotes/src/figs/_searchfig/
+AI/ExamNotes/src/figs/_ch2fig/
+AI/ExamNotes/src/figs/_ch6fig/
+Data Mining/ExamNotes/src/figs/_ch*fig/

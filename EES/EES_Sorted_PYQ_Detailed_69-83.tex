@@ -1,0 +1,535 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\parindent 0pt
+\newcommand{\lb}{\\$\left|\rightarrow\right.$}
+\newcommand{\enter}{\\\textcolor{white}{1}}
+\ExplSyntaxOn
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+\ExplSyntaxOff
+
+\title{Energy, Environment and Society (EX 757 / EX 701)\\[0.4em]\large Detailed PYQ}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{3cm}
+\textbf{Notes}
+\begin{itemize}[noitemsep]
+  \item Sorted by the \textbf{new} syllabus: EX 757, BEI Year IV Part II (2076 curriculum), 7 chapters, 30 hours, Full Marks 40. The syllabus is typed from the Pulchowk course-introduction slides (2023). The chapter marks under each heading come from its evaluation scheme.
+  \item PYQs: TU, IOE, 2069--2083 BS, 29 papers. 24 are the \textbf{old} course EX 701 (BEX, BCT, Year IV Part I, Full Marks 40): 15 from the drive (2069--2079 Baishakh) and 9 from digitalnce.com (75 Ash, \bo{79 Bh}, 80 Ba, \bo{80 Bh}, 81 Ba, \bo{81 Bh}, 82 Ba, \bo{82 Bh}, \bo{83 Bh}); from 2078 the EX 701 Regular sits in Bhadra and the Back in Baishakh. 5 are the \textbf{new} course EX 757 itself (BEI, Year IV Part II): \texttt{\bo{79 Ch}}, \texttt{\bo{80 Ch}}, \texttt{\bo{81 Ch}}, \texttt{82 Shr}, \texttt{\bo{82 Ch}}. Their codes are set in \texttt{this monospace style}, and each sits first in its list, so those are the questions closest to the current exam. Source: digitalnce.com's IOE question page.
+  \item The old EX 701 syllabus also covered geothermal energy, biomass and bio-energy, solid oxide fuel cells, hydrogen production and storage, and case studies. EX 757 dropped them, so those questions are in the last chapter, \textbf{Extra}. Chapters 4 and 5 are new in EX 757. Only the papers from 2074 Ashwin onwards ask about them.
+  \item Regular exam = \bo{bold}, Back exam = regular font. ``New Back (2066 \& Later Batch)'' counts as Back. 2075 Chaitra prints ``Regular/Back'' in one cell and is taken as Regular (\bo{75 Ch}).
+  \item So: \bo{76 Ch} = Regular, 76 Ash = Back.
+  \item Months: Ba = Baishakh, Asa = Ashad, Shr = Shrawan, Bh = Bhadra, Ash = Ashwin, Ka = Kartik, Ch = Chaitra. Ash and Asa are different months.
+  \item Keywords: (I) = Importance/Need/Significance, (+) = Advantage, (-) = Disadvantage, +Fig = Figure, +Eg = Example, Vs = Compare/Differentiate.
+  \item 72 Ch and 73 Shr print ``All questions carry equal marks'' with five questions, so each is [8]. A question whose parts belong to different chapters is split, and each part carries its own marks. 71 Ch Q4 prints one [8] for three unrelated parts, so it is filed whole under 3.1 with a pointer from Extra.
+  \item Source defects recorded as printed: \bo{74 Ch} says ``Attempt any Six questions'' but its seven questions total 40; in \bo{71 Ch} Q4 ``conservation'' is struck through on the scan with ``conversion'' handwritten above.
+  \item Full verbatim transcriptions: \texttt{ocr/Old Questions 2069 to 2074\_OCR.md}, \texttt{ocr/Old Questions 2075 to 2079\_OCR.md}, \texttt{ocr/digitalnce\_EES\_BEI\_8th\_OCR.md}, \texttt{ocr/digitalnce\_EES\_BEX-BCT\_7th\_OCR.md}.
+\end{itemize}
+\pagebreak
+\tableofcontents
+\pagebreak
+
+%=======================================================================
+\section{Technology and Development}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Introduction to Technology}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define technology along with its characteristics; how technology can be transferred in a developing
+        country; how can ``indegigenious'' technology be merged with modern technology \hfill [1+2+2] (79 Ba)
+      \item Describe the term technology with its (I) and method of transfer technology in modern time \hfill [2+4] (\bo{74 Ch})
+      \item How skill and technology differ in society; how appropriate technology develops in a society +Eg; the process of technical production \hfill [1+2+2] (81 Ba)
+      \item Characteristics and limitations of technology; its impact on society \hfill [3+2] (\bo{81 Bh})
+    \end{enumerate}
+
+  \subsection{Appropriate Technology}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Technology; which technology could be appropriate in Nepal for cooking, especially in hilly areas \hfill [2+2] (\texttt{\bo{81 Ch}})
+      \item Appropriate technology; its features; an appropriate cooking technology for urban areas of Nepal \hfill [1+1+2] (\texttt{\bo{80 Ch}})
+      \item What do you understand by the term ``Appropriate Technology'' \hfill [3] (70 Asa)
+        \lb Define appropriate technology (in not more than three sentences) \hfill [2] (\bo{69 Ch})
+        \lb What is appropriate technology? Also explain it in detail \hfill [8] (\bo{72 Ch})
+        \lb Appropriate technology; which types of technology would be appropriate in context of Nepal in transport
+        sector \hfill [8] (72 Ka)
+        \lb Appropriate technology; elements for the sustainable development \hfill [8] (73 Shr)
+        \lb Appropriate technology; describe the impact of technology on society \hfill [4] (\bo{70 Ch})
+      \item Appropriate technology; appropriate technology Vs indigenous technology +Eg \hfill [1+3] (\bo{75 Ch})
+      \item Innovation and technology; drone pesticide spraying as an appropriate modernizing practice in Nepal's agriculture \hfill [2+2] (\bo{83 Bh})
+      \item Appropriate technology; opportunities and challenges for developing countries adopting new technology \hfill [1+4] (82 Ba)
+      \item Appropriate technology; define technology transfer briefly \hfill [3+2] (\bo{79 Bh})
+    \end{enumerate}
+
+  \subsection{Role of Appropriate Technology in Transformation of Society}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Impacts of technology on society; how the appropriate technology helps in the sustainable development of
+        the country \hfill [2+3] (71 Shr)
+    \end{enumerate}
+
+  \subsection{Importance of Technology Transfer}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define technology transfer; positive and negative impacts of technology on society \hfill [2+2] (\texttt{82 Shr})
+      \item Technology transfer and its (I) to society and nation \hfill [4] (\bo{71 Ch})
+        \lb What is technology transfer? What impact technology has in your life? \hfill [1.5+1.5] (\bo{69 Ch})
+        \lb Define technology transfer \hfill [2] (70 Asa)
+      \item Technology transfer; opportunities and challenges for developing countries to adopt new technology
+        \hfill [2+2] (76 Ash)
+      \item Technology transfer; an appropriate agricultural technology for the terai \hfill [1+3] (\bo{82 Bh})
+      \item Technology transfer; opportunities and challenges for developing countries adopting new technology \hfill [1+3] (\bo{80 Bh})
+    \end{enumerate}
+
+  \subsection{Impact of Technology on Society}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Role of emerging technologies (e.g.\ AI and ICT) in strengthening and transforming livelihoods in Nepal \hfill [5] (\texttt{\bo{82 Ch}})
+      \item Impact of technology in modernizing the society +Eg \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Key impacts of technology on society \hfill [4] (\bo{76 Ch})
+      \item Positive and negative impacts of modern technology on environment; how can it be transferred in
+        developing countries \hfill [3+1] (\bo{78 Bh})
+      \item Impacts of technology on society +Eg \hfill [4] (80 Ba)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Energy Basics}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Energy and Maslow's Hierarchy of Needs, HDI and Energy Consumption}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Importance of energy in achieving Maslow's hierarchy of needs; define HDI; HDI and energy consumption with a diagram \hfill [2+3] (\texttt{\bo{80 Ch}})
+      \item Define HDI with its formula; relationship between HDI and energy consumption \hfill [2+2] (\texttt{\bo{81 Ch}})
+      \item Role of energy in Maslow's hierarchy of needs; approximate shares of Nepal's residential and industrial energy consumption and what they indicate \hfill [2+2] (\texttt{82 Shr})
+      \item Relation between ``Human Development Index and Energy Consumption'' \hfill [4] (71 Shr)
+        \lb Relations between HDI and energy consumption; types of energy sources being used in Nepal \hfill [2+2] (\bo{76 Ch})
+        \lb How development of any country depends upon its energy consumption rate; explain HDI and compare HDI
+        for Nepal with other developed country with +Eg of energy consumption \hfill [8] (\bo{71 Ch})
+        \lb Define HDI \hfill [2] (\bo{69 Ch})
+      \item Need of energy in each step of Maslow's hierarchy of needs \hfill [4] (\bo{71 Ch})
+        \lb Relate energy with Maslow's hierarchy of needs in our Nepalese context \hfill [3] (74 Ash)
+        \lb Draw Maslow's hierarchy of needs and explain according to (I) of needs; describe clean development
+        mechanism and sustainability issues for overall development of country \hfill [2+4] (\bo{74 Ch})
+      \item How energy is linked with Maslow's hierarchy of needs and HDI \hfill [4] (\bo{82 Bh})
+      \item Define CDM; Maslow's hierarchy of needs and HDI \hfill [1+4] (\bo{81 Bh})
+      \item Relation between HDI and energy consumption \hfill [5] (\bo{79 Bh})
+      \item Energy in technological development; relation between energy, environment and society \hfill [8] (75 Ash)
+    \end{enumerate}
+
+  \subsection{Current Energy Trends, Demand and Supply of Energy in World and Nepal}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Current scenario of energy supply and demand in Nepal; what it suggests in the near, medium and long term \hfill [5] (\texttt{\bo{82 Ch}})
+      \item Explain and comment on the current global and national energy scenario \hfill [8] (\bo{72 Ch})
+        \lb Trend of consumption of energy sources in the world; (I) of renewable energy sources \hfill [2.5+2.5] (\bo{70 Ch})
+        \lb Demand and supply of energy in world (short note) \hfill [2] (76 Ash)
+        \lb Comparative note on energy demand and supply in the latest case of Nepal; which source of energy used in
+        Nepal is not environmentally friendly \hfill [2+1] (\bo{78 Bh})
+      \item Energy use trend in Nepal; relate energy with Maslow's hierarchy of needs in our Nepalese context
+        \hfill [3+2] (\bo{75 Ch})
+        \lb Why and which source of energy is being widely used in Nepal; current condition of energy use in Nepal
+        and the best plan of energy development in Nepal; draw Maslow's hierarchy of needs and explain according to
+        (I) of needs related to society \hfill [1+2+3] (79 Ba)
+      \item How can the energy crisis of our country Nepal be avoided; its potential solutions in short \hfill [3] (\bo{70 Ch})
+      \item Energy use trend in Nepal; as a computer engineer, contributing efficient energy supply based on Maslow's hierarchy \hfill [1+4] (82 Ba)
+      \item How Nepal's energy crisis can be avoided; potential solutions in short \hfill [3] (\bo{80 Bh})
+      \item Energy trends, demand and supply of energy in Nepal \hfill [8] (75 Ash)
+    \end{enumerate}
+
+  \subsection{Global Warming, Clean Development Mechanism and Sustainability Issues}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Energy conservation and energy efficiency (short note) \hfill [2] (\texttt{\bo{81 Ch}})
+      \item What is a Clean Development Mechanism (CDM); potential areas of CDM in Nepal \hfill [2+2] (\bo{69 Ch})
+        \lb CDM; how is it related to sustainable development in developing countries \hfill [2+2] (\bo{78 Bh})
+        \lb CDM; how CDM projects contribute to achieve the Sustainable Development Goals (SDGs) \hfill [1+2] (\bo{75 Ch})
+        \lb Clean Development Mechanism and sustainability (short note) \hfill [2] (79 Ba)
+        \lb Define Certified Emission Reduction \hfill [2] (70 Asa)
+      \item Greenhouse gases; cause and impacts of global warming in context to Nepal; factors affecting Human
+        Development Index \hfill [1+2+2] (76 Ash)
+        \lb How can you slow down global warming? Explain with three examples \hfill [2+3] (\bo{78 Bh})
+        \lb Global warming (short note) \hfill [2] (71 Shr)
+        \lb What is climate change; how can renewable energy technologies help mitigate climate change \hfill [4] (72 Ka)
+      \item Recent activities of the Conference of the Parties (COP) in UNFCCC \hfill [6] (74 Ash)
+      \item Issues of sustainable development in Nepal's energy sector \hfill [5] (\bo{83 Bh})
+      \item Causes of the greenhouse effect; global warming's effect on the environment and Nepal's plan to tackle it \hfill [1+3] (81 Ba)
+      \item Policies for a society's sustainable development in terms of energy management \hfill [1] (81 Ba)
+      \item CDM in relation to the Kyoto protocol for global warming \hfill [4] (\bo{80 Bh})
+      \item What is SDG; SDG 7 \hfill [2+3] (80 Ba)
+      \item Relationship between renewable energy sources and climate change, with two practical examples \hfill [4] (\bo{79 Bh})
+      \item Clean development mechanism and sustainability (short note) \hfill [3] (81 Ba)
+      \item Green house effect (short note) \hfill [2.5] (\bo{81 Bh})
+      \item Climate change and its impacts in our country (short note) \hfill [4] (75 Ash)
+    \end{enumerate}
+
+  \subsection{Conventional and Non-Conventional/Renewable Energy Sources}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Conventional Vs non-conventional energy sources; which are relevant for sustainable development \hfill [3+1] (\texttt{\bo{79 Ch}})
+      \item Conventional and non-conventional energy sources \hfill [3] (70 Asa)
+      \item List down the sources of renewable energy in Nepal \hfill [2] (\bo{78 Bh})
+      \item Total renewable energy development potential in Nepal; challenges for the country to harvest maximum
+        energy production from those resources; energy policy and strategy that should be taken up \hfill [3+3+2] (\bo{75 Ch})
+      \item How integrating renewable sources into the national energy infrastructure improves energy security and sustainability \hfill [4] (\bo{82 Bh})
+      \item Renewable technologies most appropriate for Nepal's local level, given geography, rural grids and integration; adapting them for generation and local ownership \hfill [2+3] (\bo{82 Bh})
+      \item Challenges to harvesting maximum energy from solar and wind resources; energy policy and strategy to adopt \hfill [3+2] (\bo{81 Bh})
+      \item Sources of renewable energy \hfill [2] (\bo{81 Bh})
+    \end{enumerate}
+
+  \subsection{Conventional Energy Sources: Fossil Fuel, Nuclear Energy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Disadvantages of nuclear power stations \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Nuclear energy and its future in the world (short note) \hfill [2] (79 Ba)
+      \item How nuclear fusion occurs and is used to generate electricity \hfill [1] (81 Ba)
+      \item Is nuclear energy the ultimate source of future energy; its (+) and (-) \hfill [6] (\bo{79 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Renewable Energy Sources}
+\begin{center}(6 Hours, 8 Marks)\end{center}
+
+  \subsection{Solar Energy}
+    \textbf{Solar radiation}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Definition of insolation, solar constant, irradiance and peak sun \hfill [8] (\bo{72 Ch})
+        \lb Solar constant, global irradiation and peak sun \hfill [3] (\bo{69 Ch})
+        \lb Define beam, diffuse and global radiation and show the relation between them \hfill [3] (71 Shr)
+        \lb Solar constant (short note) \hfill [2] (71 Shr)
+        \lb Solar constant; potential of solar PV and solar thermal power in context to Nepal \hfill [2+4] (76 Ash)
+      \item Factors affecting the solar intensity; applications of solar energy \hfill [2+2] (\bo{70 Ch})
+      \item Solar radiation as source of energy, with solar cell and solar plant function +Fig \hfill [2+4] (\bo{74 Ch})
+      \item Benefits of solar electricity \hfill [3] (\bo{78 Bh})
+      \item Suitability of solar energy as an alternative energy source in Nepal \hfill [8] (75 Ash)
+    \end{enumerate}
+    \textbf{Solar thermal energy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Solar thermal energy and its application \hfill [4] (\bo{71 Ch})
+      \item Define solar water heater \hfill [2] (\bo{69 Ch})
+      \item Define solar dryer \hfill [2] (70 Asa)
+      \item Concentrated solar power; solar thermal technologies and their applications in Nepal \hfill [2+6] (\bo{83 Bh})
+      \item Varieties of solar heating system \hfill [3] (\bo{81 Bh})
+    \end{enumerate}
+    \textbf{Solar cell (photovoltaic technology)}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Working principle of the solar cell with its IV characteristic curve \hfill [4] (\texttt{82 Shr})
+      \item Draw the I-V and P-I curves of solar PV with change in panel temperature \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Principle of solar cell (PV) technology and its applications \hfill [8] (72 Ka)
+        \lb Working of a solar cell, in short \hfill [3] (70 Asa)
+        \lb Draw P-N junction solar cell and explain how it works \hfill [2] (79 Ba)
+        \lb How sunlight can be converted to electrical energy \hfill [4] (\bo{76 Ch})
+      \item Various biomass ``conservation'' process; IV curve for solar photovoltaic cell with temperature
+        variation; how can you have the wind mapping data, in brief \hfill [8] (\bo{71 Ch})
+        \lb Define characteristics curve of solar cell \hfill [2] (70 Asa)
+      \item Define insolation; working principle of the solar PV cell \hfill [1+4] (\bo{82 Bh})
+      \item How sunlight is converted into electrical energy \hfill [2] (\bo{79 Bh})
+    \end{enumerate}
+
+  \subsection{Hydropower}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Simplified diagram of a hydroelectric power generation system; impulse Vs reaction turbine mechanism \hfill [3+4] (\texttt{\bo{82 Ch}})
+      \item How a hydropower plant works; schematic with components; turbines used in Nepal's hydropower stations \hfill [2+2] (\texttt{\bo{80 Ch}})
+      \item Block diagram of a hydro power station and the importance of each block; why hydropower matters to society \hfill [3+1] (\texttt{\bo{79 Ch}})
+      \item Types of hydropower plants on the basis of power output \hfill [3] (\texttt{82 Shr})
+      \item Source of hydropower; how can you categorize the hydropower plants \hfill [1+2] (70 Asa)
+        \lb Working principle of hydropower; how hydropower has been categorized in Nepal \hfill [3+3] (\bo{75 Ch})
+        \lb Define classification of hydropower plant \hfill [2] (70 Asa)
+      \item Why hydropower potential in Nepal is so big; current situation of hydropower development in Nepal;
+        schematic diagram of hydropower system and how hydropower is generated in power house
+        \enter\hfill [1+1+3] (79 Ba)
+        \lb Potentials and challenges of the hydropower based energy system \hfill [8] (\bo{72 Ch})
+      \item Minimum constructional requirements to develop a hydropower system \hfill [4] (\bo{70 Ch})
+      \item How do you classify the water turbines; impulse Vs reaction turbines \hfill [1+3] (74 Ash) [1+2] (71 Shr)
+        \lb Types of turbines used for hydropower generation; basic difference between these turbines
+        \enter\hfill [2+2] (76 Ash)
+      \item A potential site has a net head of 100~m with 200~lit/sec of flow. What will be the power delivered from
+        such a site if the constructed power house's overall efficiency is 50\%? Which types of turbines would be
+        suitable for such a plant/site; write their features
+        \enter\hfill [8] (72 Ka)
+      \item How can we say a micro-hydro project in a rural area is sustainable \hfill [4] (74 Ash)
+      \item Common environmental impacts of hydropower plants in Nepal \hfill [3] (\bo{78 Bh})
+      \item Working principle of a hydropower plant; argue whether its energy is renewable or non-renewable \hfill [4+4] (\bo{83 Bh})
+      \item Small hydro site with gross head 75~m, design flow 600~l/s, overall efficiency 75\%, water density 1000~kg/m$^3$, g = 9.81~m/s$^2$: power output in kW and yearly energy in kWh over 300 working days \hfill [3+2] (\bo{82 Bh})
+      \item Sketch the hydroelectric power generation system; impulse Vs reaction turbine mechanism \hfill [2+3] (82 Ba)
+      \item Types of turbines for hydropower; how turbines relate to plant capacity \hfill [4+1] (\bo{80 Bh})
+      \item River with minimum discharge 100~l/s; intake at 2500~m and proposed powerhouse at 2525~m above sea level (as printed): net head and maximum power \hfill [8] (80 Ba)
+      \item Current state of hydropower development in Nepal; schematic of a hydropower system and how the power house generates electricity \hfill [2+3] (\bo{79 Bh})
+      \item Classification of water turbines (short note) \hfill [2.5] (\bo{81 Bh})
+    \end{enumerate}
+
+  \subsection{Wind Energy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Power output of a wind turbine with blade length 49~m, wind speed 10~m/s, air density 1.23~kg/m$^3$ and power coefficient 0.45 \hfill [3] (\texttt{\bo{80 Ch}})
+      \item Major factor determining the availability of wind power; major components of a wind turbine \hfill [1+3] (70 Asa)
+        \lb Wind energy; factors that determine the available wind energy in any area; its scope \hfill [8] (\bo{72 Ch})
+        \lb Availabilities of wind energy sources; wind turbines, wind parks and power control system of wind energy
+        production \hfill [2+4] (\bo{74 Ch})
+      \item Types of wind machines used today; applications of wind energy in Nepalese context \hfill [1+2] (74 Ash)
+        \lb Types of wind machines used today; applications of wind energy in Nepalese context; its limitation \hfill [8] (73 Shr)
+      \item How can you generate electrical energy from wind; where can this energy be used \hfill [3+1] (\bo{76 Ch})
+        \lb (+) and (-) of wind energy; how can you generate electricity using wind turbines \hfill [2+3] (\bo{78 Bh})
+        \lb Production of electrical using wind turbines (short note) \hfill [2] (79 Ba)
+      \item Economic and environmental advantages of wind and geothermal energy in Nepal \hfill [4] (71 Shr)
+      \item Environmental impacts of wind machines \hfill [4] (\bo{70 Ch})
+      \item Wind farm: mean wind speed 9~m/s at 100~m hub height, rotor diameter 7~m, overall efficiency 85\%, 200 turbines, air density 1.225~kg/m$^3$, running all year: (a) wind power at the site, (b) annual energy in GWh \hfill [2+2] (\bo{83 Bh})
+      \item Power output of a wind turbine with blade length 62~m, wind speed 24~m/s, air density 1.50~kg/m$^3$ and power coefficient 0.6 \hfill [5] (82 Ba)
+      \item Compare wind and hydro power generation; the wind power system with turbines, wind parks and power control \hfill [1+3] (81 Ba)
+      \item Relation of wind power with wind velocity and rotor diameter \hfill [4] (80 Ba)
+    \end{enumerate}
+
+  \subsection{Hydrogen Energy and Fuel Cell}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Working principle of PEM fuel cells with neat sketch \hfill [4] (\texttt{\bo{81 Ch}})
+      \item Battery Vs fuel cell \hfill [3] (\texttt{\bo{80 Ch}})
+      \item Safety aspects of hydrogen; can fuel cells replace batteries or petroleum fuel in transport \hfill [2+2] (\texttt{82 Shr})
+      \item Producing hydrogen from a renewable energy source; using hydrogen in an environmentally friendly society \hfill [2+2] (\texttt{\bo{79 Ch}})
+      \item What are fuel cells; explain briefly its working \hfill [4] (\bo{69 Ch})
+        \lb What is fuel cell; how hydrogen fuel cell functions \hfill [3] (71 Shr)
+        \lb Fuel cell and how it works; how can you use fuel cells to avoid greenhouse gas emissions, +Eg \hfill [2+1+2] (79 Ba)
+      \item Draw a polymer membrane electrolyte (PEM) fuel cell naming main parts; applications of PEM fuel cell
+        \hfill [2+1] (\bo{78 Bh})
+        \lb Working principle of PEM fuel cell and solid oxide fuel cells; positive attributes of geothermal energy
+        \hfill [4+1] (\bo{75 Ch})
+      \item Differentiate fuel cell and battery \hfill [3] (76 Ash)
+      \item Basics of electrochemistry \hfill [2] (\bo{74 Ch})
+      \item What is hydrogen fuel; (+) and (-) of hydrogen fuel \hfill [1+3] (74 Ash) [4] (\bo{71 Ch})
+        \lb What is hydrogen fuel; (+) and (-) of hydrogen fuel; also compare with solar energy \hfill [8] (73 Shr)
+        \lb Define hydrogen as fuel \hfill [2] (\bo{69 Ch})
+      \item Potential of hydrogen technologies as an alternative energy source \hfill [3] (\bo{83 Bh})
+      \item Concept of the fuel cell, its types and how it is developed, with diagrams and applications \hfill [4] (81 Ba)
+      \item How a wind turbine works; working principle of the PEM fuel cell \hfill [1+4] (\bo{81 Bh})
+      \item Hydrogen fuel; its (+) and (-) over solar energy \hfill [2+4] (\bo{80 Bh})
+      \item Principles of the polymer membrane electrolyte (PEM) and solid oxide (SOFC) fuel cells \hfill [8] (80 Ba)
+      \item Generating hydrogen as an energy carrier; its advantages for Nepal \hfill [4] (\bo{79 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Applications of RE Sources to Power Electronic Equipment}
+\begin{center}(8 Hours, 13 Marks)\end{center}
+
+  \subsection{PV Power System for Institutional Electrical Appliances in Remote Areas}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Design a solar PV system (peak sun 4.5~h, 2 days autonomy, 90\% deep-cycle battery, 12~V) for 2 LED bulbs 7~W 10~h, a 35'' TV 40~W 4~h, a laptop 65~W 4~h, a router 12~W 24~h and 2 phone chargers 25~W 2~h; layout; (a) daily load in Ah, (b) PV array sizing, (c) battery sizing \hfill [4x2] (\texttt{\bo{81 Ch}})
+      \item Design a solar PV system for a 10~W router (24~h) and four 5~W LEDs (9~h), all 12~V DC, peak sun 4.5~h, 2 days autonomy: (a) daily load in Ah, (b) PV array, (c) battery, (d) charge controller, (e) layout \hfill [1+2+2+1+2] (\texttt{82 Shr})
+      \item How to power 15 laptops (50~W, 220~V AC) at a school without the national grid for 6 hours a day; basic steps \hfill [3+4] (\texttt{\bo{79 Ch}})
+      \item Parameters to be considered while designing a solar mini grid in a village \hfill [3] (74 Ash)
+      \item Block diagram of a solar panel system for household use; how the power comes from the solar panel to
+        the electric sockets of a home \hfill [3] (79 Ba)
+      \item Solar panel system for a school computer lab of 24 desktops of 200~W used 6 hours a day \hfill [4] (81 Ba)
+    \end{enumerate}
+
+  \subsection{PV Power System for Telecommunication Equipment (BTS, Earth Station) in Remote Areas}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Design a rooftop PV system, 48~V DC with AC output, peak sun 4.5~h, 2 days autonomy, DOD 70\%, battery 85\% and inverter 93\% efficient, for: LED (type 1) 1 $\times$ 5~W 24~h; LED (type 2) 2 $\times$ 11~W 5--8~AM and 6--10~PM; router 13~W 24~h; phone charger 33~W 6--8~PM; telecom equipment 1200~W 24~h; layout; (a) daily load in Wh and peak demand, (b) PV array with 330~Wp modules, (c) battery sizing \hfill [8] (\texttt{\bo{82 Ch}})
+      \item Design a solar PV system for 1000~W telecom equipment, 24~h a day at 48~V DC, peak sun 4~h, 2 days autonomy: (a) daily load in Ah, (b) PV array, (c) battery, (d) charge controller, (e) layout \hfill [1+2+2+1+2] (\texttt{\bo{80 Ch}})
+      \item Which renewable source would you use to power a 200~W base transmitting station (BTS) for 20 hours a day; basic parameters of that source \hfill [3+3] (\texttt{\bo{79 Ch}})
+      \item How can solar electrical energy be used to power an internet server in a remote area, with block diagram
+        \hfill [2] (\bo{76 Ch})
+      \item Powering an internet server in a remote area with solar electricity, with block diagram \hfill [3] (\bo{79 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Environmentally Friendly Application of Solar Electricity for Better Livelihood}
+\begin{center}(3 Hours, 3 Marks)\end{center}
+
+  \subsection{Solar Electricity for Drinking Water Pumping in Remote Areas}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Solar electricity for drinking water pumping to improve rural livelihood \hfill [4] (\texttt{82 Shr})
+      \item How solar electricity can be used for drinking water supply in remote areas \hfill [3] (\texttt{\bo{79 Ch}})
+      \item How does a solar-based power system work to pump water; its limitations \hfill [4+2] (\bo{76 Ch})
+    \end{enumerate}
+
+  \subsection{Solar Electricity for Cooking, Comparisons and Environmental Benefits}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Applications of solar technology in rural areas; making rural livelihood better in terms of cooking with solar technology \hfill [2+3] (\texttt{\bo{80 Ch}})
+      \item Applications of solar technology in remote areas of Nepal; improving rural livelihood through the food, water and energy nexus \hfill [2+3] (\texttt{\bo{81 Ch}})
+      \item How rural livelihood can be improved using renewable sources of energy \hfill [5] (\texttt{\bo{82 Ch}})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Energy Storage}
+\begin{center}(3 Hours, 4 Marks)\end{center}
+
+  \subsection{Forms of Energy Storage}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Define energy storage; forms of energy storage \hfill [1+1] (\texttt{\bo{80 Ch}})
+      \item Energy storage technologies; why energy storage became a challenge in the 21st century
+        \hfill [2+2] (72 Ka, \bo{75 Ch}) [8] (73 Shr)
+        \lb Latest technologies for energy storage; complications of the storage \hfill [2+3] (74 Ash)
+        \lb Why energy storage is necessary; forms of energy storage system \hfill [2+3] (76 Ash)
+        \lb List down forms of energy storage; briefly describe hybrid vehicle \hfill [4] (\bo{76 Ch})
+      \item Energy storage technologies; why energy storage became a challenge in the 21st century \hfill [2+3] (\bo{81 Bh})
+    \end{enumerate}
+
+  \subsection{Hybrid Vehicles}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Hybrid vehicles (short note) \hfill [3] (\texttt{82 Shr})
+      \item Working principle of hybrid vehicles; their environmental impacts \hfill [2+2] (\bo{70 Ch})
+        \lb Hybrid vehicle (short note) \hfill [4] (\bo{71 Ch}) [2] (76 Ash)
+        \lb Describe hybrid vehicle; what do you mean by smart grid \hfill [2+2] (\bo{78 Bh})
+      \item Hybrid vehicles (define) \hfill [2.5] (82 Ba)
+      \item Hybrid vehicles (define) \hfill [2] (\bo{80 Bh})
+      \item Hybrid vehicle (short note) \hfill [4] (75 Ash)
+    \end{enumerate}
+
+  \subsection{Smart Grid Systems}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Smart grid system (short note) \hfill [3] (\texttt{82 Shr})
+      \item Smart grid system (short note) \hfill [4] (\bo{71 Ch}) [2] (\bo{74 Ch})
+        \lb What are smart grid and super-capacitor \hfill [2+2] (\bo{69 Ch})
+      \item Load shedding Vs load shifting method (short note) \hfill [2] (76 Ash)
+      \item Smart grid system and its components \hfill [4] (\bo{83 Bh})
+      \item Smart grid and its impact on Nepal's socio-economic development \hfill [3] (80 Ba)
+      \item Smart grid (define) \hfill [2.5] (82 Ba)
+      \item Smart power system (explain) \hfill [3] (81 Ba)
+      \item Smart grid system (short note) \hfill [2.5] (\bo{81 Bh})
+      \item Smart grid (define) \hfill [2] (\bo{80 Bh})
+    \end{enumerate}
+
+  \subsection{V2G and G2V}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item V2G and G2V (short note) \hfill [2] (\texttt{\bo{81 Ch}})
+      \item Ways to drive electric vehicles; (+) of electric vehicles, especially in case of Nepal; how can an
+        electric vehicle deliver energy to the grid \hfill [2+3+3] (\bo{76 Ch})
+      \item Lead acid Vs Li-ion battery; principles of G2V and V2G \hfill [1+4] (81 Ba)
+      \item Smart grid; can it be applied in Nepal; V2G Vs G2V \hfill [6] (\bo{79 Bh})
+    \end{enumerate}
+
+  \subsection{Batteries}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Lead acid Vs lithium ion battery (short note) \hfill [3] (\texttt{82 Shr})
+      \item Battery, with the working principle of any one type \hfill [4] (70 Asa)
+      \item Types of batteries; describe smart grid system \hfill [2+3] (71 Shr)
+      \item Batteries (define) \hfill [2] (\bo{80 Bh})
+    \end{enumerate}
+
+  \subsection{Super-capacitors}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item A 12~F super capacitor charged to 2~V: its stored energy, compared with a 1.5~V, 2000~mAh alkaline AA battery (1~Wh = 3600~J) \hfill [4] (\texttt{\bo{82 Ch}})
+      \item Properties of energy storage devices; can a super capacitor replace a battery; justify \hfill [3+2] (\texttt{\bo{81 Ch}})
+      \item How can super capacitors replace lead acid batteries \hfill [4] (\texttt{\bo{79 Ch}})
+      \item Why energy storage is challenging in this modern era too; how super-capacitors can be used for energy
+        storage, how they work +Fig \hfill [1+1+3] (79 Ba)
+        \lb How can a supercapacitor be used as an energy storage device \hfill [2] (\bo{75 Ch})
+        \lb Why super capacitors are so important \hfill [2] (\bo{78 Bh})
+      \item Characteristics of energy storage devices; battery Vs super capacitor \hfill [2+2] (\bo{82 Bh})
+      \item (+) and (-) of super capacitors over normal batteries \hfill [4] (80 Ba)
+      \item Super-capacitors (define) \hfill [2.5] (82 Ba)
+      \item Super capacitor (explain) \hfill [3] (81 Ba)
+      \item Super-capacitors (define) \hfill [2] (\bo{80 Bh})
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Environmental Impact of Energy Sources}
+\begin{center}(4 Hours, 4 Marks)\end{center}
+
+  \subsection{Emission Hazard}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Environmental impact of energy sources \hfill [3] (\texttt{82 Shr})
+      \item EIA (short note) \hfill [2] (\texttt{\bo{81 Ch}})
+      \item Emission hazard (short note) \hfill [3] (\texttt{\bo{80 Ch}})
+      \item Emission hazard; basic types of emission hazard; how can society be protected from emission hazard
+        \hfill [1+3+1] (79 Ba)
+        \lb Emission hazard and its impact, briefly \hfill [4] (70 Asa)
+        \lb Common pollutants for the emission hazard; how they affect health \hfill [4] (74 Ash)
+        \lb SO$_2$ emission and its impact (short note) \hfill [2] (71 Shr)
+      \item What is hazard; explain battery, emission and nuclear hazard \hfill [1+3] (76 Ash)
+        \lb Key hazardous elements of energy resources that impact the environment \hfill [4] (\bo{76 Ch})
+      \item Emission hazard; its status in Nepal \hfill [1+3] (\bo{82 Bh})
+      \item Impacts of common pollutants; control strategies \hfill [3+2] (82 Ba)
+      \item Environmental impact of energy sources through three types of hazard \hfill [5] (\bo{81 Bh})
+    \end{enumerate}
+
+  \subsection{Battery Hazard}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Batteries are in rising use with PV systems and electric vehicles; the challenge this brings and possible solutions \hfill [6] (\texttt{\bo{82 Ch}})
+      \item Battery hazard (short note) \hfill [3] (\texttt{\bo{80 Ch}})
+      \item Potential hazards of batteries; how can this hazard be prevented \hfill [2+1] (\bo{69 Ch})
+        \lb The widespread use of batteries has created many environmental concerns; describe \hfill [4] (\bo{70 Ch})
+        \lb Battery hazard (short note) \hfill [2] (\bo{74 Ch})
+      \item Hazards of EV batteries as EV adoption grows in Nepal; challenges of their disposal \hfill [4] (\bo{83 Bh})
+      \item Environmental hazards of used batteries; ways to manage them \hfill [2+3] (82 Ba)
+      \item Battery hazards and their impact on the environment \hfill [2+2] (\bo{80 Bh})
+    \end{enumerate}
+
+  \subsection{Nuclear Hazard}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Nuclear hazard (short note) \hfill [2] (\texttt{\bo{81 Ch}})
+      \item Nuclear hazard (short note) \hfill [3] (\texttt{\bo{80 Ch}})
+      \item Somatic and genetic effects due to nuclear hazards in human beings \hfill [3] (71 Shr)
+        \lb Potential effect of nuclear hazard +Eg \hfill [3] (\bo{75 Ch})
+      \item How nuclear plants are secured from emission hazards \hfill [3] (81 Ba)
+      \item Potential hazards of nuclear waste \hfill [4] (80 Ba)
+      \item Significance of nuclear hazard today; its long-term and short-term effects \hfill [8] (75 Ash)
+    \end{enumerate}
+
+\pagebreak
+%=======================================================================
+\section{Extra (old EX 701 syllabus only)}
+\begin{center}(topics dropped from EX 757)\end{center}
+
+  \subsection{Geothermal Energy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What is geothermal energy; its application \hfill [1+2] (\bo{69 Ch})
+        \lb Define application of geothermal energy \hfill [2] (\bo{69 Ch})
+        \lb Positive attributes of geothermal energy (part of Q5, see 3.4) \hfill [1] (\bo{75 Ch})
+      \item Geothermal energy; how it can be harnessed \hfill [1+4] (82 Ba)
+      \item Geothermal energy as an alternative energy source (short note) \hfill [4] (75 Ash)
+    \end{enumerate}
+
+  \subsection{Biomass and Bio-energy}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item What is biomass; example of any two different conversions of biomass into fuel \hfill [2+2] (70 Asa)
+        \lb What is biomass; any thermo-chemical conversion process of biomass \hfill [1.5+2.5] (71 Shr)
+        \lb Why biomass conversion is needed; thermo-chemical bioconversion process \hfill [2+3] (76 Ash)
+        \lb Various biomass ``conservation'' process (part of an [8], filed whole under 3.1) (\bo{71 Ch})
+      \item What is biomass; list any four major routes for the conversion of biomass to energy and other useful
+        products \hfill [1+3] (72 Ka)
+        \lb What is biogas; list any four major routes for the conversion of biomass to energy and other useful
+        products \hfill [1+3] (74 Ash)
+        \lb What is biogas; four major routes for the conversion of biomass to energy and other useful products; how it
+        reduces climate change effect \hfill [8] (73 Shr)
+      \item Briquette and biogas as energy sources in the context of Nepal \hfill [4] (\bo{69 Ch})
+      \item Common sources of biomass in Nepal \hfill [2] (\bo{78 Bh})
+      \item Define E number; how biofuels differ from other sources of energy \hfill [1+3] (\bo{70 Ch})
+      \item How the synthetic fuel from the biomass works; bio fuel cells \hfill [2+4] (\bo{74 Ch})
+      \item Thermo-chemical, physio-chemical and bio-chemical conversion of biomass to biofuel \hfill [2+2+2] (\bo{80 Bh})
+    \end{enumerate}
+
+  \subsection{Solid Oxide Fuel Cells, Hydrogen Production and Storage}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Basic construction of solid oxide fuel cells (SOFCs) \hfill [4] (72 Ka)
+        \lb What is fuel cell; how does a solid oxide fuel cell work \hfill [4] (\bo{70 Ch})
+      \item Hydrogen production and storage \hfill [4] (\bo{74 Ch})
+        \lb Storage of hydrogen (short note) \hfill [2] (71 Shr)
+      \item Safety aspects of hydrogen as a fuel; hydrogen production and storage \hfill [2+3] (\bo{82 Bh})
+      \item Hydrogen production and storage (explain) \hfill [3] (81 Ba)
+    \end{enumerate}
+
+  \subsection{Relevant International/National Case Studies}
+    \begin{enumerate}[topsep=0pt, noitemsep]
+      \item Very briefly give your experience of the case study which you performed \hfill [2] (\bo{69 Ch}, 70 Asa)
+    \end{enumerate}
+
+\end{document}
