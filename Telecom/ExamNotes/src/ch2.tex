@@ -272,15 +272,7 @@ Use & loop, LAN & CATV & backbone \\
   \item Different frequencies attenuated differently $\rightarrow$ waveform changes.
   \item Measured relative to 1004 Hz across 300 to 3400 Hz; fixed by equalizers, loading coils.
 \end{itemize}
-\lead{Phase (delay) distortion}
-\begin{itemize}
-  \item Phase not linear in frequency $\rightarrow$ components arrive at different times (envelope delay).
-  \item Worst at band edges; ear tolerant, data not $\rightarrow$ ISI. Fixed by delay equalizers.
-\end{itemize}
-\lead{Sources of attenuation and distortion}
-\begin{itemize}
-  \item Conductor resistance + skin effect, dielectric leakage, impedance mismatch (reflections), loading coils, filters, bridged taps.
-\end{itemize}}{%
+}{%
 \lead{Noise (unwanted signal)}
 \begin{itemize}
   \item \textbf{Thermal:} random electron motion; $P_n = kTB$; white, Gaussian.
@@ -292,7 +284,18 @@ Use & loop, LAN & CATV & backbone \\
   \end{itemize}
   \item \textbf{Impulse:} spikes from switching, lightning; harmless to speech, ruinous to data.
 \end{itemize}
-\lead{Measurement}
+}
+
+\penalty0\vspace{2pt}
+\sbs{\lead{Phase (delay) distortion}
+\begin{itemize}
+  \item Phase not linear in frequency $\rightarrow$ components arrive at different times (envelope delay).
+  \item Worst at band edges; ear tolerant, data not $\rightarrow$ ISI. Fixed by delay equalizers.
+\end{itemize}
+\lead{Sources of attenuation and distortion}
+\begin{itemize}
+  \item Conductor resistance + skin effect, dielectric leakage, impedance mismatch (reflections), loading coils, filters, bridged taps.
+\end{itemize}}{\lead{Measurement}
 \begin{itemize}
   \item $\text{SNR (dB)} = 10\log_{10}(P_s/P_n)$; power levels in dBm (re 1 mW).
   \item Psophometric weighting (dBmp), C-message (dBrnC) for how the ear perceives noise.

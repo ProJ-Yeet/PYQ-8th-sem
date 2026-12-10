@@ -262,7 +262,12 @@ Switching & separate & same format as digital switch \\
   \item $+$ 1 \textbf{framing bit} (F bit) $\rightarrow$ \mk{193 bits per frame}.
   \item Rate $= 193 \times 8000 = $ \mk{1.544 Mbps}.
   \item Bit time $= 0.648$ $\mu$s.
-\end{itemize}
+\end{itemize}}{%
+\figT{ch3_ds1_frame}
+{\color{sub}\footnotesize (a) 24 PCM channels into a 1.544 Mbps T1 link; (b) DS-1 frame, 193 bits in 125 $\mu$s (Gnanasivam Fig 7.5).}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{%
 \lead{Signalling (robbed bit)}
 \begin{itemize}
   \item 5 frames in 6: full 8-bit PCM.
@@ -271,8 +276,6 @@ Switching & separate & same format as digital switch \\
   \item Superframe = 12 frames (F bits give frame and superframe alignment); extended superframe = 24.
   \item Old D1 bank: 7-bit PCM $+$ bit 8 for signalling in every frame. Some notes call that bit ``channel synchronization''; it is signalling.
 \end{itemize}}{%
-\figT{ch3_ds1_frame}
-{\color{sub}\footnotesize (a) 24 PCM channels into a 1.544 Mbps T1 link; (b) DS-1 frame, 193 bits in 125 $\mu$s (Gnanasivam Fig 7.5).}
 \figT{ch3_t1_carrier}
 {\color{sub}\footnotesize T1 carrier format: bit 8 used for signalling, framing bit per frame (Gnanasivam Fig 3.24).}}
 

@@ -150,18 +150,7 @@
   \item Simplest.
   \item (-) Calls that changed state between the last copy and the failure are disturbed.
 \end{itemize}
-\lead{2. Synchronous duplex mode}
-\begin{itemize}
-  \item Both processors execute the \textbf{same program on the same data}, in step.
-  \item A \textbf{comparator} checks results continuously.
-  \item Only one actually controls the exchange; the other is synchronized but passive.
-  \item Mismatch $\rightarrow$ processors decoupled, each runs a check-out program.
-  \begin{itemize}
-    \item Faulty one taken out, the good one runs alone.
-    \item If no fault is found (transient error): keep both, or drop either one.
-  \end{itemize}
-  \item (+) No call lost on a hardware failure.
-\end{itemize}}{%
+}{%
 \lead{3. Load sharing mode}
 \begin{itemize}
   \item \textbf{Both processors active}, sharing calls and resources dynamically.
@@ -174,7 +163,21 @@
   \end{itemize}
   \item (+) Best performance in heavy traffic; each runs at about half load normally.
 \end{itemize}
-\lead{Compare in one line}
+}
+
+\penalty0\vspace{2pt}
+\sbs{\lead{2. Synchronous duplex mode}
+\begin{itemize}
+  \item Both processors execute the \textbf{same program on the same data}, in step.
+  \item A \textbf{comparator} checks results continuously.
+  \item Only one actually controls the exchange; the other is synchronized but passive.
+  \item Mismatch $\rightarrow$ processors decoupled, each runs a check-out program.
+  \begin{itemize}
+    \item Faulty one taken out, the good one runs alone.
+    \item If no fault is found (transient error): keep both, or drop either one.
+  \end{itemize}
+  \item (+) No call lost on a hardware failure.
+\end{itemize}}{\lead{Compare in one line}
 \par\small
 \begin{tabularx}{\linewidth}{@{}lXX@{}}
 \hrow \thead{Mode} & \thead{Both active?} & \thead{Calls lost on failure} \\
@@ -235,7 +238,13 @@ Load sharing & yes, split load & those in set-up \\
   \item Stage 3: $N/n$ arrays $k \times n$.
   \[ N_X = 2Nk + k\left(\frac{N}{n}\right)^{2} \]
 \end{itemize}
-\lead{Advantages of multistage}
+}{%
+\figT{ch4_three_stage}
+{\color{sub}\footnotesize Three-stage switching structure (Gnanasivam Fig 5.11).}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{\lead{Advantages of multistage}
 \begin{itemize}
   \item Far fewer crosspoints for large $N$.
   \item $k$ alternate paths $\rightarrow$ survives a failed crosspoint.
@@ -246,10 +255,7 @@ Load sharing & yes, split load & those in set-up \\
 \begin{itemize}
   \item Blocking possible unless $k \ge 2n-1$.
   \item Path search needs more control.
-\end{itemize}}{%
-\figT{ch4_three_stage}
-{\color{sub}\footnotesize Three-stage switching structure (Gnanasivam Fig 5.11).}
-\lead{The standard example}
+\end{itemize}}{\lead{The standard example}
 \begin{itemize}
   \item 4 first-stage arrays, $n = 4$, $k = 5$ $\rightarrow$ $16 \times 16$.
   \item $2(16)(5) + 5(4)^2 = 160 + 80 = $ \mk{240} Vs $16^2 = 256$.
@@ -265,7 +271,18 @@ Load sharing & yes, split load & those in set-up \\
   \item \textbf{Non-blocking}: a path always exists when the called party is free.
   \item \textbf{Clos network} (Charles Clos, Bell Labs, 1953): three-stage network with $k = 2n-1$ middle arrays $\rightarrow$ strictly non-blocking.
 \end{itemize}
-\lead{Derivation (worst case)}
+}{%
+\figT{ch4_nonblock_worst}
+{\color{sub}\footnotesize Worst case: $n-1$ busy on each side, through different middle arrays (Bellamy Fig 5.7).}
+\lead{For time-division switches}
+\begin{itemize}
+  \item STS: same rule, $k = 2N-1$ centre time stages for $N$ links.
+  \item TST: $l = 2c - 1$ space-stage time slots for $c$ channels per frame.
+\end{itemize}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.53}{\lead{Derivation (worst case)}
 \begin{enumerate}
   \item My inlet is idle $\rightarrow$ at most $n-1$ other inlets of my first-stage array are busy, using $n-1$ middle arrays.
   \item My outlet is idle $\rightarrow$ at most $n-1$ other outlets of my third-stage array are busy, via $n-1$ middle arrays.
@@ -278,15 +295,7 @@ Load sharing & yes, split load & those in set-up \\
   \item Put $k = 2n-1$: $N_X = 2N(2n-1) + (2n-1)(N/n)^2$.
   \item Minimum at $n = \sqrt{N/2}$: $N_X(\min) = 4N(\sqrt{2N} - 1)$.
   \item Eg $N = 128$: 7,680 Vs 16,384 single stage (Bellamy Table 5.1).
-\end{itemize}}{%
-\figT{ch4_nonblock_worst}
-{\color{sub}\footnotesize Worst case: $n-1$ busy on each side, through different middle arrays (Bellamy Fig 5.7).}
-\lead{For time-division switches}
-\begin{itemize}
-  \item STS: same rule, $k = 2N-1$ centre time stages for $N$ links.
-  \item TST: $l = 2c - 1$ space-stage time slots for $c$ channels per frame.
-\end{itemize}
-\lead{Example}
+\end{itemize}}{\lead{Example}
 \begin{itemize}
   \item $16 \times 16$, $n = 4$ $\rightarrow$ $k = 7$ non-blocking.
   \item 120-slot TST $\rightarrow$ 239 internal slots.
@@ -315,7 +324,15 @@ Load sharing & yes, split load & those in set-up \\
   \item \textbf{Control (connection) memory}: one address per time slot.
   \item \textbf{Time-slot counter}: modulo-$c$, steps once per slot.
 \end{itemize}
-\lead{1. Sequential write, random read}
+}{%
+\figT{ch4_tsi}
+{\color{sub}\footnotesize Time slot interchange: 4 3 2 1 / D C B A in, B A D C out (Gnanasivam Fig 5.16).}
+\figT{ch4_tsi_modes}
+{\color{sub}\footnotesize (a) sequential write/random read; (b) random write/sequential read; slot 3 $\rightarrow$ slot 17 (Bellamy Fig 5.18).}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{\lead{1. Sequential write, random read}
 \begin{itemize}
   \item Counter addresses speech memory for \textbf{writing}: slot $i$ $\rightarrow$ location $i$, in order.
   \item Counter also reads the control memory; its content = which location to \textbf{read} now.
@@ -326,12 +343,7 @@ Load sharing & yes, split load & those in set-up \\
   \item Control memory says \textbf{where to write} each incoming sample.
   \item Speech memory \textbf{read} out in order by the counter.
   \item Input-associated control.
-\end{itemize}}{%
-\figT{ch4_tsi}
-{\color{sub}\footnotesize Time slot interchange: 4 3 2 1 / D C B A in, B A D C out (Gnanasivam Fig 5.16).}
-\figT{ch4_tsi_modes}
-{\color{sub}\footnotesize (a) sequential write/random read; (b) random write/sequential read; slot 3 $\rightarrow$ slot 17 (Bellamy Fig 5.18).}
-\lead{Numbers}
+\end{itemize}}{\lead{Numbers}
 \begin{itemize}
   \item Frame = 125 $\mu$s (8 kHz sampling); slot = $125/c$ $\mu$s.
   \item Each slot needs one write and one read $\rightarrow$ $c_{\max} = \dfrac{125\,\mu\text{s}}{2\,t_{\text{mem}}}$.
@@ -380,16 +392,24 @@ Use & most common & concentrators \\
   \end{itemize}
   \item Usable only when outlets are trunk groups (any channel will do).
 \end{itemize}
-\lead{ST switch (space stage, then time stage)}
+}{%
+\figT{ch4_ts}
+{\color{sub}\footnotesize Time-space (TS) switch: TSI per input line, then an $N \times N$ space array (Gnanasivam Fig 5.22).}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.52}{\lead{ST switch (space stage, then time stage)}
 \begin{itemize}
   \item I$_{47}$ $\xrightarrow{\text{S}}$ line 5, slot 7 $\xrightarrow{\text{TSI}}$ O$_{56}$.
   \item \textbf{Drawback}: two calls in the \textbf{same input slot} on different lines wanting the \textbf{same output line}.
   \begin{itemize}
     \item I$_{47}\rightarrow$O$_{56}$ and I$_{87}\rightarrow$O$_{52}$: both need line 5 in slot 7 $\rightarrow$ second blocked.
   \end{itemize}
+\end{itemize}
+\lead{Bigger networks (STTS, TSST, TSSST)}
+\begin{itemize}
+  \item When one space stage grows too large, split it into several stages: TSSST.
+  \item Extra stages keep crosspoints manageable for very large exchanges (No. 4 ESS is a time-space-time design for 100,000+ channels). \added
 \end{itemize}}{%
-\figT{ch4_ts}
-{\color{sub}\footnotesize Time-space (TS) switch: TSI per input line, then an $N \times N$ space array (Gnanasivam Fig 5.22).}
 \lead{The 3-stage fix}
 \begin{itemize}
   \item \textbf{STS}: S picks a free time switch, T moves the slot, S delivers.
@@ -404,11 +424,7 @@ Use & most common & concentrators \\
   \end{itemize}
   \item Point: the middle stage gives a \textbf{choice of paths}, so a busy slot or line can be avoided.
 \end{itemize}
-\lead{Bigger networks (STTS, TSST, TSSST)}
-\begin{itemize}
-  \item When one space stage grows too large, split it into several stages: TSSST.
-  \item Extra stages keep crosspoints manageable for very large exchanges (No. 4 ESS is a time-space-time design for 100,000+ channels). \added
-\end{itemize}}
+}
 
 \Q{STS (space-time-space) switch: operation (+Fig)}{\m{4}\m{2+6}}
 {\color{sub}\footnotesize \yr{\texttt{\bo{82 Ch}}, \bo{72 Ch}} \gap$\cdot$\gap also inside every TST Vs STS question}
@@ -461,7 +477,13 @@ Use & most common & concentrators \\
   \item Paths in \textbf{parallel} (any one will do): $B = p^n$.
   \item Assumes links busy independently.
 \end{itemize}
-\lead{STS}
+}{%
+\figT{ch4_prob3}
+{\color{sub}\footnotesize Probability graph: $k$ parallel paths, 2 links each, $p' = p(n/k)$. Same shape for STS (k centre stages) and TST (l internal slots) (Gnanasivam Fig 5.12).}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.53}{\lead{STS}
 \begin{itemize}
   \item $k$ parallel paths (one per centre time switch), each needs 2 idle inter-stage links.
   \item Space expansion $\beta = k/N$ $\rightarrow$ inter-stage link busy $p' = p/\beta$.
@@ -472,10 +494,7 @@ Use & most common & concentrators \\
   \item $l$ parallel paths (one per internal time slot), each needs 2 idle links.
   \item Time expansion $\alpha = l/c$ $\rightarrow$ $p_1 = p/\alpha$.
   \[ B_{TST} = \left(1 - q_1^{\,2}\right)^{l}, \quad q_1 = 1 - \frac{p}{\alpha} \]
-\end{itemize}}{%
-\figT{ch4_prob3}
-{\color{sub}\footnotesize Probability graph: $k$ parallel paths, 2 links each, $p' = p(n/k)$. Same shape for STS (k centre stages) and TST (l internal slots) (Gnanasivam Fig 5.12).}
-\lead{Why TST blocks less}
+\end{itemize}}{\lead{Why TST blocks less}
 \begin{itemize}
   \item Same formula, different \textbf{exponent}: $k$ (number of centre switches, a few) Vs $l$ (internal slots, 32 to 1000s).
   \item Base $(1-q^2) < 1$ $\rightarrow$ the bigger exponent wins.

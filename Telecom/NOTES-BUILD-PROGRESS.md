@@ -135,9 +135,12 @@ Complete Exam Notes.pdf" (67 pp), `master-num.tex` -> "... Complete Numerical Pr
 Solutions.pdf" (18 pp), both targets in build.py. PYQ Detailed Notes block fixed to 31 papers and
 rebuilt. Committed; paused at 72 % of the 5-hour limit before the layout pass.
 
+2026-12-10 (layout pass): tall `\sbs` pairs split at `\lead` boundaries in Ch2, Ch3, Ch4, Ch5,
+Ch6 (some by hand, the rest by a scratch script that asserts the word multiset is unchanged).
+Chapter short pages 11 -> 2 (Ch4 p2 38 %, Ch6 p6 33 %, both accepted); 0 stranded. Ch4 12 -> 11
+pp, Ch6 13 -> 12 pp, master 67 -> 64 pp. A blind split of Ch6's 6.2 pairs made things worse
+(14 pp) and was reverted; 6.2 was split by hand instead. Masters and Anki deck rebuilt.
+
 ### Still open
 
-- Layout pass on the 11 short pages (`python audit.py`; worst Ch3 p4 59 %, Ch4 p5 48 %,
-  Ch6 p1 46 %, Ch4 p4 45 %): split each tall `\sbs` pair at a `\lead` boundary, rebuild,
-  re-measure, then rebuild the masters.
 - Phase 2 cross-check read of every chapter by the student.

@@ -50,13 +50,7 @@
   \item Providing one path per subscriber = non-blocking but uneconomic.
   \item Traffic engineering finds the \textbf{quantum of common equipment} for a given traffic pattern + volume + level of service.
 \end{itemize}
-\lead{Why it is needed}
-\begin{itemize}
-  \item Traffic is random: varies hour to hour, day to day, season to season.
-  \item Too little equipment $\rightarrow$ calls blocked or delayed $\rightarrow$ poor service.
-  \item Too much equipment $\rightarrow$ idle capital $\rightarrow$ high cost.
-  \item Gives the trade-off: cost vs grade of service.
-\end{itemize}}{%
+}{%
 \lead{Objectives / major tasks}
 \begin{itemize}
   \item Determine ability of a network to carry a given traffic at a given loss probability.
@@ -67,7 +61,16 @@
   \item Measure traffic continuously $\rightarrow$ detect congestion, plan growth.
   \item Minimise cost for the specified quality of service.
 \end{itemize}
-\lead{Two ways of expressing traffic intensity}
+}
+
+\penalty0\vspace{2pt}
+\sbs{\lead{Why it is needed}
+\begin{itemize}
+  \item Traffic is random: varies hour to hour, day to day, season to season.
+  \item Too little equipment $\rightarrow$ calls blocked or delayed $\rightarrow$ poor service.
+  \item Too much equipment $\rightarrow$ idle capital $\rightarrow$ high cost.
+  \item Gives the trade-off: cost vs grade of service.
+\end{itemize}}{\lead{Two ways of expressing traffic intensity}
 \begin{itemize}
   \item \textbf{By server occupancy}: $A = \dfrac{\text{time server is busy}}{\text{observation time}}$.
   \begin{itemize}
@@ -215,13 +218,16 @@
   \item Probability that \textbf{all servers are busy} at a random instant.
   \item Measure from the \textbf{network's} point of view. Expresses \textbf{time congestion}.
   \item Found by observing busy servers, not by counting refused calls.
-\end{itemize}
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbs{%
 \lead{Difference that is asked}
 \begin{itemize}
   \item Infinite sources: an arrival does not depend on how many are busy $\rightarrow$ call congestion = time congestion $\rightarrow$ GoS $= P_B$.
   \item Finite sources: fewer arrivals when many are busy $\rightarrow$ GoS $< P_B$.
   \item Extreme case: sources = servers $\rightarrow$ $P_B > 0$ but GoS $= 0$.
-\end{itemize}
+\end{itemize}}{%
 \lead{How they are used in design}
 \begin{itemize}
   \item Fix the GoS target, measure busy-hour $A$ $\rightarrow$ Erlang B tables give the number of trunks $N$.
@@ -250,7 +256,10 @@
   \item \textbf{LCR}, lost calls returned: blocked caller retries later.
   \item \textbf{LCH}, lost calls held: source stays active whether served or not. Eg TASI speech clipping.
   \item \textbf{LCW}, lost calls wait: queued $\rightarrow$ delay system.
-\end{itemize}
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.58}{%
 \lead{Infinite-source formulas}
 \begin{itemize}
   \item \textbf{Erlang B} (LCC), ITU-T recommended (E.520):
@@ -261,7 +270,7 @@
   \item \textbf{Poisson / Molina} (LCH): $P(\ge N) = \sum_{k\ge N} \frac{A^k}{k!}e^{-A}$. Always larger than Erlang B $\rightarrow$ conservative.
   \item \textbf{Extended Erlang B} (LCR): Erlang B iterated with retries.
   \item \textbf{Erlang C} (LCW): probability of delay. See 6.3.
-\end{itemize}
+\end{itemize}}{%
 \lead{Example (Flood 4.7)}
 \begin{itemize}
   \item 5 trunks, 2 E offered: $B = \dfrac{32/120}{1+2+2+\frac{4}{3}+\frac{2}{3}+\frac{4}{15}} = 0.037$.

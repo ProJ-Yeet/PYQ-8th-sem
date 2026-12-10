@@ -69,16 +69,7 @@
 \sbsr{0.47}{%
 \figT{ch5_outband}
 {\color{sub}\footnotesize Out-band CAS on an FDM circuit: 3850 Hz signaling tone outside the 300 to 3400 Hz speech band. Gnanasivam Fig 7.4.}
-\lead{CAS (in-channel)}
-\begin{itemize}
-  \item Signals travel with their own voice channel.
-  \item \textbf{In-band:} tones inside 300 to 3400 Hz (SF 2600 Hz, MF R1 / R2).
-  \begin{itemize}
-    \item (+) passes any voice path. (-) talk-off, only when no speech.
-  \end{itemize}
-  \item \textbf{Out-band:} 3825 / 3850 Hz, just above the speech band.
-  \item \textbf{Digital CAS:} bit-robbing (T1) or time slot 16 (E1).
-\end{itemize}}{%
+}{%
 \lead{CCS (common channel)}
 \begin{itemize}
   \item One dedicated data link carries signaling for hundreds of trunks.
@@ -95,7 +86,19 @@ Fraud & tones can be faked (blue box) & users cannot reach the link \\
 Trunk use & trunk seized during set-up & trunk seized only after called is free \\
 Cost & per-trunk signaling equipment & shared, cheaper per trunk \\
 \end{tabularx}
-\lead{Why CCS wins}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.47}{\lead{CAS (in-channel)}
+\begin{itemize}
+  \item Signals travel with their own voice channel.
+  \item \textbf{In-band:} tones inside 300 to 3400 Hz (SF 2600 Hz, MF R1 / R2).
+  \begin{itemize}
+    \item (+) passes any voice path. (-) talk-off, only when no speech.
+  \end{itemize}
+  \item \textbf{Out-band:} 3825 / 3850 Hz, just above the speech band.
+  \item \textbf{Digital CAS:} bit-robbing (T1) or time slot 16 (E1).
+\end{itemize}}{\lead{Why CCS wins}
 \begin{itemize}
   \item \textbf{Faster set-up:} all digits in one message at kbit/s, no per-digit tone exchange.
   \item \textbf{Better trunking efficiency:} voice trunk reserved only once the called party is found free $\rightarrow$ fewer trunks idle in set-up, busy calls never seize a trunk.
@@ -129,19 +132,22 @@ Cost & per-trunk signaling equipment & shared, cheaper per trunk \\
 \sbsr{0.5}{%
 \figT{ch5_ss7_stack}
 {\color{sub}\footnotesize OSI vs SS7 protocol architecture. Gnanasivam Fig 7.14.}
-\lead{Why SS7 was developed}
-\begin{itemize}
-  \item CCITT No.\,6 (1970s) was analog-era, 28-bit units, limited.
-  \item Digital exchanges and ISDN needed a fast, packet-based, layered, international standard.
-  \item SS7 (CCITT 1980, ITU-T Q.700 series): 64 kbit/s links, variable-length messages, database access.
-\end{itemize}}{%
+}{%
 \lead{Levels 1 to 3: MTP (network service part with SCCP)}
 \begin{itemize}
   \item \textbf{MTP 1 (signaling data link):} physical layer; 64 kbit/s (E1 slot 16 or T1 56 kbit/s), bidirectional.
   \item \textbf{MTP 2 (signaling link):} data link; framing with flags, CRC-16 error detection, retransmission, sequence numbers, link alignment, error rate monitoring.
   \item \textbf{MTP 3 (signaling network):} routing by point codes, message discrimination / distribution, link and route management, rerouting on failure.
 \end{itemize}
-\lead{Level 4: user / application parts}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{\lead{Why SS7 was developed}
+\begin{itemize}
+  \item CCITT No.\,6 (1970s) was analog-era, 28-bit units, limited.
+  \item Digital exchanges and ISDN needed a fast, packet-based, layered, international standard.
+  \item SS7 (CCITT 1980, ITU-T Q.700 series): 64 kbit/s links, variable-length messages, database access.
+\end{itemize}}{\lead{Level 4: user / application parts}
 \begin{itemize}
   \item \textbf{SCCP:} adds connectionless + connection-oriented service and \textbf{global title translation} (route on dialled digits, not point codes). MTP 3 + SCCP $=$ NSP $\approx$ OSI layer 3.
   \item \textbf{TUP:} telephone user part, basic call control (older).
@@ -216,13 +222,7 @@ Cost & per-trunk signaling equipment & shared, cheaper per trunk \\
 \sbsr{0.47}{%
 \figT{ch5_ss7_network}
 {\color{sub}\footnotesize Typical SS7 network: SSPs, mated STP pairs, SCPs. Gnanasivam Fig 7.12.}
-\lead{Signaling points}
-\begin{itemize}
-  \item \textbf{SP:} any node with SS7, identified by a \textbf{point code}.
-  \item \textbf{SSP} (service switching point): telephone exchange; originates / terminates ISUP, sends TCAP queries.
-  \item \textbf{STP} (signal transfer point): packet switch of the SS7 network; routes MSUs, does global title translation, screening. Deployed in \textbf{mated pairs}.
-  \item \textbf{SCP} (service control point): database (free-phone, calling card, HLR, number portability); answers TCAP queries. Also paired.
-\end{itemize}}{%
+}{%
 \figT{ch5_link_types}
 {\color{sub}\footnotesize Link types A to F between STPs, SCPs and SSPs. Gnanasivam Fig 7.13.}
 \lead{Link types}
@@ -234,7 +234,16 @@ Cost & per-trunk signaling equipment & shared, cheaper per trunk \\
   \item \textbf{E} (extended): SSP to a remote STP pair (extra reliability).
   \item \textbf{F} (fully associated): direct SSP to SSP, bypassing STPs, heavy traffic.
 \end{itemize}
-\lead{Terminology}
+}
+
+\penalty0\vspace{2pt}
+\sbsr{0.47}{\lead{Signaling points}
+\begin{itemize}
+  \item \textbf{SP:} any node with SS7, identified by a \textbf{point code}.
+  \item \textbf{SSP} (service switching point): telephone exchange; originates / terminates ISUP, sends TCAP queries.
+  \item \textbf{STP} (signal transfer point): packet switch of the SS7 network; routes MSUs, does global title translation, screening. Deployed in \textbf{mated pairs}.
+  \item \textbf{SCP} (service control point): database (free-phone, calling card, HLR, number portability); answers TCAP queries. Also paired.
+\end{itemize}}{\lead{Terminology}
 \begin{itemize}
   \item \textbf{Linkset:} links between two adjacent SPs (up to 16). \textbf{Route / routeset:} linksets to a destination.
   \item \textbf{Point code, CIC, SLS, global title, subsystem} as in the MTP / SCCP answers.
