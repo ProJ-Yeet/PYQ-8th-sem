@@ -1,0 +1,833 @@
+\section{Data Communication}
+
+{\color{sub}\footnotesize 10 hours $\cdot$ 18 marks $\cdot$ 69 questions in 30 of 31 papers $\cdot$ rank 2 of 8 by weight $\cdot$ \textbf{no paper sets a numerical in this chapter}}
+
+\T{Read this first}
+
+\sbs{%
+\lead{What carries the chapter}
+\begin{itemize}
+  \item \textbf{ISDN} \tS{17}: what it is + channels (B, D, H) + interfaces (BRI, PRI) + reference points (R, S, T, U).
+  \begin{itemize}
+    \item Almost always \m{8}: ``explain ISDN \m{6} + channels \m{2}''.
+  \end{itemize}
+  \item \textbf{Routing + flow control} \tS{12}: adaptive vs non-adaptive routing is the stock 8-mark question.
+  \item \textbf{Switching techniques} \tS{12}: circuit vs message vs packet, then datagram vs virtual circuit.
+  \item \textbf{DSL / ADSL} \tS{10}: ADSL working + topology + modem connection.
+  \item \textbf{Soft switching} \tS{9}: architecture + management, every EX 756 paper but 79 Ch.
+  \item \textbf{IP switching / VoIP} \tS{8}.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Voice network $=$ \textbf{circuit switched}: dedicated path, low delay, wasteful for bursty data.
+  \item Data network $=$ \textbf{packet switched}: shared links, store and forward, variable delay.
+  \item Every topic here is a step from the first to the second:
+  \begin{itemize}
+    \item ISDN: make the voice network digital end to end.
+    \item DSL: push data over the same copper pair, above the voice band.
+    \item IP switching + VoIP: carry voice as packets.
+    \item Soft switch: split call control (software) from media switching (hardware).
+  \end{itemize}
+\end{itemize}
+\lead{Pairs asked together}
+\begin{itemize}
+  \item ISDN $+$ its channels; ISDN interfaces $+$ channels.
+  \item Soft switching $+$ architecture $+$ management.
+  \item Datagram vs virtual circuit; circuit vs packet.
+  \item IP switching $+$ soft switching (PC to PSTN phone).
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.1 Switching techniques in data communication}
+
+\Q{Voice traffic vs data traffic}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet \gap$\cdot$\gap the reason data needs its own switching}
+
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}XX@{}}
+\hrow \thead{Property} & \thead{Voice traffic} & \thead{Data traffic} \\
+Nature & continuous & bursty \\
+Bandwidth & low (3.4 kHz), for long duration & high, for short duration \\
+Line utilisation & high (busy most of the holding time) & low (idle 85--95\% of the holding time) \\
+Timing & real time & real time or non-real time \\
+Direction & half duplex (pauses in speech) & half or full duplex \\
+Errors / loss & small loss tolerated & small error not acceptable, retransmit \\
+\end{tabularx}\par
+
+\Q{Types of switching techniques used in data communication. Operation of circuit switching and message switching, +Fig}{\m{6}\m{8}\m{10}\m{2+14}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, \texttt{82 Shr}, \bo{75 Ch}, \textit{\bo{69 Bh}}, 65 Ba} \gap$\cdot$\gap also: packet switching short note, circuit Vs packet \m{4}}
+
+\sbs{%
+\lead{Classification}
+\figT{ch8_taxonomy.png}
+\begin{itemize}
+  \item \textbf{Circuit switching}: dedicated path first, then data.
+  \item \textbf{Store and forward} switching: no end-to-end path; each node stores then forwards.
+  \begin{itemize}
+    \item \textbf{Message switching}: whole message per hop.
+    \item \textbf{Packet switching}: message cut into packets.
+    \begin{itemize}
+      \item Datagram (connectionless).
+      \item Virtual circuit (connection oriented).
+    \end{itemize}
+  \end{itemize}
+\end{itemize}}{%
+\lead{Circuit switching}
+\figT{ch8_circuit.png}
+\begin{itemize}
+  \item Electrical path set up between source + destination \textbf{before} any data moves.
+  \item Path dedicated to the pair for the whole call, even when idle.
+  \item Each link divided into $n$ channels by FDM or TDM; one channel per link per call.
+  \item Switching at \textbf{physical layer}; no addressing during data transfer.
+  \item 3 phases: \textbf{setup} $\rightarrow$ \textbf{data transfer} $\rightarrow$ \textbf{teardown}.
+\end{itemize}}
+
+\sbs{%
+\lead{Circuit switching: time to send a message}
+\begin{itemize}
+  \item $T_{CS} = T_e + T_t + T_r$
+  \begin{itemize}
+    \item Setup $T_e = (N-1)\,T_m$: $T_m$ = route-selection time per node, $N$ = no. of switching nodes.
+    \item Transmission $T_t = M/R$: $M$ = message bits, $R$ = bit rate.
+    \item Release $T_r = N\,T_n$: $T_n$ = release time per node.
+  \end{itemize}
+  \item Eg (KEC notes): 5 nodes, $T_m = 2$ s, $T_n = 0.2$ s, 300-byte message at 2400 bps:
+  \begin{itemize}
+    \item $T_e = 4 \times 2 = 8$ s, $T_t = 2400/2400 = 1$ s, $T_r = 5 \times 0.2 = 1$ s $\rightarrow$ $T_{CS} = 10$ s.
+    \item 8 of the 10 s is setup $\rightarrow$ circuit switching is poor for short bursty messages.
+  \end{itemize}
+\end{itemize}
+\lead{(-) of circuit switching}
+\begin{itemize}
+  \item Setup + release overhead, excessive for bursty traffic.
+  \item Bandwidth wasted while the path is idle.
+  \item Speed limited by the slowest link; no error control at intermediate nodes.
+\end{itemize}}{%
+\lead{Message switching}
+\begin{itemize}
+  \item Links not dedicated: shared by many users.
+  \item Whole message sent hop by hop; each node has processor + buffer (disk).
+  \item Node processor, per message:
+  \begin{enumerate}
+    \item Receive the full message and store it.
+    \item Check for errors, recover if needed.
+    \item Read the destination address.
+    \item Choose an outgoing link towards it.
+    \item Forward to the next node when the link is free.
+  \end{enumerate}
+  \item (+) Better bandwidth use; no setup; priority + code/speed conversion possible.
+  \item (-) Large messages need large storage.
+  \item (-) Error $\rightarrow$ whole message retransmitted.
+  \item (-) Long delay; a short urgent message waits behind a long one $\rightarrow$ unfit for interactive traffic.
+\end{itemize}}
+
+\Q{Packet switching (short note). Circuit switching Vs packet switching}{\m{4}}
+{\color{sub}\footnotesize \yr{\texttt{82 Shr}, \bo{75 Ch}} \gap$\cdot$\gap counted in the group above}
+
+\sbs{%
+\lead{Packet switching}
+\begin{itemize}
+  \item Message split at source into \textbf{packets} of limited (often equal) size.
+  \item Each packet carries header: source id, destination id, message id, packet sequence no.
+  \item Packets sent store and forward; reassembled at destination.
+  \item Packet format:
+  \begin{itemize}
+    \item Start / end flag: mark packet boundaries.
+    \item Sequence number: reorder at destination.
+    \item Control field: stop duplication, loss, looping.
+    \item User data: one segment of the message.
+    \item Error control (CRC): check integrity.
+  \end{itemize}
+  \item Two kinds: \textbf{datagram} + \textbf{virtual circuit}.
+  \item (+) Small buffers at nodes, pipelining across hops $\rightarrow$ low delay, error retransmits one packet only.
+  \item (-) Header overhead on every packet, variable delay.
+\end{itemize}}{%
+\lead{Circuit Vs packet switching}
+\par\begin{tabularx}{\linewidth}{@{}L{1.7cm}XX@{}}
+\hrow \thead{Point} & \thead{Circuit} & \thead{Packet} \\
+Path & dedicated & shared \\
+Setup & required & none (datagram) \\
+Bandwidth & fixed, wasted when idle & on demand \\
+Delay & setup delay, then constant & per-packet, variable \\
+Store and forward & no & yes \\
+Order & always in order & may be out of order \\
+Congestion & at setup (call blocked) & per packet (delay, loss) \\
+Charging & by time + distance & by volume \\
+Layer & physical & network \\
+Suited to & voice, real time & bursty data \\
+\end{tabularx}\par}
+
+\Q{Datagram network and virtual-circuit network (short notes). Datagram switching Vs virtual circuit switching}{\m{2}\m{4}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{\bo{81 Ch}}, \bo{81 Bh}, 81 Ba, \bo{80 Bh}, 76 Ash, \bo{74 Ch}}}
+
+\sbs{%
+\lead{Datagram}
+\figT{ch8_datagram.png}
+\begin{itemize}
+  \item Connectionless: no setup, no resource reservation, switch keeps no connection state.
+  \item Each packet routed \textbf{independently} by a routing table keyed on destination address.
+  \item Packets of one message may take different routes $\rightarrow$ arrive with different delays, out of order $\rightarrow$ destination re-sequences.
+  \item Destination address in header unchanged for the whole journey.
+  \item Robust: a failed node is simply routed around.
+  \item Switching at network layer (eg IP).
+\end{itemize}}{%
+\lead{Virtual circuit}
+\figT{ch8_vc.png}
+\begin{itemize}
+  \item Route planned in a \textbf{setup} phase; every packet then follows it.
+  \item 3 phases: setup (request + acknowledgment) $\rightarrow$ data transfer $\rightarrow$ teardown.
+  \item Packet carries a short \textbf{virtual-circuit identifier} (VCI), not the full address; VCI changes link by link.
+  \item Packets arrive in order; no routing decision per packet.
+  \item Route is not dedicated: links still shared with other VCs.
+  \item Resources can be reserved at setup; eg X.25, Frame Relay, ATM.
+\end{itemize}}
+
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}XX@{}}
+\hrow \thead{Point} & \thead{Datagram} & \thead{Virtual circuit} \\
+Connection & connectionless & connection oriented \\
+Setup / teardown & none & required \\
+Addressing in packet & full destination address & VCI only (local) \\
+Routing decision & every packet, every node & once, at setup \\
+Route & may differ per packet & same for all packets \\
+Order on arrival & may be out of order & in order \\
+State in switch & none & table entry per VC \\
+Node or link failure & rerouted, little effect & all VCs through it lost \\
+Total delay (3 hops) & $3T + 3\tau + w_1 + w_2$ & $3T + 3\tau +$ setup $+$ teardown \\
+Example & IP (Internet) & X.25, Frame Relay, ATM \\
+\end{tabularx}\par
+{\color{sub}\footnotesize $T$ = transmission time per hop, $\tau$ = propagation delay per hop, $w$ = waiting time in a node.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.2 IP switching}
+
+\Q{IP switching with its switch structure}{\m{4}\m{5}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{79 Ch}}, 81 Ba, 72 Ka, 70 Asa} \gap$\cdot$\gap topic total (IP switching + VoIP) \tS{8}}
+
+\sbs{%
+\lead{Why IP switching}
+\begin{itemize}
+  \item Classical IP over ATM ran two full stacks: IP routing at the IP layer + ATM signalling/routing in the ATM control plane $\rightarrow$ complex, slow.
+  \item Router forwarding = software lookup per packet, hop by hop $\rightarrow$ slow.
+  \item ATM switch = fast hardware cell switching, but no IP intelligence.
+  \item \textbf{IP switching} (Ipsilon, 1996): run \textbf{IP on ATM hardware}, drop ATM signalling.
+  \begin{itemize}
+    \item Route like a router, forward like a switch.
+    \item Same idea: Cisco tag switching $\rightarrow$ MPLS \added
+  \end{itemize}
+\end{itemize}}{%
+\lead{Switch structure}
+\figT{ch8_ipsilon.png}
+{\color{sub}\footnotesize IP runs over ATM hardware; the Ipsilon layer replaces ATM signalling.}
+\begin{itemize}
+  \item \textbf{ATM switch fabric}: hardware, switches cells at wire speed.
+  \item \textbf{IP switch controller}: a general-purpose processor running
+  \begin{itemize}
+    \item standard IP routing software (routing protocols, forwarding table),
+    \item \textbf{flow classifier}: decides which flows get cut through,
+    \item \textbf{IFMP} (Ipsilon Flow Management Protocol): tells the neighbour switch to send that flow on a new VC label \added
+    \item \textbf{GSMP} (General Switch Management Protocol): controller programs the fabric's VC tables \added
+  \end{itemize}
+\end{itemize}}
+
+\sbs{%
+\lead{Flow classification}
+\begin{itemize}
+  \item Flow $=$ sequence of IP packets of the same ``conversation'':
+  \begin{itemize}
+    \item same source + destination address,
+    \item same protocol (TCP / UDP),
+    \item same port (type of service), or IPv6 flow label.
+  \end{itemize}
+  \item \textbf{Long-lived flows} (FTP, video) $\rightarrow$ \textbf{cut-through}: given their own ATM VC, switched in hardware.
+  \item \textbf{Short flows} (DNS, one-off queries) $\rightarrow$ default hop-by-hop store-and-forward routing.
+\end{itemize}
+\lead{(+)}
+\begin{itemize}
+  \item High throughput + low delay for bulk flows.
+  \item Keeps IP routing; no ATM signalling, simpler.
+  \item QoS per flow, multicast support.
+\end{itemize}}{%
+\lead{Operation}
+\begin{enumerate}
+  \item All packets first go to the controller on a default VC $\rightarrow$ routed normally.
+  \item Classifier spots a long flow $\rightarrow$ IFMP redirect to the upstream node.
+  \item Flow arrives on its own VC $\rightarrow$ GSMP maps it straight through the fabric.
+  \item Later packets of the flow never touch the controller: \textbf{layer-3 routing at layer-2 speed}.
+\end{enumerate}}
+
+\Q{Voice over IP (VoIP) / IP telephone system / IP telephony (short note)}{\m{4}\m{5}\m{9}\m{12}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{79 Ch}}, \bo{79 Bh}, \bo{70 Ch}, 70 Asa}}
+
+\sbs{%
+\lead{Idea}
+\begin{itemize}
+  \item VoIP $=$ transmission of voice over an IP (packet) network instead of the PSTN.
+  \item Sender: voice $\rightarrow$ digitise $\rightarrow$ compress (codec: G.711, G.729) $\rightarrow$ packetise.
+  \item Packets carried in \textbf{RTP / UDP / IP}; UDP because a late packet is useless, no retransmit.
+  \item Receiver: jitter buffer $\rightarrow$ reorder $\rightarrow$ decode $\rightarrow$ analog voice.
+  \item Call signalling: \textbf{SIP} or \textbf{H.323}.
+\end{itemize}
+\lead{Three ways to connect (AKS notes)}
+\begin{enumerate}
+  \item \textbf{PC to PC}: both on the Internet, softphone software, no PSTN.
+  \item \textbf{PC to phone}: gateway converts IP voice to PSTN circuit voice.
+  \item \textbf{Phone to phone}: IP phone or ordinary phone + adapter; gateways at both ends, Internet as backbone.
+\end{enumerate}}{%
+\lead{Elements}
+\begin{itemize}
+  \item \textbf{IP phone / softphone}: end terminal.
+  \item \textbf{Gateway}: converts voice + signalling between IP network and PSTN.
+  \item \textbf{Gatekeeper / soft switch}: number $\rightarrow$ IP address translation, admission, call routing, billing.
+\end{itemize}
+\lead{(+)}
+\begin{itemize}
+  \item Cheap, especially long distance: no dedicated circuit.
+  \item One network for voice, data, video.
+  \item Extra features: video call, conferencing, presence, mobility.
+\end{itemize}
+\lead{(-)}
+\begin{itemize}
+  \item Delay, jitter, packet loss $\rightarrow$ voice quality depends on QoS.
+  \item Needs power + Internet; emergency calling + security issues.
+\end{itemize}}
+
+\Q{A PC (eg Skype) calls an ordinary phone, so voice crosses both the Internet and the PSTN: how is it done using IP switching and soft switching?}{\m{5}\m{8}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{76 Ash, 74 Ash} \gap$\cdot$\gap 74 Ash names Nepal Telecom's PC-to-phone service}
+
+\sbs{%
+\lead{Path of the call}
+\begin{enumerate}
+  \item PC softphone digitises + packetises voice $\rightarrow$ RTP/UDP/IP.
+  \item Signalling (SIP / H.323) goes to the provider's \textbf{soft switch} (media gateway controller).
+  \item Soft switch maps the dialled number to the right \textbf{media gateway} at the PSTN edge.
+  \item Packets cross the Internet + operator's IP core: routed, and long flows \textbf{IP switched} (cut through in hardware).
+  \item \textbf{Media gateway} converts packets $\rightarrow$ 64 kbps PCM on a PSTN trunk (E1).
+  \item \textbf{Signalling gateway}: soft switch's SIP $\leftrightarrow$ \textbf{SS7} ISUP to the local exchange \added
+  \item Local exchange switches the circuit to the subscriber's phone; reverse path for the reply.
+\end{enumerate}}{%
+\lead{Who does what}
+\par\begin{tabularx}{\linewidth}{@{}L{2.4cm}X@{}}
+\hrow \thead{Element} & \thead{Job} \\
+Softphone (PC) & codec, packetising, SIP user agent \\
+IP network & carries voice packets; IP switching speeds long flows \\
+Soft switch & call control, number $\rightarrow$ gateway lookup, billing \\
+Media gateway & packet voice $\leftrightarrow$ circuit voice (TDM) \\
+Signalling gateway & SIP / H.323 $\leftrightarrow$ SS7 \\
+PSTN exchange & circuit to the called phone \\
+\end{tabularx}\par
+\lead{Points to make}
+\begin{itemize}
+  \item Called phone sees an ordinary circuit call.
+  \item Caller pays for IP carriage + one local PSTN leg $\rightarrow$ cheap.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.3 Soft switching}
+
+\Q{Soft switching: its architecture, functions and management}{\m{4}\m{2+4}\m{2+6}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{82 Shr}, \texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, \bo{81 Bh}, \bo{80 Bh}, 80 Ba, \bo{78 Bh}, 73 Shr}}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Soft switch $=$ switching system whose call control is \textbf{software on general-purpose servers}, not a dedicated hardware exchange.
+  \item Sits at the junction of \textbf{circuit} (PSTN) and \textbf{packet} (IP) networks.
+  \item Key idea: \textbf{separate call control from media switching}.
+  \begin{itemize}
+    \item Traditional exchange: call processing + switching fabric in one box.
+    \item Soft switch: call agent (control) + media gateway (transport), linked over IP.
+  \end{itemize}
+\end{itemize}
+\lead{Traditional switch}
+\figT{ch8_trad_switch.png}}{%
+\lead{Soft switch}
+\figT{ch8_softswitch.png}
+\lead{Architecture: parts}
+\begin{itemize}
+  \item \textbf{Media gateway controller (MGC) $=$ call agent}:
+  \begin{itemize}
+    \item call control + routing, signalling, billing,
+    \item controls many media gateways over an area.
+  \end{itemize}
+  \item \textbf{Media gateway (MG)}:
+  \begin{itemize}
+    \item converts media streams between networks (PCM $\leftrightarrow$ RTP packets, POTS, PBX, 2G/3G),
+    \item joins streams into one path for the call's voice + data.
+  \end{itemize}
+  \item \textbf{Signalling gateway (SG)}: SS7 $\leftrightarrow$ IP (SIGTRAN) \added
+  \item \textbf{Application / feature server}: voice mail, conferencing, prepaid \added
+\end{itemize}}
+
+\sbs{%
+\lead{Functions}
+\begin{itemize}
+  \item Call setup, routing + teardown.
+  \item Number $\rightarrow$ IP address translation (where the endpoint is, its number, its current IP).
+  \item Signalling conversion: SS7, SIP, H.323, MGCP / H.248 (Megaco).
+  \item Billing + call detail records.
+  \item Features: call forwarding, conferencing, auto provisioning.
+  \item Supports SIP + H.323 at the same time, transparently.
+\end{itemize}
+\lead{Management}
+\begin{itemize}
+  \item Soft switch is managed by \textbf{call agent} + \textbf{media gateway}.
+  \item Call agent controls the media gateways of a geographic area: signalling, routing, billing.
+  \item Media gateway does the physical switching of media under call-agent command (MGCP / H.248).
+  \item Software based $\rightarrow$ configured, upgraded + monitored remotely; new features $=$ new software.
+\end{itemize}
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Class 4} soft switch: transit / long distance; routes large VoIP volumes between networks.
+  \item \textbf{Class 5} soft switch: local; serves end users with billing, forwarding, conferencing.
+\end{itemize}}{%
+\lead{Soft switch Vs traditional circuit switch}
+\par\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{Soft switch} & \thead{Circuit switch} \\
+Basis & software & hardware \\
+Platform & general-purpose servers & proprietary processor \\
+Traffic & voice, video, data, fax & voice \\
+Control vs media & separated, distributed & in one box \\
+Transport & IP packets & TDM circuits \\
+Cost & low, scales by adding servers & high \\
+New service & software update & hardware change \\
+\end{tabularx}\par
+\lead{(+)}
+\begin{itemize}
+  \item Scalable, platform independent.
+  \item Easy remote installation + upgrade.
+  \item Lower cost; one network for all services (NGN).
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.4 Routing and flow control}
+
+\Q{Adaptive and non-adaptive (dynamic and static) routing algorithms in data communication}{\m{4}\m{4+4}\m{6}\m{8}\m{10}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{81 Ba, \bo{76 Ch}, 75 Ash, 74 Ash, 71 Shr, \textit{\bo{69 Bh}}, \bo{65 Ma}} \gap$\cdot$\gap topic total (routing + flow control) \tS{12}}
+
+\sbs{%
+\lead{Routing}
+\begin{itemize}
+  \item Routing $=$ choosing the path a packet takes from source to destination; done at network layer (OSI layer 3).
+  \item Datagram: decision per packet (best route may have changed).
+  \item Virtual circuit: decision once, at setup (session routing).
+  \item Wanted: correctness, simplicity, robustness, stability, fairness, optimality (least delay / hops / cost).
+\end{itemize}
+\lead{Non-adaptive (static)}
+\begin{itemize}
+  \item Routes computed \textbf{in advance} (offline), loaded into the nodes.
+  \item Table fixed: does \textbf{not} follow traffic or topology changes.
+  \item Topology change $\rightarrow$ table updated \textbf{manually}.
+  \item Suits small, stable networks.
+  \item Methods:
+  \begin{itemize}
+    \item \textbf{Shortest path} (Dijkstra) computed offline.
+    \item \textbf{Flooding}: every packet out on every link except the arrival one; hop count limits copies. Robust, wasteful.
+    \item \textbf{Selective flooding}: only on links roughly toward the destination.
+    \item \textbf{Random walk}: any free link.
+  \end{itemize}
+\end{itemize}}{%
+\lead{Adaptive (dynamic)}
+\begin{itemize}
+  \item Table updated \textbf{continuously} as topology + traffic load change.
+  \item Node learns state from neighbours (or a centre) $\rightarrow$ picks current best route.
+  \item Powerful, sophisticated; more processing + control traffic.
+  \item Kinds:
+  \begin{itemize}
+    \item \textbf{Centralised}: one routing centre computes all tables.
+    \item \textbf{Isolated}: node uses local info only (eg hot potato: shortest output queue).
+    \item \textbf{Distributed}: \textbf{distance vector}, \textbf{link state}.
+  \end{itemize}
+  \item Risk: loops + lost packets when tables disagree $\rightarrow$ cured by control field / hop count (TTL) in the packet.
+\end{itemize}}
+
+\sbs{%
+\lead{Static example: fixed table for node C (KEC notes)}
+\par\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\hrow \thead{To} & \thead{1st choice} & \thead{2nd choice} \\
+A & A & -- \\
+B & A & E \\
+D & A & F \\
+E & E & -- \\
+F & F & -- \\
+G & F & A \\
+H & E & F \\
+I & E & F \\
+\end{tabularx}\par
+\lead{Adaptive example (KEC notes)}
+\begin{itemize}
+  \item D's table: to A via C, delay 7 $\rightarrow$ best route D-C-B-A.
+  \item Load changes as the packet reaches C; C's new table: to A via D, delay 8.
+  \item New route C-D-E-A: packet goes \textbf{back} to D $\rightarrow$ looping possible, stopped by the control field.
+\end{itemize}}{%
+\lead{Non-adaptive Vs adaptive}
+\par\begin{tabularx}{\linewidth}{@{}L{1.9cm}XX@{}}
+\hrow \thead{Point} & \thead{Static} & \thead{Dynamic} \\
+Table & fixed, manual & automatic \\
+Follows load & no & yes \\
+Overhead & none & control messages \\
+Failure & manual repair & rerouted \\
+Network & small & large \\
+Eg & flooding, fixed shortest path & DV, LS \\
+\end{tabularx}\par}
+
+\Q{Link-state and distance-vector routing with Dijkstra's and Bellman-Ford algorithms. Show by example that link-state routing is adaptive}{\m{6}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{80 Ba, 76 Ash} \gap$\cdot$\gap worked example below is \added}
+
+\sbs{%
+\lead{Distance vector (Bellman-Ford)}
+\begin{itemize}
+  \item Each node keeps a vector: (destination, cost, next hop).
+  \item Periodically sends its \textbf{whole vector to neighbours only}.
+  \item Update: $D_x(y) = \min_{v} \{\, c(x,v) + D_v(y) \,\}$ over neighbours $v$.
+  \item Simple; slow convergence, \textbf{count-to-infinity} on link failure (fix: split horizon, hold-down).
+  \item Eg RIP.
+\end{itemize}
+\lead{Link state (Dijkstra)}
+\begin{itemize}
+  \item Each node measures cost to its neighbours.
+  \item Builds a \textbf{link-state packet} (LSP) and \textbf{floods it to all nodes}.
+  \item Every node holds the whole topology map $\rightarrow$ runs Dijkstra $\rightarrow$ shortest-path tree $\rightarrow$ table.
+  \item Fast convergence, no count to infinity; more memory + CPU.
+  \item Eg OSPF, IS-IS.
+\end{itemize}
+\lead{Dijkstra steps}
+\begin{enumerate}
+  \item Source cost 0, all others $\infty$; all tentative.
+  \item Make the least-cost tentative node permanent.
+  \item Relax its neighbours: $d(v) = \min(d(v),\, d(u) + c(u,v))$.
+  \item Repeat until all permanent.
+\end{enumerate}}{%
+\lead{Example network}
+\begin{itemize}
+  \item Links (cost): A-B 2, A-C 5, B-C 1, B-D 3, C-D 1, C-E 4, D-E 2.
+\end{itemize}
+\lead{Dijkstra from A}
+\par\begin{tabularx}{\linewidth}{@{}L{1.25cm}XXXX@{}}
+\hrow \thead{Fixed} & \thead{B} & \thead{C} & \thead{D} & \thead{E} \\
+A & 2, A & 5, A & $\infty$ & $\infty$ \\
+B & \textbf{2} & 3, B & 5, B & $\infty$ \\
+C & & \textbf{3} & 4, C & 7, C \\
+D & & & \textbf{4} & 6, D \\
+E & & & & \textbf{6} \\
+\end{tabularx}\par
+\begin{itemize}
+  \item Routes: B 2 (A-B), C 3 (A-B-C), D 4 (A-B-C-D), E 6 (A-B-C-D-E); next hop always B.
+  \item Bellman-Ford check at A for E: $\min(c_{AB} + D_B(E),\ c_{AC} + D_C(E)) = \min(2+4,\ 5+3) = 6$ via B. Same answer.
+\end{itemize}
+\lead{Why link state is adaptive}
+\begin{itemize}
+  \item Congestion: B-C cost rises 1 $\rightarrow$ 6. B + C flood new LSPs; A reruns Dijkstra.
+  \item New routes: C 5 (A-C direct), D 5 (A-B-D), E 7 (A-B-D-E).
+  \item A's next hop to C changes B $\rightarrow$ C with no manual action $\rightarrow$ table follows the load $=$ adaptive.
+\end{itemize}}
+
+\Q{Importance of routing and flow control; types of flow control mechanisms in data communication}{\m{2+2+3}\m{4}\m{6}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{82 Shr}, \bo{75 Ch}, 71 Shr, \bo{69 Ch}}}
+
+\sbs{%
+\lead{Why routing + flow control matter}
+\begin{itemize}
+  \item Routing: delivers packets along least delay / cost paths, balances load, survives failures.
+  \item Flow control: matches sender's rate to receiver's capacity.
+  \begin{itemize}
+    \item Receiver must check + process data before use $\rightarrow$ slower than the sender.
+    \item Without it: buffers overflow $\rightarrow$ packets lost $\rightarrow$ retransmissions $\rightarrow$ congestion, even deadlock.
+  \end{itemize}
+  \item Flow control $\ne$ congestion control: flow control protects one receiver, congestion control protects the network \added
+\end{itemize}
+\lead{In a store-and-forward network}
+\begin{itemize}
+  \item Flow control $=$ mainly \textbf{buffer management}.
+  \item Node keeps a packet's buffer until the next node \textbf{acknowledges} it.
+  \item Receiving node with no free buffer cannot accept $\rightarrow$ cannot ACK $\rightarrow$ sender holds back.
+\end{itemize}}{%
+\lead{Mechanisms}
+\begin{itemize}
+  \item \textbf{Stop and wait}: send one frame, wait for its ACK, then the next.
+  \begin{itemize}
+    \item Simple; link idle while waiting $\rightarrow$ poor on long or fast links.
+  \end{itemize}
+  \item \textbf{Sliding window}: up to $W$ unacknowledged frames in flight.
+  \begin{itemize}
+    \item Sequence numbers; window slides forward as ACKs arrive.
+    \item Receiver controls $W$ $\rightarrow$ can throttle the sender.
+    \item With errors: go-back-N or selective repeat.
+  \end{itemize}
+  \item \textbf{Credit / buffer based}: receiver grants credits $=$ free buffers \added
+  \item \textbf{Rate based}: sender limited to an agreed rate (ATM ABR) \added
+\end{itemize}
+\lead{Levels \added}
+\begin{itemize}
+  \item Hop level: between adjacent nodes (link layer).
+  \item Entry to exit: between network access nodes.
+  \item End to end: between hosts (transport layer, eg TCP window).
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.5 ISDN}
+
+\Q{What is ISDN? Explain its architecture (with block diagram) and services}{\m{4}\m{5}\m{6}\m{8}\m{9}\m{10}}
+{\color{sub}\footnotesize \tS{14} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{79 Ch}}, \bo{76 Ch}, 76 Ash, \bo{75 Ch}, 75 Ash, \bo{73 Ch}, \bo{72 Ch}, 72 Ka, \bo{71 Ch}, \bo{70 Ch}, \bo{69 Ch}, \bo{68 Bh}} \gap$\cdot$\gap topic total \tS{17}}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item ISDN $=$ Integrated Services Digital Network.
+  \item Fully \textbf{digital} network, end to end, carrying voice, data, image, video over one access.
+  \item \textbf{Single standard interface} (hardware + protocol) for phone, fax, computer, videophone.
+  \item Extends from exchange to user over the existing copper pair; full duplex.
+  \item Standardised by ITU-T (I-series recommendations).
+\end{itemize}
+\lead{Architecture: functional devices}
+\figT{ch8_isdn_func.png}}{%
+\begin{itemize}
+  \item \textbf{TE1}: ISDN terminal (digital phone, ISDN PC, fax); plugs in directly.
+  \item \textbf{TE2}: non-ISDN terminal (analog phone, modem PC); needs a TA.
+  \item \textbf{TA}: terminal adapter, converts TE2 signals to ISDN form.
+  \item \textbf{NT1}: network termination 1, at customer premises.
+  \begin{itemize}
+    \item Physical + electrical termination of the 2-wire local loop $\rightarrow$ 4-wire customer bus.
+    \item Line coding, timing, multiplexing; up to 8 devices on the bus.
+    \item Does not process D-channel messages (OSI layer 1).
+  \end{itemize}
+  \item \textbf{NT2}: intelligent termination (eg PBX, LAN).
+  \begin{itemize}
+    \item Switching, multiplexing, concentration between terminals and NT1.
+    \item Processes D-channel messages (layers 1-3).
+  \end{itemize}
+\end{itemize}
+\lead{(+)}
+\begin{itemize}
+  \item Many services on one line + one number.
+  \item Fast call setup ($<$ 1 s) by out-of-band D-channel signalling.
+  \item 64 kbps per B channel, bonded to 128 kbps; low error rate vs voice-band modems.
+\end{itemize}}
+
+\sbs{%
+\lead{Evolution}
+\begin{enumerate}
+  \item Analog network: voice only; data via modems.
+  \item Integrated digital network (IDN): digital trunks + switching, local loop still analog.
+  \item ISDN: digital up to the subscriber, all services integrated.
+  \item Broadband ISDN (B-ISDN, ATM): $>$ 2 Mbps services \added
+\end{enumerate}
+\lead{Protocol structure}
+\begin{itemize}
+  \item \textbf{User plane}: user data on B channels.
+  \item \textbf{Control plane}: signalling on the D channel (LAPD at layer 2, Q.931 at layer 3).
+  \item \textbf{Management plane} spans both.
+\end{itemize}
+\lead{Services}
+\figT{ch8_isdn_services.png}}{%
+\begin{itemize}
+  \item \textbf{Bearer services}: transfer information between users; network does not process content (layers 1-3).
+  \begin{itemize}
+    \item Over circuit-switched, packet-switched, frame-relay or cell-switched networks.
+  \end{itemize}
+  \item \textbf{Teleservices}: complete user services; network may process content (layers 1-7).
+  \begin{itemize}
+    \item Telephony, telefax, teletex, telex, videotex, teleconferencing.
+  \end{itemize}
+  \item \textbf{Supplementary services}: added on top of bearer or teleservices.
+  \begin{itemize}
+    \item Call waiting, reverse charging, message handling, calling-number identification, call forwarding.
+  \end{itemize}
+\end{itemize}}
+
+\Q{Types of ISDN channels}{\m{2}\m{4}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{79 Ch}}, \bo{78 Bh}, 76 Ash, \bo{75 Ch}, \bo{74 Ch}, \bo{73 Ch}}}
+
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{3.6cm}X@{}}
+\hrow \thead{Channel} & \thead{Rate} & \thead{Use} \\
+\textbf{B} (bearer) & 64 kbps & user traffic: voice, data, video; circuit or packet switched; can be bonded \\
+\textbf{D} (delta / data) & 16 kbps (BRI), 64 kbps (PRI) & out-of-band \textbf{signalling} (call setup + release, calling-number id, alarms); low-speed packet data (X.25, 9.6 kbps) \\
+\textbf{H0} (hybrid) & 384 kbps $= 6$B & high-rate applications: video conference, fast fax \\
+\textbf{H11} & 1536 kbps $= 24$B & full T1 payload \\
+\textbf{H12} & 1920 kbps $= 30$B & full E1 payload \\
+\end{tabularx}\par
+
+\Q{Interfaces available in ISDN (BRI, PRI) and reference points; ISDN service connections}{\m{4+4}\m{5}\m{8}\m{10}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{78 Bh}, 76 Ash, \bo{74 Ch}, \bo{71 Ch}, 71 Shr}}
+
+\sbs{%
+\lead{Basic rate interface (BRI) $=$ 2B + D}
+\figT{ch8_isdn_bri.png}
+\begin{itemize}
+  \item 2 $\times$ 64 + 16 $=$ \textbf{144 kbps} user rate; 192 kbps on the line with 48 kbps framing overhead.
+  \item Homes + small offices, over the ordinary copper pair.
+  \item Frame: 48 bits every 250 $\mu$s (4000 frames/s): 16 B1 + 16 B2 + 4 D + 12 overhead bits.
+\end{itemize}
+\lead{Primary rate interface (PRI)}
+\begin{itemize}
+  \item North America / Japan: \textbf{23B + D} (64k) on T1 $=$ \textbf{1.544 Mbps}.
+  \item Europe (and Nepal): \textbf{30B + D} (64k) on E1 $=$ \textbf{2.048 Mbps}.
+  \item Large users, PBX connection to the exchange.
+\end{itemize}}{%
+\lead{Reference points}
+\figT{ch8_isdn_refpts.png}
+\par\begin{tabularx}{\linewidth}{@{}L{0.6cm}X@{}}
+\hrow \thead{Pt} & \thead{Between} \\
+\textbf{R} & TE2 and TA (non-ISDN interface, eg RS-232) \\
+\textbf{S} & TE1 or TA and NT2 (or NT1); 4-wire user bus \\
+\textbf{T} & NT2 and NT1 \\
+\textbf{U} & NT1 and the ISDN exchange; 2-wire local loop \\
+\end{tabularx}\par
+\begin{itemize}
+  \item No NT2 $\rightarrow$ S and T merge into one \textbf{S/T} point.
+  \item In the US the NT1 is customer-owned $\rightarrow$ the U interface reaches the user.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.6 DSL}
+
+\Q{Digital subscriber line (DSL), DSL and ADSL (short note)}{\m{4}\m{5}\m{6}\m{9}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{79 Ch}}, 72 Ka, \bo{70 Ch}, 70 Asa} \gap$\cdot$\gap topic total \tS{10}}
+
+\sbs{%
+\lead{Principle}
+\begin{itemize}
+  \item DSL $=$ technology between customer and exchange giving \textbf{broadband over the existing copper pair}.
+  \item Voice uses only 300--3400 Hz; the copper can carry up to about 1 MHz.
+  \item DSL uses the \textbf{frequencies above the voice band} $\rightarrow$ data + phone on one line at once.
+  \item Needs:
+  \begin{itemize}
+    \item DSL modem at both ends (DSLAM at exchange, modem at customer).
+    \item \textbf{Loading coils removed}: they block high frequencies.
+    \item Splitter / filter to separate voice and data.
+  \end{itemize}
+  \item Always on; distance sensitive: about 18,000 ft (5.5 km) maximum.
+  \item Line must be ``qualified'': length, gauge, no loading coils.
+\end{itemize}}{%
+\lead{xDSL family}
+\par\begin{tabularx}{\linewidth}{@{}L{1.25cm}L{1.3cm}X@{}}
+\hrow \thead{Type} & \thead{Kind} & \thead{Rate / feature} \\
+ADSL & asym. & up to 8 Mbps down, about 1 Mbps up; splitter \\
+G.Lite & asym. & splitterless ADSL: 1.5 Mbps down, 384 kbps up \\
+RADSL & asym. & rate adapts to line quality at startup \\
+HDSL & sym. & 1.544 Mbps on 2 pairs, 2.048 Mbps on 3 \\
+SDSL & sym. & 1.544 Mbps on 1 pair, up to 3 Mbps \\
+SHDSL & sym. & 192 kbps--2.3 Mbps, 1 pair \\
+VDSL & both & about 52 Mbps, short loop ($\le$ 4,500 ft), fibre to cabinet \\
+IDSL & sym. & 128 kbps, ISDN over DSL \\
+\end{tabularx}\par}
+
+\sbs{%
+\lead{Generic DSL}
+\figT{ch8_dsl_block.png}}{%
+\lead{Rate falls with loop length}
+\par\begin{tabularx}{\linewidth}{@{}XX@{}}
+\hrow \thead{Cable length (ft)} & \thead{Rate available (kbps)} \\
+18,000 & 1,544 \\
+16,000 & 2,048 \\
+12,000 & 6,312 \\
+9,000 & 8,448 \\
+\end{tabularx}\par
+\begin{itemize}
+  \item Thicker wire (lower gauge) $\rightarrow$ more rate.
+\end{itemize}}
+
+\Q{Working principle, topology and modem connection of ADSL}{\m{4}\m{6}\m{8}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\bo{79 Bh}, 75 Ash, \bo{74 Ch}, \bo{72 Ch}, 72 Ka, 71 Shr, \bo{70 Ch}, \bo{69 Ch}}}
+
+\sbs{%
+\lead{ADSL}
+\begin{itemize}
+  \item Asymmetric DSL: \textbf{downstream $\gg$ upstream} because web use downloads far more than it sends.
+  \item Typical: up to 8 Mbps down, up to about 1 Mbps up (KEC: 8 Mbps / 890 kbps).
+\end{itemize}
+\lead{Band plan (DMT, 4.3125 kHz subchannels)}
+\par\begin{tabularx}{\linewidth}{@{}L{1.9cm}L{2.7cm}X@{}}
+\hrow \thead{Band} & \thead{Frequency} & \thead{Channels} \\
+Voice (POTS) & 0--4 kHz & ch 0 \\
+Guard & 4--26 kHz & ch 1--5 idle \\
+Upstream & 26--138 kHz & 25 \\
+Downstream & 138--1104 kHz & 224 \\
+\end{tabularx}\par
+\begin{itemize}
+  \item Total 249 data channels; each carries QAM, bits per channel set by its SNR.
+  \item Modulation: \textbf{DMT} (discrete multitone) is the standard; CAP was the early rival \added
+\end{itemize}
+\lead{Modems used}
+\begin{itemize}
+  \item \textbf{ATU-R}: ADSL transceiver unit, remote (customer modem).
+  \item \textbf{ATU-C}: ADSL transceiver unit, central office; many sit in the \textbf{DSLAM}.
+\end{itemize}}{%
+\lead{Topology + modem connection}
+\figT{ch8_adsl_block.png}
+{\color{sub}\footnotesize Figure writes ATU as ``ADSL terminal unit''; the ITU name is ADSL transceiver unit.}
+\begin{enumerate}
+  \item Customer: phone and PC share the pair; \textbf{splitter} (low-pass filter, LPF) sends 0--4 kHz to the phone, high band to the ATU-R.
+  \item ATU-R modulates PC data (Ethernet / USB) onto the upstream band.
+  \item Local loop carries POTS + ADSL together.
+  \item Exchange: splitter (LPF) sends voice to the \textbf{voice switch} $\rightarrow$ PSTN.
+  \item High band to the ATU-C inside the \textbf{DSLAM} (DSL access multiplexer).
+  \item DSLAM multiplexes many subscribers onto the \textbf{data network} / ISP (ATM or Ethernet).
+\end{enumerate}
+\lead{(+) of ADSL}
+\begin{itemize}
+  \item Uses existing copper: simple, affordable.
+  \item Phone + Internet at the same time, always on.
+  \item Dedicated (not shared) local bandwidth.
+\end{itemize}}
+
+\Q{Asymmetric Vs symmetric DSL; modems used in ADSL}{\m{2+4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{79 Bh}} \gap$\cdot$\gap the paper prints ``synchronous'' for symmetric}
+
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}XX@{}}
+\hrow \thead{Point} & \thead{Asymmetric DSL (ADSL)} & \thead{Symmetric DSL (SDSL, HDSL)} \\
+Rates & downstream $>$ upstream & same both ways \\
+Typical rate & 8 Mbps down, about 1 Mbps up & 1.5--2.3 Mbps each way \\
+Voice on same pair & yes (POTS below 4 kHz) & usually no \\
+Users & homes: browsing, video & businesses: servers, leased-line replacement \\
+\end{tabularx}\par
+{\color{sub}\footnotesize Modems in ADSL: ATU-R + ATU-C (DMT), with the splitter; see the topology above.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{8.7 Older course, outside the 2076 syllabus: protocols and OSI}
+
+\Q{Communication protocol and why data communication needs it; OSI architecture}{\m{8}\m{12}\m{1+11}\m{2+10}\m{2+14}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\textit{\bo{69 Bh}}, \bo{68 Bh}, \bo{65 Ma}, 65 Ba, \bo{64 Po}} \gap$\cdot$\gap not asked since 2069; Ethernet, LAN and internetworking questions of the same era are left out}
+
+\sbs{%
+\lead{Protocol}
+\begin{itemize}
+  \item Protocol $=$ set of rules governing data exchange between two entities.
+  \item Key elements:
+  \begin{itemize}
+    \item \textbf{Syntax}: format, coding, signal levels.
+    \item \textbf{Semantics}: meaning of each field, control info, error handling.
+    \item \textbf{Timing}: speed matching, sequencing.
+  \end{itemize}
+  \item Why needed:
+  \begin{itemize}
+    \item Devices of different makers must agree to understand each other.
+    \item Framing, addressing, error + flow control, sequencing, connection setup.
+    \item Layering splits a hard job into simple, replaceable pieces.
+  \end{itemize}
+\end{itemize}}{%
+\lead{OSI reference model (ISO)}
+\par\begin{tabularx}{\linewidth}{@{}L{0.4cm}L{1.9cm}X@{}}
+\hrow \thead{} & \thead{Layer} & \thead{Job} \\
+7 & Application & user services: mail, file transfer \\
+6 & Presentation & syntax, encryption, compression \\
+5 & Session & dialogue control, synchronisation \\
+4 & Transport & end-to-end delivery, segmentation \\
+3 & Network & routing, addressing (packets) \\
+2 & Data link & framing, error + flow control (frames) \\
+1 & Physical & bits on the medium \\
+\end{tabularx}\par}
+
+\penalty0\vspace{2pt}

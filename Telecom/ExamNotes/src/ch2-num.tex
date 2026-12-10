@@ -1,0 +1,108 @@
+\section*{2. Transmission Media: Numerical Problems \& Solutions}
+
+{\color{sub}\footnotesize One paper sets numericals in this chapter (80 Ba, Q1 b and c, 3 marks each). Both are worked in full. Every value here is recomputed by \code{verify\_ch2.py}.}
+
+\T{The formulas everything here is built on}
+
+\sbs{%
+\begin{itemize}
+  \item Power level: $P(\text{dBm}) = 10\log_{10}\dfrac{P}{1\ \text{mW}}$.
+  \item Loss / gain: $\text{dB} = 10\log_{10}\dfrac{P_2}{P_1}$; in a chain, dB values simply add.
+  \item SNR: $\text{SNR (dB)} = P_s(\text{dBm}) - P_n(\text{dBm})$.
+  \item Noise factor $F$: an amplifier adds noise so the input-referred noise is $F$ times higher $\rightarrow$ $+F$ dB.
+\end{itemize}}{%
+\begin{itemize}
+  \item $n$ identical noisy stages: noise powers add $\rightarrow$ SNR falls by $10\log_{10} n$.
+  \item Hybrid: 3 dB each way; transhybrid loss $=$ BRL $+ 6$ dB.
+  \item Stability margin $S = 2(\text{BRL} + L)$, $L$ = 2W-to-2W loss of the 4-wire circuit.
+  \item Talker echo attenuation $= 2L + \text{BRL} + 2 \times$ (talker's 2-wire loss).
+  \item Listener echo attenuation (relative to direct speech) $= 2(\text{BRL} + L) = S$.
+\end{itemize}}
+
+%=====================================================================
+\T{Problem 1: SNR of an amplified line (80 Ba)}
+
+\begin{asked}{2080 Baishakh \textperiodcentered{} Q1(b) \textperiodcentered{} [3]}
+A 10 mW audio signal is to be transmitted over 100 km of line having an attenuation of 2 dB/km to produce a signal at the receiving end also of 10 mW. The noise level on the line is $-138$ dBm. The signal is amplified at various points along the line. The available amplifier has a 50 dB gain and a noise factor of 7 dB. Determine the output SNR in dB.
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $P_s = 10$ mW $= 10\log_{10}10 = $ \textbf{10 dBm}, required at both ends.
+  \item Line: 100 km $\times$ 2 dB/km $=$ \textbf{200 dB} total loss.
+  \item Amplifier gain $G = 50$ dB, noise factor $F = 7$ dB.
+  \item Line noise $N = -138$ dBm.
+\end{itemize}
+\lead{Step 1: number and spacing of amplifiers}
+\begin{itemize}
+  \item Output must equal input $\rightarrow$ total gain $=$ total loss $= 200$ dB.
+  \item $n = 200/50 = $ \textbf{4 amplifiers}.
+  \item Each covers $50/2 = 25$ km of line (a 50 dB section).
+\end{itemize}
+\lead{Step 2: signal at each amplifier input}
+\begin{itemize}
+  \item Each section starts at 10 dBm and loses 50 dB.
+  \item $S_{in} = 10 - 50 = $ \textbf{$-40$ dBm}.
+\end{itemize}}{%
+\lead{Step 3: SNR of one amplifier}
+\begin{itemize}
+  \item Effective input noise $= N + F = -138 + 7 = -131$ dBm.
+  \item $\text{SNR}_1 = -40 - (-131) = $ \textbf{91 dB}.
+\end{itemize}
+\lead{Step 4: four identical stages}
+\begin{itemize}
+  \item Each stage adds the same noise power; total noise $= 4\times$ one stage.
+  \item $\text{SNR} = 91 - 10\log_{10}4 = 91 - 6.02$.
+\end{itemize}
+\lead{Final answer}
+\begin{itemize}
+  \item Output SNR $=$ \mk{84.98 dB $\approx$ 85 dB}.
+\end{itemize}
+{\color{sub}\footnotesize Model as in Flood, \emph{Telecommunications Switching, Traffic and Networks}, ch 2: noise from each repeater section referred to its amplifier input; sections identical, so the noise powers add.}}
+
+%=====================================================================
+\T{Problem 2: talker and listener echo (80 Ba)}
+
+\begin{asked}{2080 Baishakh \textperiodcentered{} Q1(c) \textperiodcentered{} [3]}
+A four-wire circuit has a round-trip delay of 20 milliseconds. The propagation time for the two-wire circuit connected to each end is 1 millisecond, and its attenuation is 6 dB. The balance return loss is 3 dB and the stability margin is 3 dB. Calculate the attenuation of the talker echo, delay of talker echo, and attenuation of listener echo.
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item 4-wire round-trip delay $= 20$ ms.
+  \item Each 2-wire end: 1 ms, 6 dB.
+  \item $\text{BRL} = 3$ dB, stability margin $S = 3$ dB.
+\end{itemize}
+\lead{Step 1: loss $L$ of the 4-wire circuit}
+\begin{itemize}
+  \item Loop round the 4-wire circuit: two passes of $L$ + two reflections at BRL.
+  \item $S = 2(\text{BRL} + L) \Rightarrow 3 = 2(3 + L)$.
+  \item $L = 1.5 - 3 = $ \textbf{$-1.5$ dB} (a net gain of 1.5 dB between the 2-wire points).
+\end{itemize}
+\lead{Step 2: talker echo attenuation}
+\begin{itemize}
+  \item Path: talker's 2W line (6 dB) $\rightarrow$ 4W out ($L$) $\rightarrow$ far hybrid (BRL) $\rightarrow$ 4W back ($L$) $\rightarrow$ talker's 2W line (6 dB).
+  \item $A_T = 6 + L + \text{BRL} + L + 6 = 12 + 2(-1.5) + 3$.
+  \item $A_T = $ \textbf{12 dB}.
+\end{itemize}}{%
+\lead{Step 3: talker echo delay}
+\begin{itemize}
+  \item 4-wire round trip 20 ms + talker's 2-wire line twice ($2 \times 1$ ms).
+  \item $D_T = 20 + 2 = $ \textbf{22 ms}.
+  \item (Echo is reflected at the far hybrid, so the far 2-wire line is not in the path.)
+\end{itemize}
+\lead{Step 4: listener echo attenuation}
+\begin{itemize}
+  \item Listener echo goes once more round the 4-wire loop than the direct speech.
+  \item Extra loss $= 2(\text{BRL} + L) = S = 2(3 - 1.5)$.
+  \item $A_L = $ \textbf{3 dB} below the direct signal.
+\end{itemize}
+\lead{Final answer}
+\begin{itemize}
+  \item Talker echo attenuation \mk{12 dB}, delay \mk{22 ms}.
+  \item Listener echo attenuation \mk{3 dB} (relative to the wanted signal).
+\end{itemize}}
+
+{\color{sub}\footnotesize \added{} The paper gives no echo model. This is Flood's 4-wire model (hybrid loss 3 dB each way, transhybrid loss $=$ BRL $+ 6$ dB, stability margin $= 2(\text{BRL}+L)$). A 3 dB stability margin is very small; it forces $L$ negative, which is why the talker echo is only 12 dB.}

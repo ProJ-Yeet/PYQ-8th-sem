@@ -1,0 +1,339 @@
+\section{Signal Multiplexing}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{T1 (North American) frame and hierarchy}: in 13 of 31 papers. Draw the 193-bit frame, list T1--T4 with rates.
+  \item \textbf{Define multiplexing; compare FDM, TDM, WDM}: 10 papers, the usual [2] or [3] opener.
+  \item \textbf{TDM working} and analog Vs digital multiplexing: 9 papers.
+  \item \textbf{E1 (European)}: 7 papers, almost always next to T1.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item One link, many signals: share it by \textbf{frequency} (FDM), \textbf{wavelength} (WDM), \textbf{time} (TDM) or \textbf{separate wires} (SDM).
+  \item Voice is sampled at 8 kHz $\rightarrow$ \textbf{125 $\mu$s frame}, 8 bits per sample $\rightarrow$ 64 kbps per channel (DS0).
+  \item Every T1/E1 rate follows: frame bits $\times$ 8000.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item T1 Vs E1 (frame, levels, rates).
+  \item TDM $+$ pulse stuffing; TDM $+$ statistical TDM.
+  \item WDM $+$ LED Vs laser.
+\end{itemize}}
+
+% ====================================================================
+\T{3.1 Multiplexing; FDM and WDM}
+
+\Q{Define multiplexing; why it is needed; compare FDM, TDM and WDM (+Fig)}{\m{1+6}\m{2+5}\m{2+6}\m{3+4}\m{6+4}\m{10}}
+{\color{sub}\footnotesize \tS{10} \gap \yr{\texttt{\bo{82 Ch}}, 81 Ba, 80 Ba, \bo{78 Bh}, \bo{75 Ch}, 74 Ash, \bo{72 Ch}, 72 Ka, \bo{71 Ch}, 71 Shr} \gap$\cdot$\gap variants: ``digital carrier system; (+) and (-) of the techniques''}
+
+\sbsr{0.42}{%
+\lead{Definition}
+\begin{itemize}
+  \item Multiplexing = sending \textbf{many signals together over one link}.
+  \item MUX combines at the sender, DEMUX separates at the receiver.
+\end{itemize}
+\lead{Why needed}
+\begin{itemize}
+  \item A trunk or fibre has far more capacity than one call needs.
+  \item One link per call $\rightarrow$ costly cable, ducts, repeaters.
+  \item Sharing $\rightarrow$ cheaper per channel, better use of bandwidth.
+\end{itemize}
+\lead{Types}
+\begin{itemize}
+  \item FDM, WDM (optical FDM), TDM (synchronous, statistical), SDM.
+\end{itemize}}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XXX@{}}
+\hrow \thead{Point} & \thead{FDM} & \thead{TDM} & \thead{WDM} \\
+Shares & frequency band & time slots & light wavelengths \\
+Signal & analog & digital (PCM) & optical \\
+Medium & cable, radio & copper, fibre, radio & optical fibre only \\
+Separation & guard bands & guard time, framing & wavelength spacing \\
+Key parts & modulators, filters & sampler, frame sync & lasers, prism or grating \\
+Noise & cross-talk, adds up per repeater & regenerated, immune & very low \\
+Sync & not needed & needed (frame, bit) & not needed \\
+Capacity & low & medium (Mbps--Gbps) & highest (Tbps) \\
+Eg & radio, TV, analog carrier & T1, E1, ISDN & DWDM backbones \\
+\end{tabularx}}
+
+\Q{FDM: working with block diagram; FDM hierarchy}{\m{3+5}\m{7}\m{2+6}}
+{\color{sub}\footnotesize \tP{3} \gap \yr{80 Ba, \bo{76 Ch}, \bo{70 Ch}}}
+
+\sbsr{0.47}{%
+\lead{Working (transmitter)}
+\begin{itemize}
+  \item Each voice signal low-pass filtered to 4 kHz.
+  \item Each \textbf{SSB modulates} its own carrier (carriers 4 kHz apart: 64, 68, 72 kHz and up).
+  \item Band-pass filter keeps one sideband.
+  \item Outputs added $\rightarrow$ one composite signal on the line.
+  \item \textbf{Guard bands} between channels stop overlap.
+\end{itemize}
+\lead{Receiver}
+\begin{itemize}
+  \item Band-pass filters pick each channel; demodulated with the same carrier; low-pass filtered.
+\end{itemize}
+\lead{(+) and (-)}
+\begin{itemize}
+  \item (+) No synchronization; simple for analog.
+  \item (-) Noise and intermodulation add along the line; bulky filters; channel held even when idle.
+\end{itemize}}{%
+\figT{ch3_fdm_principle}
+{\color{sub}\footnotesize FDM of 12 voice channels: modulators, filters 60--108 kHz (Gnanasivam Fig 3.22).}
+\lead{FDM hierarchy (AT\&T)}
+\par\small
+\begin{tabular}{@{}llll@{}}
+\hrow \thead{Level} & \thead{Channels} & \thead{Made of} & \thead{Band} \\
+Group & 12 & 12 voice & 48 kHz (60--108) \\
+Supergroup & 60 & 5 groups & 240 kHz \\
+Mastergroup & 600 & 10 supergroups & 2.52 MHz \\
+Jumbogroup & 3600 & 6 mastergroups & 16.984 MHz \\
+\end{tabular}
+{\color{sub}\footnotesize ITU's mastergroup is 300 channels (5 supergroups); the 600-channel one is AT\&T's.}}
+
+\Q{Wavelength division multiplexing (WDM); light sources, LED Vs laser}{\m{3}\m{5}\m{4+4}\m{3+5}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{79 Bh}, \bo{74 Ch}, 73 Shr, 71 Shr}}
+
+\sbsr{0.48}{%
+\lead{WDM}
+\begin{itemize}
+  \item FDM for light: each \textbf{wavelength (colour)} carries its own data channel on one fibre.
+  \item Lasers at $\lambda_1$, $\lambda_2$, $\lambda_n$ $\rightarrow$ optical MUX (prism or grating) $\rightarrow$ single fibre.
+  \item Optical amplifiers (tens of km apart) boost all wavelengths at once.
+  \item DEMUX at the far end separates the wavelengths to photodetectors.
+  \item Mostly 1550 nm band.
+  \item \textbf{DWDM}: channels 200 GHz or less apart; 160 $\times$ 10 Gbps commercial, Tbps in total.
+  \item (+) Huge capacity, bidirectional on one strand, protocol transparent.
+  \item (-) Needs precise lasers and filters; costly.
+\end{itemize}
+\figT{ch3_wdm}
+{\color{sub}\footnotesize Concept of WDM (Gnanasivam Fig 10.5).}}{%
+\lead{LED Vs laser}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.9cm}XX@{}}
+\hrow \thead{Point} & \thead{LED} & \thead{Laser} \\
+Emission & spontaneous & stimulated \\
+Output power & lower & higher \\
+Spectral width & wide (30--60 nm) & narrow ($<$ 1 nm) \\
+Speed & MHz & GHz \\
+Fibre & multimode & single mode \\
+Wavelength & 850, 1310 nm & 1310, 1550 nm \\
+Distance & short & long \\
+Cost & low & high \\
+Temperature & stable & sensitive \\
+Life & long & shorter \\
+Use in WDM & unsuitable & required \\
+\end{tabularx}
+\lead{Why lasers for WDM}
+\begin{itemize}
+  \item Narrow linewidth $\rightarrow$ wavelengths can be packed closely without overlap.
+\end{itemize}}
+
+\Q{Space division multiplexing (SDM)}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet}
+
+\begin{itemize}
+  \item Many fixed-bandwidth channels over \textbf{separate physical paths} (wire pairs, fibres).
+  \item Eg a 25-pair cable carrying 25 users from the customer to the local exchange.
+  \item Not efficient in outside plant, but the only option when a facility is full.
+  \item Combines with FDM/TDM: each pair or fibre can itself carry a TDM or WDM signal.
+  \item Also the principle of a space switch inside an exchange (Ch4).
+\end{itemize}
+
+% ====================================================================
+\T{3.2 Time division multiplexing}
+
+\Q{TDM: working principle; frame and time slot; analog Vs digital multiplexing; TDM of analog and digital sources}{\m{2}\m{3+5}\m{2+5}\m{2+6}\m{8}\m{2+2+4}\m{6+10}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{80 Ch}}, \texttt{\bo{79 Ch}}, \texttt{82 Shr}, \bo{80 Bh}, 81 Ba, 80 Ba, \bo{72 Ch}, \bo{69 Ch}, \bo{64 Po}}}
+
+\sbsr{0.5}{%
+\lead{Working}
+\begin{itemize}
+  \item Each source gets the \textbf{whole bandwidth} for a short \textbf{time slot}, in turn.
+  \item Analog sources sampled (8 kHz), quantized, PCM coded (8 bits).
+  \item MUX (commutator) takes one word from each channel per \textbf{frame}.
+  \item Frame = one slot per channel $+$ framing bits for sync.
+  \item DEMUX, locked to the framing pattern, hands each slot back to its channel.
+  \item Data rate of line $\ge$ sum of channel rates.
+\end{itemize}
+\lead{Frame and time slot (Eg)}
+\begin{itemize}
+  \item Frame = 125 $\mu$s (one sample of every channel).
+  \item E1: 32 slots of 8 bits; slot = $125/32 = 3.9$ $\mu$s.
+\end{itemize}
+\lead{Synchronization}
+\begin{itemize}
+  \item No headers: framing bit or word marks the frame start.
+  \item Flow and error control left to each channel.
+\end{itemize}}{%
+\figT{ch3_sync_tdm}
+{\color{sub}\footnotesize Synchronous TDM: slots fixed per source, empty when idle (Gnanasivam Fig 10.2).}
+\lead{Analog Vs digital multiplexing}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow & \thead{Analog (FDM)} & \thead{Digital (TDM)} \\
+Domain & frequency & time \\
+Signal & continuous & PCM bits \\
+Noise & accumulates & regenerated \\
+Hardware & filters, modulators & digital ICs \\
+Switching & separate & same format as digital switch \\
+\end{tabularx}
+\lead{TDM of analog and digital sources}
+\begin{itemize}
+  \item Analog: sample $+$ PCM first, then interleave.
+  \item Digital sources at unrelated rates: \textbf{pulse stuffing} brings them to a common rate.
+\end{itemize}}
+
+\Q{Pulse stuffing: why TDM needs it and how it keeps digital carrier data accurate}{\m{2}\m{4}\m{2+3}\m{5+3}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{81 Bh}, 81 Ba, \bo{74 Ch}, \bo{72 Ch}}}
+
+\sbs{%
+\lead{Problem}
+\begin{itemize}
+  \item Tributaries come from \textbf{different clocks} that drift (plesiochronous).
+  \item Rates not related by a simple ratio $\rightarrow$ MUX cannot interleave them bit for bit.
+  \item Slow tributary $\rightarrow$ MUX runs out of bits; fast one $\rightarrow$ buffer overflows $\rightarrow$ bits lost.
+\end{itemize}
+\lead{Solution}
+\begin{itemize}
+  \item Run the outgoing line \textbf{slightly faster} than the sum of inputs.
+  \item Insert dummy (stuffed) bits into each tributary at \textbf{fixed positions} when needed to match the local clock.
+  \item Control bits tell the DEMUX whether a stuff position holds data or a dummy.
+\end{itemize}}{%
+\lead{How data stays accurate}
+\begin{itemize}
+  \item DEMUX reads the stuff-control bits (sent several times, majority vote).
+  \item Removes the dummy bits $\rightarrow$ original bit stream and rate recovered.
+  \item No data bit is ever overwritten or dropped.
+\end{itemize}
+\lead{Where}
+\begin{itemize}
+  \item Higher levels of the hierarchies: T2--T4, E2--E4 (PDH).
+  \item That is why T2 $\ne$ 4 $\times$ T1: 6.312 $-$ 6.176 = 136 kbps of framing and stuffing.
+\end{itemize}}
+
+\Q{Statistical TDM: strengths and weaknesses of TDM and STDM; how STDM recovers TDM's weakness; STDM frame format}{\m{4+2+2}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\texttt{\bo{80 Ch}}, 75 Ash}}
+
+\sbsr{0.5}{%
+\lead{TDM}
+\begin{itemize}
+  \item (+) Dedicated slot $\rightarrow$ guaranteed throughput, no loss, fixed delay.
+  \item (+) Simple, cheap, proven.
+  \item (-) \textbf{Idle sources waste their slots}: bandwidth lost.
+  \item (-) Little internetworking capability.
+\end{itemize}
+\lead{STDM (asynchronous TDM)}
+\begin{itemize}
+  \item Slots given \textbf{on demand} to sources that have data.
+  \item Each slot carries an \textbf{address} (port no.) $+$ data.
+  \item Line rate $<$ sum of input rates (relies on few sources busy at once).
+  \item Peak demand $\rightarrow$ buffered, low priority delayed.
+\end{itemize}
+\lead{How it recovers TDM's weakness}
+\begin{itemize}
+  \item No empty slots sent $\rightarrow$ idle capacity reused by busy sources.
+\end{itemize}}{%
+\figT{ch3_stdm}
+{\color{sub}\footnotesize STDM frame: each slot = address bits $+$ data bits (Gnanasivam Fig 10.3).}
+\lead{STDM (+)}
+\begin{itemize}
+  \item Better bandwidth use; more users per line; priority for critical data.
+\end{itemize}
+\lead{STDM (-)}
+\begin{itemize}
+  \item Address overhead; buffers and more processing $\rightarrow$ costlier.
+  \item Variable delay; data may be lost on overflow; no guaranteed bandwidth.
+\end{itemize}}
+
+% ====================================================================
+\T{3.3 North American T1 and European E1 systems}
+
+\Q{T1 carrier (American 24-channel system): frame structure, multiplexing levels and data rates}{\m{4}\m{5}\m{6}\m{8}\m{10}}
+{\color{sub}\footnotesize \tS{13} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{79 Ch}}, \texttt{82 Shr}, \bo{80 Bh}, \bo{79 Bh}, 76 Ash, \bo{75 Ch}, \bo{73 Ch}, \bo{70 Ch}, \bo{69 Ch}, 65 Ba, \bo{64 Po}}}
+
+\sbsr{0.5}{%
+\lead{Frame}
+\begin{itemize}
+  \item 24 voice channels, each sampled at 8 kHz $\rightarrow$ frame = 125 $\mu$s.
+  \item 8 bits per channel: $24 \times 8 = 192$ bits.
+  \item $+$ 1 \textbf{framing bit} (F bit) $\rightarrow$ \mk{193 bits per frame}.
+  \item Rate $= 193 \times 8000 = $ \mk{1.544 Mbps}.
+  \item Bit time $= 0.648$ $\mu$s.
+\end{itemize}
+\lead{Signalling (robbed bit)}
+\begin{itemize}
+  \item 5 frames in 6: full 8-bit PCM.
+  \item Every 6th frame: bit 8 of each channel carries signalling (7-bit PCM in that frame).
+  \item $\rightarrow$ 1.333 kbps signalling per channel.
+  \item Superframe = 12 frames (F bits give frame and superframe alignment); extended superframe = 24.
+  \item Old D1 bank: 7-bit PCM $+$ bit 8 for signalling in every frame. Some notes call that bit ``channel synchronization''; it is signalling.
+\end{itemize}}{%
+\figT{ch3_ds1_frame}
+{\color{sub}\footnotesize (a) 24 PCM channels into a 1.544 Mbps T1 link; (b) DS-1 frame, 193 bits in 125 $\mu$s (Gnanasivam Fig 7.5).}
+\figT{ch3_t1_carrier}
+{\color{sub}\footnotesize T1 carrier format: bit 8 used for signalling, framing bit per frame (Gnanasivam Fig 3.24).}}
+
+\penalty0\vspace{2pt}
+\sbs{%
+\lead{T (DS) hierarchy}
+\par\small
+\begin{tabular}{@{}lllll@{}}
+\hrow \thead{Level} & \thead{Signal} & \thead{Channels} & \thead{Made of} & \thead{Rate (Mbps)} \\
+DS0 & - & 1 & - & 0.064 \\
+T1 & DS1 & 24 & 24 DS0 & 1.544 \\
+T2 & DS2 & 96 & 4 T1 & 6.312 \\
+T3 & DS3 & 672 & 7 T2 & 44.736 \\
+T4 & DS4 & 4032 & 6 T3 & 274.176 \\
+\end{tabular}}{%
+\lead{Why the rates are not exact multiples}
+\begin{itemize}
+  \item Each level adds framing $+$ stuffing bits:
+  \begin{itemize}
+    \item T2: $6.312 - 4(1.544) = 0.136$ Mbps.
+    \item T3: $44.736 - 7(6.312) = 0.552$ Mbps.
+    \item T4: $274.176 - 6(44.736) = 5.760$ Mbps.
+  \end{itemize}
+  \item Used in USA, Canada, Japan.
+\end{itemize}}
+
+\Q{European E1 (30-channel PCM) system: frame structure, hierarchy, data rates; T1 Vs E1}{\m{6}\m{7}\m{8}\m{2+6}\m{4+4}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{\bo{79 Ch}}, 76 Ash, \bo{75 Ch}, \bo{73 Ch}, 70 Asa, 65 Ba}}
+
+\sbsr{0.5}{%
+\lead{Frame}
+\begin{itemize}
+  \item 32 time slots (TS0--TS31) $\times$ 8 bits $= $ \mk{256 bits} per 125 $\mu$s.
+  \item Rate $= 256 \times 8000 = $ \mk{2.048 Mbps}; bit time 488 ns.
+  \item \textbf{TS0}: frame alignment word (alternate frames) and alarms.
+  \item \textbf{TS16}: signalling (CAS) or common channel signalling.
+  \item TS1--15, TS17--31: \textbf{30 speech channels}.
+  \item \textbf{Multiframe} = 16 frames (2 ms): TS16 of frame 0 = multiframe alignment; frames 1--15 carry 4-bit signalling for 2 channels each.
+\end{itemize}
+\lead{E hierarchy}
+\par\small
+\begin{tabular}{@{}llll@{}}
+\hrow \thead{Level} & \thead{Channels} & \thead{Made of} & \thead{Rate (Mbps)} \\
+E1 & 30 & 30 + 2 TS & 2.048 \\
+E2 & 120 & 4 E1 & 8.448 \\
+E3 & 480 & 4 E2 & 34.368 \\
+E4 & 1920 & 4 E3 & 139.264 \\
+\end{tabular}}{%
+\figT{ch3_e1_frame}
+{\color{sub}\footnotesize (a) 30-channel PCM frame, TS0 alignment, TS16 signalling; (b) multiframe of 16 frames (Gnanasivam Fig 7.6).}
+\lead{T1 Vs E1}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.7cm}XX@{}}
+\hrow \thead{Point} & \thead{T1 (N. America)} & \thead{E1 (Europe, ITU)} \\
+Channels & 24 & 30 + 2 (TS0, TS16) \\
+Frame & 193 bits & 256 bits \\
+Rate & 1.544 Mbps & 2.048 Mbps \\
+Framing & 1 F bit per frame & TS0 word \\
+Signalling & robbed bit 8, every 6th frame & separate TS16 \\
+Multiframe & 12 (SF) or 24 (ESF) & 16 frames \\
+Companding & $\mu$-law & A-law \\
+Levels & $\times$4, $\times$7, $\times$6 & $\times$4 each \\
+Used in & USA, Canada, Japan & Europe, Asia, Nepal \\
+\end{tabularx}}

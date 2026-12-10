@@ -72,3 +72,7 @@ AI/ExamNotes/src/figs/_searchfig/
 AI/ExamNotes/src/figs/_ch2fig/
 AI/ExamNotes/src/figs/_ch6fig/
 Data Mining/ExamNotes/src/figs/_ch*fig/
+
+# Telecom lecture notes and books copied from the Mega Drive (build input only)
+Telecom/Notes/
+Telecom/ocr/notes_text/

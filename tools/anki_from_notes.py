@@ -447,6 +447,15 @@ class Conv(object):
             return '<span class="chip">syllabus, no PYQ yet</span>', i, None
         if name == "added":
             return '<span class="chip gd">verified/added</span>', i, None
+        if name == "bo":
+            # \bo{75 Ch, 76 Ch}: bold year codes (Regular exams), comma list
+            (a,), i = grab_args(s, i, 1)
+            return ", ".join("<b>%s</b>" % self.conv(p.strip())
+                             for p in a.split(",")), i, None
+        if name == "ans":
+            (a,), i = grab_args(s, i, 1)
+            return ('<div class="lead">Final answer</div><div>%s</div>'
+                    % self.conv(a)), i, None
         if name == "pill":
             (_, _, c), i = grab_args(s, i, 3)
             return '<span class="chip">%s</span>' % self.conv(c), i, None

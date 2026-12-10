@@ -1,0 +1,502 @@
+\section*{6. Telephone Traffic: Numerical Problems \& Solutions}
+
+{\color{sub}\footnotesize 20 numericals from 19 papers, grouped into 6 methods. Every answer is recomputed independently by \code{verify\_ch6.py}. Theory behind each method is in \emph{Ch6 - Telephone Traffic}.}
+
+
+\T{Read this first: the six formulas everything here is built on}
+
+\sbs{%
+\begin{enumerate}
+  \item \textbf{Traffic} $A = C\,h = \dfrac{n\,h}{T}$ erlangs.
+  \begin{itemize}
+    \item $n$ calls in period $T$, mean holding time $h$, same time unit for $h$ and $T$.
+    \item Per server: $A/N$ = fraction of the hour each server is busy.
+  \end{itemize}
+  \item \textbf{Loss}: offered $A$, carried $A_0$, lost $A - A_0$.
+  \[ \text{GoS} = \frac{A-A_0}{A} = \frac{\text{calls lost}}{\text{calls offered}} \]
+  \item \textbf{Congestion time} $= \text{GoS} \times T$.
+  \begin{itemize}
+    \item Infinite sources $\rightarrow$ call congestion = time congestion.
+  \end{itemize}
+\end{enumerate}}{%
+\begin{enumerate}[resume]
+  \item \textbf{Poisson arrivals}: $P_k(t) = \dfrac{(\lambda t)^k}{k!}e^{-\lambda t}$.
+  \item \textbf{Exponential holding}: $P(T > t) = e^{-t/h}$, memoryless.
+  \item \textbf{Single-server queue (M/M/1)}, $A<1$:
+  \begin{itemize}
+    \item $P(\text{delay}>0) = A$.
+    \item Mean delay, all calls $t_q = \dfrac{A\,h}{1-A}$.
+    \item Mean delay, delayed calls $t_q' = \dfrac{h}{1-A}$.
+    \item $N$ servers: Erlang C, $E_{2,N} = \dfrac{N E_{1,N}}{N - A(1-E_{1,N})}$, $t_q = E_{2,N}\dfrac{h}{N-A}$.
+  \end{itemize}
+\end{enumerate}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 1: calls put through by a group of servers}
+
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{79 Ch}}, \bo{71 Ch}, 71 Shr, 70 Asa} \gap$\cdot$\gap Occupancy of one server $= A/N$ E $=$ minutes busy per hour $/60$. Calls $=$ busy time $/$ holding time.}
+
+\T{Problem 6.1 \gap 20 servers, 10 E, 3 minutes}
+
+\begin{asked}{2079 Chaitra (EX 756) \textperiodcentered{} Q7 \textperiodcentered{} [3+5]}
+What are the formulas uses in telecommunication traffic engineering decision tree? A group of 20 servers carry a traffic of 10 erlangs. If the average duration of a call is three minutes, calculate the number of calls put through by a single server and the group as a whole in a one-hour period.
+\end{asked}
+{\color{sub}\footnotesize The [3] theory part (decision tree) is in Ch6, 6.2.}
+
+\lead{Given}
+\begin{itemize}
+  \item $N = 20$ servers, $A = 10$ E, $h = 3$ min, $T = 60$ min.
+\end{itemize}
+\lead{Formula}
+\begin{itemize}
+  \item Traffic per server $= A/N$. Busy time per server $= (A/N)\times T$. Calls $=$ busy time $/ h$.
+  \item Group: $n = A\,T/h$ (from $A = n h / T$).
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item Traffic per server $= 10/20 = 0.5$ E $\rightarrow$ each server busy $0.5 \times 60 = 30$ min in the hour.
+  \item Calls by one server $= 30/3 = 10$ calls.
+  \item Calls by the group $= 10 \times 60/3 = 200$ calls (check: $20 \times 10 = 200$).
+\end{enumerate}
+\ans{Single server: 10 calls per hour. Group: 200 calls per hour.}
+
+\T{Problem 6.2 \gap 30 servers, 15 E, 3 minutes}
+
+\begin{asked}{2071 Shrawan \textperiodcentered{} Q6 \textperiodcentered{} [5]}
+A group of 30 servers carry traffic of 15E. If the average duration of a call is 3 minute, determine the number of calls put through by a single server and group as a whole in 1 hour.
+\end{asked}
+\begin{asked}{2070 Ashad \textperiodcentered{} Q8 \textperiodcentered{} [5]}
+A group of 30 servers carry traffic of 15E. If the average duration of a call is 3 minutes, determine the number of calls put through by a single server and group as a whole in 1 hour.
+\end{asked}
+
+\lead{Given}
+\begin{itemize}
+  \item $N = 30$, $A = 15$ E, $h = 3$ min, $T = 60$ min.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item Traffic per server $= 15/30 = 0.5$ E $\rightarrow$ busy 30 min per hour.
+  \item Calls by one server $= 30/3 = 10$.
+  \item Calls by the group $= A\,T/h = 15 \times 60/3 = 300$ (check: $30 \times 10$).
+\end{enumerate}
+\ans{Single server: 10 calls. Group: 300 calls in 1 hour.}
+
+\T{Problem 6.3 \gap 25 servers, 5 E, 4 minutes}
+
+\begin{asked}{2071 Chaitra \textperiodcentered{} Q6 \textperiodcentered{} [10]}
+A group of 25 servers carry traffic of 5E. If the average duration of a call is 4 minutes, determine the number of calls put through by a single server and group as a whole in 1 hour.
+\end{asked}
+
+\lead{Given}
+\begin{itemize}
+  \item $N = 25$, $A = 5$ E, $h = 4$ min, $T = 60$ min.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item Traffic per server $= 5/25 = 0.2$ E $\rightarrow$ busy $0.2 \times 60 = 12$ min per hour.
+  \item Calls by one server $= 12/4 = 3$.
+  \item Calls by the group $= 5 \times 60/4 = 75$ (check: $25 \times 3$).
+\end{enumerate}
+\ans{Single server: 3 calls. Group: 75 calls in 1 hour.}
+
+\T{Problem 6.4 \gap Load offered by 40 subscribers}
+
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{79 Bh}}}
+\begin{asked}{2079 Bhadra \textperiodcentered{} Q7 \textperiodcentered{} [4+4]}
+Describe the blocking formulas uses in infinites source. Over a 20-minute observation interval, 40 subscribers initiate calls. Total duration of the calls is 4800 seconds. Calculate the load offered to the network by the subscribers and the average subscriber traffic.
+\end{asked}
+{\color{sub}\footnotesize ``uses in infinites source'' as printed. Theory part: Ch6, 6.2 (Erlang B, Poisson, EEB, Erlang C).}
+
+\lead{Given}
+\begin{itemize}
+  \item 40 calls in $T = 20$ min, total call time $= 4800$ s $= 80$ min.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item Arrival rate $C = 40/20 = 2$ calls/min.
+  \item Mean holding time $h = 80/40 = 2$ min/call.
+  \item Offered load $A = C\,h = 2 \times 2 = 4$ E. (Same as total busy time / observation time $= 80/20$.)
+  \item Average traffic per subscriber $= 4/40 = 0.1$ E.
+\end{enumerate}
+\ans{Offered load $= 4$ E. Average subscriber traffic $= 0.1$ E.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 2: busy-hour loss: offered, carried, lost traffic, GoS, congestion}
+
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{\bo{80 Ch}}, 81 Ba, 80 Ba, \bo{78 Bh}, 74 Ash, \bo{73 Ch}} \gap$\cdot$\gap Always the same five lines. Lost calls carry no traffic, so carried traffic uses (offered $-$ lost) calls.}
+
+\sbs{%
+\lead{The five lines}
+\begin{enumerate}
+  \item Offered $A = n\,h/T$.
+  \item Carried $A_0 = (n - n_{\text{lost}})\,h/T$.
+  \item Lost $= A - A_0 = n_{\text{lost}}\,h/T$.
+\end{enumerate}}{%
+\begin{enumerate}[resume]
+  \item $\text{GoS} = n_{\text{lost}}/n = (A-A_0)/A$.
+  \item Congestion time $= \text{GoS} \times 3600$ s.
+\end{enumerate}
+{\color{sub}\footnotesize Gnanasivam (Ex.\ 8.3) divides lost traffic by \emph{carried} traffic and gets 0.0101 for 1400/14: use lost/offered, which is the definition the papers ask for.}}
+
+\T{Problem 6.5 \gap 1200 offered, 6 lost, 3 minutes}
+
+\begin{asked}{2073 Chaitra \textperiodcentered{} Q6 \textperiodcentered{} [2+2+2+1+1]}
+During the busy hour, 1200 calls were offered to a group of trunks and 6 calls were lost. The average call duration was 3 minutes. Find.
+\begin{enumerate}[label=\alph*), leftmargin=1.6em]
+  \item The traffic offered
+  \item The traffic carried
+  \item The traffic lost
+  \item The GoS
+  \item The total duration of \% congestion
+\end{enumerate}
+\end{asked}
+{\color{sub}\footnotesize Part (e) reads ``of \% congestion'' on the paper: it means the period of congestion.}
+
+\lead{Given}
+\begin{itemize}
+  \item $n = 1200$, $n_{\text{lost}} = 6$, $h = 3$ min, $T = 60$ min.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}[label=\alph*)]
+  \item $A = 1200 \times 3/60 = 60$ E.
+  \item $A_0 = (1200-6) \times 3/60 = 1194 \times 0.05 = 59.7$ E.
+  \item Lost $= 6 \times 3/60 = 0.3$ E (check $60 - 59.7$).
+  \item $\text{GoS} = 6/1200 = 0.005$.
+  \item Congestion $= 0.005 \times 3600 = 18$ s.
+\end{enumerate}
+\ans{60 E, 59.7 E, 0.3 E, GoS 0.005, 18 seconds of congestion.}
+
+\T{Problem 6.6 \gap 800 offered, 50 lost, 3 minutes}
+
+\begin{asked}{2074 Ashwin \textperiodcentered{} Q6 \textperiodcentered{} [2+6]}
+Define blockage, lost calls and grade of service in telephone traffic engineering. During a busy hour 800 calls were offered to a group of trunks and 50 calls were lost. If the average call duration was 3 minutes, find the traffic offered, carried traffic, lost traffic, GoS and duration of congestion.
+\end{asked}
+{\color{sub}\footnotesize Definitions [2]: Ch6, 6.2.}
+
+\lead{Step-by-step}
+\begin{enumerate}
+  \item $A = 800 \times 3/60 = 40$ E.
+  \item $A_0 = 750 \times 3/60 = 37.5$ E.
+  \item Lost $= 50 \times 3/60 = 2.5$ E.
+  \item $\text{GoS} = 50/800 = 0.0625$.
+  \item Congestion $= 0.0625 \times 3600 = 225$ s $= 3$ min 45 s.
+\end{enumerate}
+\ans{40 E offered, 37.5 E carried, 2.5 E lost, GoS 0.0625, congestion 225 s.}
+
+\T{Problem 6.7 \gap 600 offered, 40 lost, 120 seconds}
+
+\begin{asked}{2080 Chaitra (EX 756) \textperiodcentered{} Q6 \textperiodcentered{} [2+6]}
+Define lost calls and grade of service in telephone traffic engineering. During a busy hour, 600 calls were offered to a group of trunks and 40 calls were lost. If the average call duration was 120 seconds, find the traffic offered, carried traffic, lost traffic, GoS and duration of congestion.
+\end{asked}
+
+\lead{Step-by-step} {\color{sub}\footnotesize ($h = 120$ s $= 2$ min)}
+\begin{enumerate}
+  \item $A = 600 \times 2/60 = 20$ E.
+  \item $A_0 = 560 \times 2/60 = 18.667$ E.
+  \item Lost $= 40 \times 2/60 = 1.333$ E.
+  \item $\text{GoS} = 40/600 = 0.0667$.
+  \item Congestion $= 0.0667 \times 3600 = 240$ s $= 4$ min.
+\end{enumerate}
+\ans{20 E, 18.667 E, 1.333 E, GoS 0.0667, congestion 240 s.}
+
+\T{Problem 6.8 \gap 600 offered, 40 lost, 2.5 minutes}
+
+\begin{asked}{2078 Bhadra \textperiodcentered{} Q7 \textperiodcentered{} [2+6]}
+How do you define to differentiate between Grade of Service (GOS) and Blocking Probability (PB)? During a busy hour 600 calls were offered to a group of trunks and 40 calls were lost. If the average call duration was 2.5 minutes, find the offered traffic, carried traffic, lost traffic, Grade of Service and total duration of congestion.
+\end{asked}
+{\color{sub}\footnotesize GoS vs $P_B$ [2]: Ch6, 6.2.}
+
+\lead{Step-by-step}
+\begin{enumerate}
+  \item $A = 600 \times 2.5/60 = 25$ E.
+  \item $A_0 = 560 \times 2.5/60 = 23.333$ E.
+  \item Lost $= 40 \times 2.5/60 = 1.667$ E.
+  \item $\text{GoS} = 40/600 = 0.0667$.
+  \item Congestion $= 0.0667 \times 3600 = 240$ s.
+\end{enumerate}
+\ans{25 E, 23.333 E, 1.667 E, GoS 0.0667, congestion 240 s.}
+
+\T{Problem 6.9 \gap 1400 offered, 14 lost, 3 minutes}
+
+\begin{asked}{2081 Baishakh \textperiodcentered{} Q7 \textperiodcentered{} [2+2+2+2]}
+Define Grade of Service (GOS) and Busy hour. During a busy hour, 1400 calls were offered to a group of trunks and 14 calls were lost. The average call duration has 3 minutes. Find (i) Traffic offered (ii) GOS (iii) Traffic carried.
+\end{asked}
+{\color{sub}\footnotesize ``has 3 minutes'' as printed. GoS and busy hour [2]: Ch6, 6.1 and 6.2.}
+
+\lead{Step-by-step}
+\begin{enumerate}[label=(\roman*)]
+  \item $A = 1400 \times 3/60 = 70$ E.
+  \item $\text{GoS} = 14/1400 = 0.01$.
+  \item $A_0 = 1386 \times 3/60 = 69.3$ E. (Lost $= 0.7$ E, congestion $= 0.01\times3600 = 36$ s, not asked.)
+\end{enumerate}
+\ans{Offered 70 E, GoS 0.01, carried 69.3 E.}
+
+\T{Problem 6.10 \gap 1000 offered, 5 lost, 4 minutes}
+
+\begin{asked}{2080 Baishakh \textperiodcentered{} Q7 \textperiodcentered{} [8]}
+During the busy hour, 1000 calls were offered to a group of trunks and 5 calls were lost. The average call duration was 4 minutes. Find:
+\begin{enumerate}[label=\alph*), leftmargin=1.6em]
+  \item The traffic offered
+  \item The traffic carried
+  \item The traffic lost
+  \item The grade of service
+  \item The total duration of the period of congestion
+\end{enumerate}
+\end{asked}
+
+\lead{Step-by-step}
+\begin{enumerate}[label=\alph*)]
+  \item $A = 1000 \times 4/60 = 66.667$ E.
+  \item $A_0 = 995 \times 4/60 = 66.333$ E.
+  \item Lost $= 5 \times 4/60 = 0.333$ E.
+  \item $\text{GoS} = 5/1000 = 0.005$.
+  \item Congestion $= 0.005 \times 3600 = 18$ s.
+\end{enumerate}
+\ans{66.667 E, 66.333 E, 0.333 E, GoS 0.005, 18 seconds.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 3: all trunks busy for $t$ seconds, $k$ calls lost}
+
+{\color{sub}\footnotesize \tP{3} \gap \yr{\texttt{\bo{82 Ch}}, \bo{75 Ch}, 75 Ash} \gap$\cdot$\gap Work backwards: time congestion $\rightarrow$ GoS $\rightarrow$ calls offered $\rightarrow$ holding time.}
+
+\sbs{%
+\lead{Chain of reasoning}
+\begin{enumerate}
+  \item Time congestion $B = t_{\text{busy}}/3600$.
+  \item Infinite sources: call congestion $=$ time congestion, so $B = n_{\text{lost}}/n$.
+  \item $n = n_{\text{lost}}/B$. Carried calls $= n - n_{\text{lost}}$.
+\end{enumerate}}{%
+\begin{enumerate}[resume]
+  \item From $A = n\,h/T$: $h = A\,T/n$.
+  \item Calls offered in one holding time $= n\,h/T = A$: the ``show that'' part is the definition of the erlang.
+\end{enumerate}}
+
+\T{Problem 6.11 \gap 30 E offered, all trunks busy 12 s, 2 calls lost}
+
+\begin{asked}{2082 Chaitra (EX 756) \textperiodcentered{} Q7 \textperiodcentered{} [3+3+2]}
+During the busy hour, on an average, 30E is offered to a group of trunks and on average the total period during which all trunks are busy is 12 seconds and two calls are lost.
+\begin{enumerate}[label=\alph*), leftmargin=1.6em]
+  \item Find the average number of calls carried by the group. [3]
+  \item Find the average call duration. [3]
+  \item Show that the average number of calls offered to the group during a period equal to the average call duration is 30. [2]
+\end{enumerate}
+\end{asked}
+{\color{sub}\footnotesize Same question, ``12 sec'', in 2075 Ashwin Q6 [3+3+2].}
+
+\lead{Given}
+\begin{itemize}
+  \item $A = 30$ E, all trunks busy 12 s in the busy hour, 2 calls lost.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}[label=\alph*)]
+  \item Time congestion $B = 12/3600 = 1/300$. Calls offered $n = 2 \div (1/300) = 600$. Calls carried $= 600 - 2 = 598$.
+  \item $h = A\,T/n = 30 \times 3600/600 = 180$ s $= 3$ min.
+  \item Calls offered per second $= 600/3600$. In one mean holding time: $\dfrac{600}{3600} \times 180 = 30$ $= A$. Shown.
+\end{enumerate}
+\ans{598 calls carried. Mean call duration 3 minutes. 30 calls offered per holding time.}
+
+\T{Problem 6.12 \gap 40 E offered, all trunks busy 20 s, 4 calls lost}
+
+\begin{asked}{2075 Chaitra \textperiodcentered{} Q5 \textperiodcentered{} [3+3+2]}
+During the busy hour, on an average, 40E is offered to a group of trunks and on average the total period during which all trunks are busy is 20s and four calls are lost.
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item Find the average number of calls carried by the group
+  \item Find the average call duration
+  \item Show that the average number of calls offered to the group during a period equal to the average call duration is 40.
+\end{enumerate}
+\end{asked}
+
+\lead{Step-by-step}
+\begin{enumerate}[label=(\roman*)]
+  \item $B = 20/3600 = 1/180$. $n = 4 \times 180 = 720$ offered. Carried $= 720 - 4 = 716$ calls.
+  \item $h = 40 \times 3600/720 = 200$ s $= 3$ min 20 s.
+  \item $\dfrac{720}{3600} \times 200 = 40$ $= A$. Shown.
+\end{enumerate}
+\ans{716 calls carried. Mean call duration 200 s. 40 calls offered per holding time.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 4: Poisson arrivals and memoryless holding times}
+
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{76 Ch}, \bo{74 Ch}}}
+
+\T{Problem 6.13 \gap One call every 5 seconds, window of 10 seconds}
+
+\begin{asked}{2074 Chaitra \textperiodcentered{} Q9 \textperiodcentered{} [8]}
+On average, one call arrives every 5 seconds. During a period of 10 seconds, what is the probability that:
+\begin{enumerate}[label=\roman*), leftmargin=1.6em]
+  \item No call arrives?
+  \item One call arrives?
+  \item Two calls arrive?
+  \item More than two calls arrive?
+\end{enumerate}
+\end{asked}
+
+\lead{Given}
+\begin{itemize}
+  \item $\lambda = 1/5$ calls/s, $t = 10$ s $\rightarrow$ $\lambda t = 2$.
+\end{itemize}
+\lead{Formula}
+\[ P_k = \frac{(\lambda t)^k}{k!} e^{-\lambda t} = \frac{2^k}{k!}e^{-2}, \qquad e^{-2} = 0.1353 \]
+\lead{Step-by-step}
+\begin{enumerate}[label=\roman*)]
+  \item $P_0 = e^{-2} = 0.1353$.
+  \item $P_1 = 2\,e^{-2} = 0.2707$.
+  \item $P_2 = \dfrac{4}{2}e^{-2} = 0.2707$.
+  \item $P(>2) = 1 - (P_0 + P_1 + P_2) = 1 - 0.6767 = 0.3233$.
+\end{enumerate}
+\ans{0.1353, 0.2707, 0.2707, 0.3233.}
+{\color{sub}\footnotesize Flood prints 0.135, 0.270, 0.270 and 0.325 (sum of rounded values). Exact: 0.3233.}
+
+\T{Problem 6.14 \gap Call already lasted 4 minutes, mean 2 minutes}
+
+\begin{asked}{2076 Chaitra \textperiodcentered{} Q7 \textperiodcentered{} [2+2+2+2]}
+Define Traffic Intensity and Grade of Service (GOS). In a telephone system, the average call duration is 2 minutes. A call has already lasted 4 minutes. What is the probability that:
+\begin{enumerate}[label=\alph*), leftmargin=1.6em]
+  \item The call will last at least another 4 minutes?
+  \item The call will end within the next 4 minutes?
+\end{enumerate}
+\end{asked}
+{\color{sub}\footnotesize Definitions [2+2]: Ch6, 6.1 and 6.2.}
+
+\lead{Key idea}
+\begin{itemize}
+  \item Negative-exponential holding times are \textbf{memoryless}: the 4 minutes already elapsed do not change anything.
+  \item So the remaining duration has the same distribution as a fresh call: $P(T > t) = e^{-t/h}$, $h = 2$ min.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}[label=\alph*)]
+  \item $P(\text{lasts} \ge 4 \text{ more}) = e^{-4/2} = e^{-2} = 0.1353$.
+  \item $P(\text{ends within } 4) = 1 - e^{-2} = 0.8647$.
+\end{enumerate}
+\ans{(a) 0.1353 \quad (b) 0.8647}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 5: traffic carried by the first $k$ circuits}
+
+{\color{sub}\footnotesize \tP{1} \gap \yr{\texttt{82 Shr}}}
+
+\T{Problem 6.15 \gap First five circuits of a trunk group, Poisson input}
+
+\begin{asked}{2082 Shrawan (EX 756) \textperiodcentered{} Q5 \textperiodcentered{} [4+4]}
+Assume that a trunk group has enough channels to immediately carry all of the traffic offered to it by a Poisson process with an arrival rate of two call per minute. The average holding time is 2 min.
+\begin{enumerate}[label=\alph*), leftmargin=1.6em]
+  \item What percentage of the total traffic is carried by the first five circuits?
+  \item How much traffic is carried by all the remaining circuits?
+\end{enumerate}
+\end{asked}
+{\color{sub}\footnotesize Bellamy Example 12.4 with the arrival rate doubled. Assumed, as in Bellamy: traffic is always packed into the lowest-numbered circuits.}
+
+\lead{Given}
+\begin{itemize}
+  \item $\lambda = 2$ calls/min, $h = 2$ min $\rightarrow$ $A = \lambda h = 4$ E.
+  \item Enough circuits for every call $\rightarrow$ number busy, $k$, is Poisson: $P_k = \dfrac{4^k}{k!}e^{-4}$.
+\end{itemize}
+\lead{Method}
+\begin{itemize}
+  \item With $k$ calls up, circuits 1 to $\min(k,5)$ are busy. Traffic on the first five $= E[\min(k,5)]$:
+  \[ A_5 = \sum_{k=1}^{5} k\,P_k + 5\,P(k>5) \]
+\end{itemize}
+\lead{Step-by-step} {\color{sub}\footnotesize ($e^{-4} = 0.018316$)}
+\par
+\begin{tabularx}{\linewidth}{@{}lXXXXXX@{}}
+\hrow $k$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+$P_k$ & 0.0183 & 0.0733 & 0.1465 & 0.1954 & 0.1954 & 0.1563 \\
+$k P_k$ & 0 & 0.0733 & 0.2931 & 0.5861 & 0.7815 & 0.7815 \\
+\end{tabularx}
+\par
+\begin{enumerate}
+  \item $\sum_{k=1}^{5} k P_k = 2.5153$ E.
+  \item $P(k \le 5) = 0.7851$ $\rightarrow$ $P(k>5) = 0.2149$. All five busy then: $5 \times 0.2149 = 1.0744$ E.
+  \item $A_5 = 2.5153 + 1.0744 = 3.590$ E $\rightarrow$ $3.590/4 = 89.74\,\%$.
+  \item Remaining circuits carry $4 - 3.590 = 0.410$ E ($10.26\,\%$).
+\end{enumerate}
+\ans{(a) First five circuits carry 3.590 E $= 89.7\,\%$ of the traffic. (b) All remaining circuits carry 0.410 E.}
+{\color{sub}\footnotesize Bellamy's printed solution keeps only the first sum ($k \le 5$) and drops the $5\,P(k>5)$ term, which undercounts: for its own $A = 2$ it prints 1.89 E where $E[\min(k,5)] = 1.978$ E. Here that shortcut would give 2.515 E $= 62.9\,\%$. Write the full expression and say why.}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\Needspace{22\baselineskip}\T{Method 6: single-server delay system}
+
+{\color{sub}\footnotesize \tP{3} \gap \yr{\texttt{\bo{79 Ch}}, \bo{70 Ch}, 76 Ash} \gap$\cdot$\gap Check $A < 1$ first: at $A \ge 1$ an M/M/1 queue has no steady state.}
+
+\T{Problem 6.16 \gap Device must start within 10 ms on average}
+
+\begin{asked}{2076 Ashwin \textperiodcentered{} Q6(a) \textperiodcentered{} [2+4]}
+A device in a telephone exchange is required to commence operation within an average period of 10 milliseconds after receiving a calling signal. (i) If the device is held, on average for 50 milliseconds per call, how many calls can it handle per hour? (ii) If the device is required to handle 18,000 calls per hour, what is the maximum permissible average holding time?
+\end{asked}
+{\color{sub}\footnotesize Q6(b) [7], Erlang's delay model: Ch6, 6.3.}
+
+\lead{Given}
+\begin{itemize}
+  \item One device $=$ single server, calls queue for it. Mean delay (all calls) $T_w = 10$ ms.
+  \item Flood's single-server result: $T_w = \dfrac{A\,h}{1-A}$, with $A = C\,h$.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}[label=(\roman*)]
+  \item $h = 50$ ms. Solve $T_w = A h/(1-A)$ for $A$:
+  \[ A = \frac{T_w}{h + T_w} = \frac{10}{50+10} = \frac{1}{6} = 0.1667 \text{ E} \]
+  Calls per second $C = A/h = 0.1667/0.050 = 3.333$ $\rightarrow$ per hour $3.333 \times 3600 = 12\,000$ calls.
+  \item $C = 18\,000/3600 = 5$ calls/s, so $A = 5h$. Then
+  \[ 0.010 = \frac{5h \cdot h}{1 - 5h} \;\Rightarrow\; 5h^2 + 0.05h - 0.01 = 0 \]
+  \[ h = \frac{-0.05 + \sqrt{0.0025 + 0.2}}{10} = \frac{-0.05 + 0.45}{10} = 0.040 \text{ s} \]
+  Check: $A = 0.2$, $T_w = 0.2 \times 40/0.8 = 10$ ms.
+\end{enumerate}
+\ans{(i) 12\,000 calls per hour. (ii) Maximum average holding time 40 ms.}
+
+\T{Problem 6.17 \gap PCO, 150 users a day, 1.5 minutes}
+
+\begin{asked}{2079 Chaitra (EX 756) \textperiodcentered{} Q6 \textperiodcentered{} [3+5]}
+Explain Kendall's notation? A PCO is installed in the busy part of the town. 150 persons use the booth every day. The average holding time for the call is 1.5 minutes. There is a suggestion from the public that the waiting period is very long and they need another PCO in the same locality. Analyze using M/M/1 queue.
+\end{asked}
+{\color{sub}\footnotesize Kendall's notation [3]: Ch6, 6.3. This is Viswanathan Example 8.10.}
+
+\lead{Given}
+\begin{itemize}
+  \item 150 arrivals spread over 24 h (the question gives no busy hour), $h = 1.5$ min, one server.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item $\lambda = 150/(24 \times 60) = 0.1042$ calls/min.
+  \item $A = \lambda h = 0.1042 \times 1.5 = 0.1563$ E $< 1$ $\rightarrow$ stable.
+  \item $P(\text{delay}>0) = A = 0.156$: only 15.6\,\% of users wait at all.
+  \item Mean wait, all users: $t_q = \dfrac{A\,h}{1-A} = \dfrac{0.1563 \times 1.5}{0.8437} = 0.278$ min $\approx 17$ s.
+  \item Mean wait of those who do wait: $t_q' = \dfrac{h}{1-A} = \dfrac{1.5}{0.8437} = 1.778$ min.
+\end{enumerate}
+\ans{$A = 0.156$ E, $P(\text{wait}) = 0.156$, mean wait 0.278 min (1.78 min for those delayed). No case for a second PCO on these figures.}
+{\color{sub}\footnotesize Caveat (Viswanathan): spreading 150 calls evenly over 24 h hides the busy hour, when the waiting really is long. The KEC slides print 0.0156, 0.0278 and 0.178: decimal slips, the values above are right.}
+
+\T{Problem 6.18 \gap PCO, 300 users a day, 5 minutes}
+
+\begin{asked}{2070 Chaitra \textperiodcentered{} Q6 \textperiodcentered{} [5]}
+A public call office (pco) is installed in a busy part of a town. 300 persons use the booth everyday. The average holding time for a call is 5 minutes. There is a suggestion from the public that another pco is required in the same locality as the waiting times are unduly long. Analysis the situation using M/M/1 queue and determine if the suggestion deserver serious consideration.
+\end{asked}
+{\color{sub}\footnotesize ``Analysis'', ``deserver'' as printed.}
+
+\lead{Given}
+\begin{itemize}
+  \item 300 arrivals per 24 h, $h = 5$ min. Same assumption as Problem 6.17.
+\end{itemize}
+\lead{Step-by-step}
+\begin{enumerate}
+  \item $\lambda = 300/1440 = 0.2083$ calls/min.
+  \item $A = 0.2083 \times 5 = 1.0417$ E.
+  \item M/M/1 needs $A < 1$. Here $A > 1$: calls arrive faster than one booth can serve them, even averaged over the whole day.
+  \item $\rightarrow$ queue grows without limit, $t_q = A h/(1-A)$ has no meaning (negative). Waiting times are indeed unbounded.
+  \item With a second PCO (M/M/2, $A/N = 0.52$):
+  \begin{itemize}
+    \item $E_{1,2}(1.0417) = 0.2099$, so $E_{2,2} = \dfrac{2 \times 0.2099}{2 - 1.0417(1 - 0.2099)} = 0.357$.
+    \item Mean wait, all users $= 0.357 \times \dfrac{5}{2 - 1.0417} = 1.861$ min. Delayed users $= 5.217$ min.
+  \end{itemize}
+\end{enumerate}
+\ans{$A = 1.04$ E $> 1$: one PCO is overloaded and the queue is unstable. The suggestion deserves serious consideration: two PCOs give $P(\text{wait}) = 0.357$ and a mean wait of 1.86 min.}

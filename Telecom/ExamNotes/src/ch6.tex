@@ -1,0 +1,646 @@
+\section{Telephone Traffic}
+
+{\color{sub}\footnotesize 9 hours $\cdot$ 16 marks in the syllabus $\cdot$ asked in 29 of 31 papers, about 10 marks a paper: the heaviest chapter in the course. Numericals are worked in full in the companion file \emph{Ch6 - Telephone Traffic - Numerical Problems \& Solutions}.}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Busy-hour loss numerical}: calls offered, calls lost, holding time $\rightarrow$ traffic offered, carried, lost, GoS, congestion time. Asked in 6 papers, usually [2+6] with a GoS definition in front.
+  \item \textbf{Queuing system + Kendall's notation}: 11 papers. Often paired with an M/M/1 PCO numerical.
+  \item \textbf{GoS vs blocking probability}: 9 papers, as a definition, a difference, or a short note.
+  \item \textbf{Numbering plan}, national + international, E.164 for Nepal: 11 papers.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Traffic $A = \lambda\, h$ (calls per unit time $\times$ holding time) in erlangs.
+  \item When $A$ exceeds what the servers can carry, overflow is either:
+  \begin{itemize}
+    \item \textbf{lost} $\rightarrow$ loss system $\rightarrow$ measure GoS, use Erlang B / Engset.
+    \item \textbf{queued} $\rightarrow$ delay system $\rightarrow$ measure delay, use Erlang C / M/M/1.
+  \end{itemize}
+  \item Every question in this chapter sits on one side of that split.
+\end{itemize}
+\lead{Pairs the examiner asks together}
+\begin{itemize}
+  \item GoS + busy hour, GoS + blocking probability, GoS + a loss numerical.
+  \item Kendall's notation + PCO (M/M/1) numerical.
+  \item Objectives of traffic engineering + Engset formula.
+  \item Infinite-source blocking formulas + a traffic-intensity numerical.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{6.1 Network traffic load and parameters}
+
+\Q{Role, importance and objectives of traffic engineering}{\m{3}\m{4}\m{9}\m{10}\m{12}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{\texttt{82 Shr}, \textit{\bo{69 Bh}}, \bo{80 Bh}, \bo{69 Ch}, \bo{68 Bh}, \bo{65 Ma}, 70 Asa} \gap$\cdot$\gap also asked: ``two methods of calculating traffic intensity'' \yr{\bo{69 Ch}}}
+
+\sbs{%
+\lead{What it is}
+\begin{itemize}
+  \item Traffic engineering = basis for analysis + design of a telecom network.
+  \item Telephone network shares common equipment among many subscribers:
+  \begin{itemize}
+    \item digit receivers, call processors (registers, markers).
+    \item interstage switching links, interoffice trunks.
+  \end{itemize}
+  \item Providing one path per subscriber = non-blocking but uneconomic.
+  \item Traffic engineering finds the \textbf{quantum of common equipment} for a given traffic pattern + volume + level of service.
+\end{itemize}
+\lead{Why it is needed}
+\begin{itemize}
+  \item Traffic is random: varies hour to hour, day to day, season to season.
+  \item Too little equipment $\rightarrow$ calls blocked or delayed $\rightarrow$ poor service.
+  \item Too much equipment $\rightarrow$ idle capital $\rightarrow$ high cost.
+  \item Gives the trade-off: cost vs grade of service.
+\end{itemize}}{%
+\lead{Objectives / major tasks}
+\begin{itemize}
+  \item Determine ability of a network to carry a given traffic at a given loss probability.
+  \item Determine number of trunks, switches, registers for a required GoS.
+  \item Dimension the network for the \textbf{busy hour}, not the average hour.
+  \item Ensure satisfactory working under moderate overload.
+  \item Plan routing: direct vs tandem vs alternate routes.
+  \item Measure traffic continuously $\rightarrow$ detect congestion, plan growth.
+  \item Minimise cost for the specified quality of service.
+\end{itemize}
+\lead{Two ways of expressing traffic intensity}
+\begin{itemize}
+  \item \textbf{By server occupancy}: $A = \dfrac{\text{time server is busy}}{\text{observation time}}$.
+  \begin{itemize}
+    \item Group of servers: sum of individual occupancies.
+  \end{itemize}
+  \item \textbf{By call-time product}: $A = C\, t_h$.
+  \begin{itemize}
+    \item $C$ = average call arrival rate, $t_h$ = average holding time.
+  \end{itemize}
+  \item Both give erlangs. Worked example: 10 servers each busy 30 min in 2 h $\rightarrow$ $0.25 \times 10 = 2.5$ E.
+\end{itemize}}
+
+\Q{Busy hour and traffic parameters (CCITT E.600)}{\m{2}\m{3}\m{4}}
+{\color{sub}\footnotesize \yr{\bo{73 Ch}, 81 Ba, 70 Asa}}
+
+\sbsr{0.52}{%
+\lead{Busy hour (BH) and its types, CCITT Rec.\ E.600}
+\begin{itemize}
+  \item \textbf{Busy hour}: continuous 1-hour period, lying wholly in the interval concerned, for which traffic volume or number of call attempts is greatest.
+  \item \textbf{Peak busy hour}: the busy hour of each day. Varies day to day.
+  \item \textbf{Time consistent busy hour}: the 1-hour period starting at the \textbf{same time each day} for which the average traffic volume or call attempts is greatest over the days considered.
+  \item Measurement guideline (E.600): measure in whole hours, half hours or quarter hours, busiest period per day, averaged over the days of study.
+  \item BH varies by exchange: location, subscriber mix, season, weekday, festivals.
+\end{itemize}
+\lead{Daily traffic pattern of a working day}
+\begin{itemize}
+  \item 0:00 to 6:00: little use, subscribers asleep.
+  \item 10:00 to 17:00: large business peak, dip at lunch (12:00 to 14:00).
+  \item 17:00 to 18:00: low, people travelling. Domestic peak near 18:00 onwards.
+\end{itemize}}{%
+\lead{Other parameters}
+\begin{itemize}
+  \item \textbf{Call completion ratio}: $\text{CCR} = \dfrac{\text{successful calls}}{\text{call attempts}}$.
+  \begin{itemize}
+    \item Calls fail on called line busy, no answer, blocking.
+    \item 0.75 excellent, 0.70 acceptable.
+  \end{itemize}
+  \item \textbf{BHCA}: busy hour call attempts. Sizes the call processor of an exchange.
+  \item \textbf{BHCR}: busy hour calling rate $= \dfrac{\text{BH successful calls}}{\text{no.\ of subscribers}}$.
+  \item \textbf{Day-to-busy-hour traffic ratio}: BH calling rate / average calling rate of the day. 6 to 7 rural, over 20 city.
+  \item Example: 2000 subscribers, BHCA = 10000, CCR = 60\,\% $\rightarrow$ 6000 successful calls $\rightarrow$ BHCR $= 6000/2000 = 3$.
+\end{itemize}}
+
+\Q{Traffic intensity and its units: erlang, CCS, CM, CS}{\m{2}\m{3+5}\m{4}\m{6}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{76 Ch}, 80 Ba, \bo{70 Ch}, \bo{69 Ch}}}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Traffic intensity $= \dfrac{\text{period for which server is occupied}}{\text{total period of observation}}$.
+  \item Dimensionless. Unit = \textbf{erlang (E)}, after A.\,K.\ Erlang (Copenhagen Telephone Co., 1908 onwards).
+  \item \textbf{1 E} = one server occupied for the whole observation period (usually 1 hour).
+  \item A single server can carry at most 1 E. A group of $N$ servers at most $N$ E.
+  \item Traffic in erlangs = average number of servers busy = average number of calls in progress.
+  \item Also: $A = \lambda h = \lambda/\mu$ = mean calls arriving during one mean holding time.
+\end{itemize}}{%
+\lead{Other units (call-time products)}
+\begin{itemize}
+  \item \textbf{CCS} (centum call second): 1 call for 100 s, or 100 calls for 1 s. Valid only in telephone circuits.
+  \item \textbf{CS} (call second): 1 call for 1 s.
+  \item \textbf{CM} (call minute): 1 call for 60 s, or 60 calls for 1 s.
+\end{itemize}
+\[ 1\ \text{E} = 36\ \text{CCS} = 3600\ \text{CS} = 60\ \text{CM} \]
+\lead{Worked example}
+\begin{itemize}
+  \item One subscriber makes calls of 3, 4 and 2 min in 1 hour.
+  \item $A = 9/60 = 0.15$ E $= 9$ CM $= 540$ CS $= 5.4$ CCS.
+\end{itemize}}
+
+\Q{Pure-chance traffic: Poisson arrivals and exponential holding times}{}
+{\color{sub}\footnotesize no theory question of its own: it is the model under every numerical (\bo{74 Ch} [8], \bo{76 Ch} [2+2], \texttt{82 Shr} [4+4]). Worked in the companion file.}
+
+\sbs{%
+\lead{Assumptions of the model (Erlang)}
+\begin{itemize}
+  \item \textbf{Pure-chance traffic}: call arrivals + terminations are independent random events.
+  \begin{itemize}
+    \item True of the total traffic from many independent users.
+  \end{itemize}
+  \item \textbf{Statistical equilibrium}: state probabilities do not change with time (busy hour is steady).
+  \item \textbf{Full availability}: any free outlet can serve any arriving call.
+\end{itemize}
+\lead{Poisson arrivals}
+\[ P_k(t) = \frac{(\lambda t)^k}{k!}\, e^{-\lambda t} \]
+\begin{itemize}
+  \item Probability of exactly $k$ arrivals in time $t$ at mean rate $\lambda$.
+  \item Implies infinite (very large) number of sources.
+  \item Inter-arrival times are negative-exponential.
+\end{itemize}}{%
+\lead{Negative-exponential holding times}
+\[ P(T > t) = e^{-t/h} \]
+\begin{itemize}
+  \item Probability a call lasts longer than $t$, mean holding time $h$.
+  \item \textbf{Memoryless}: time already elapsed does not matter. A call that has lasted 4 min is as likely to last another $t$ as a fresh call.
+  \item Many short calls, few long ones.
+\end{itemize}
+\lead{Calls in progress}
+\begin{itemize}
+  \item With Poisson arrivals and enough servers for every call, number of calls in progress is Poisson with mean $A$:
+  \[ P(k) = \frac{A^k}{k!} e^{-A} \]
+  \item True for any holding-time distribution.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{6.2 Loss system: grade of service and blocking probability}
+
+\Q{Grade of service and blocking probability: define, differentiate, use in design}{\m{2}\m{3}\m{4}\m{4+4}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, \bo{81 Bh}, 81 Ba, 80 Ba, \bo{78 Bh}, \bo{76 Ch}, \bo{74 Ch}, 74 Ash} \gap$\cdot$\gap often the [2] in front of a loss numerical}
+
+\sbsr{0.47}{%
+\lead{Loss system vs delay system}
+\begin{itemize}
+  \item Subscriber traffic sometimes exceeds network capacity. Overload handled two ways:
+  \item \textbf{Loss system}: overload rejected without service $\rightarrow$ calls lost.
+  \begin{itemize}
+    \item Performance: GoS, blocking probability.
+    \item Eg conventional circuit-switched telephone exchange.
+  \end{itemize}
+  \item \textbf{Delay system}: overload held in a queue until a server frees $\rightarrow$ calls delayed.
+  \begin{itemize}
+    \item Performance: probability of delay, mean delay.
+    \item Eg message switching, SPC call processor, operator desk.
+  \end{itemize}
+\end{itemize}
+\lead{Lost calls, blockage}
+\begin{itemize}
+  \item \textbf{Blockage / congestion}: all servers in a group busy $\rightarrow$ no further call can be accepted.
+  \item \textbf{Lost call}: a call attempt refused because it met congestion.
+\end{itemize}
+\figT{ch6_loss_system.png}
+{\color{sub}\footnotesize Lost-call system: $A$ erlangs offered to $N$ trunks. Flood, Fig.\ 4.5.}}{%
+\lead{Grade of service (GoS)}
+\[ \text{GoS} = \frac{\text{lost traffic}}{\text{offered traffic}} = \frac{A - A_0}{A} = \frac{\text{calls lost}}{\text{calls offered}} \]
+\begin{itemize}
+  \item $A$ = offered traffic $= \lambda h$, $A_0$ = carried traffic, $A - A_0$ = lost traffic.
+  \item Smaller GoS $\rightarrow$ better service. Typical target 0.002 (2 lost in 1000) for an end-to-end call, 0.01 for a trunk group.
+  \item Measure from the \textbf{subscriber's} point of view. Expresses \textbf{call congestion}.
+  \item Overall GoS of a connection $\approx$ sum of the component GoS (local, trunk, terminating).
+  \item Equals 0 if servers = subscribers.
+\end{itemize}
+\lead{Blocking probability ($P_B$)}
+\begin{itemize}
+  \item Probability that \textbf{all servers are busy} at a random instant.
+  \item Measure from the \textbf{network's} point of view. Expresses \textbf{time congestion}.
+  \item Found by observing busy servers, not by counting refused calls.
+\end{itemize}
+\lead{Difference that is asked}
+\begin{itemize}
+  \item Infinite sources: an arrival does not depend on how many are busy $\rightarrow$ call congestion = time congestion $\rightarrow$ GoS $= P_B$.
+  \item Finite sources: fewer arrivals when many are busy $\rightarrow$ GoS $< P_B$.
+  \item Extreme case: sources = servers $\rightarrow$ $P_B > 0$ but GoS $= 0$.
+\end{itemize}
+\lead{How they are used in design}
+\begin{itemize}
+  \item Fix the GoS target, measure busy-hour $A$ $\rightarrow$ Erlang B tables give the number of trunks $N$.
+  \item Evaluate an existing route: measured $A$, known $N$ $\rightarrow$ predicted GoS, compare with target.
+  \item Check overload: GoS of a large group degrades faster with overload than a small one.
+\end{itemize}}
+
+\Q{Blocking formulas for infinite sources: the traffic engineering decision tree}{\m{3}\m{4}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\texttt{\bo{79 Ch}}, \bo{79 Bh}, \bo{75 Ch}, 73 Shr, \bo{72 Ch}} \gap$\cdot$\gap 72 Ch asks the finite-source formulas: next question}
+
+\sbsr{0.5}{%
+\lead{Which formula: the decision tree}
+\figT{ch6_decision_tree.png}
+{\color{sub}\footnotesize Formula-use decision tree. Parkinson, \emph{Traffic Engineering Techniques in Telecommunications}, Fig.\ 3.}
+\begin{itemize}
+  \item Choice depends on three things:
+  \begin{itemize}
+    \item source population: infinite ($>100$, or sources:servers $> 8:1$) or finite.
+    \item holding-time distribution: constant or exponential.
+    \item what happens to a blocked call: cleared, retried, held, queued.
+  \end{itemize}
+\end{itemize}}{%
+\lead{Disposal of blocked calls}
+\begin{itemize}
+  \item \textbf{LCC}, lost calls cleared: blocked caller leaves, next attempt = new call. Overflowing first-choice trunk groups.
+  \item \textbf{LCR}, lost calls returned: blocked caller retries later.
+  \item \textbf{LCH}, lost calls held: source stays active whether served or not. Eg TASI speech clipping.
+  \item \textbf{LCW}, lost calls wait: queued $\rightarrow$ delay system.
+\end{itemize}
+\lead{Infinite-source formulas}
+\begin{itemize}
+  \item \textbf{Erlang B} (LCC), ITU-T recommended (E.520):
+  \[ B = E_{1,N}(A) = \frac{A^N/N!}{\sum_{k=0}^{N} A^k/k!} \]
+  \item Recurrence, easy by hand: $E_{1,0}=1$,
+  \[ E_{1,N} = \frac{A\,E_{1,N-1}}{N + A\,E_{1,N-1}} \]
+  \item Carried traffic $A_0 = A\,(1-B)$. Trunk occupancy $\rho = A_0/N$.
+  \item \textbf{Poisson / Molina} (LCH): $P(\ge N) = \sum_{k\ge N} \frac{A^k}{k!}e^{-A}$. Always larger than Erlang B $\rightarrow$ conservative.
+  \item \textbf{Extended Erlang B} (LCR): Erlang B iterated with retries.
+  \item \textbf{Erlang C} (LCW): probability of delay. See 6.3.
+\end{itemize}
+\lead{Example (Flood 4.7)}
+\begin{itemize}
+  \item 5 trunks, 2 E offered: $B = \dfrac{32/120}{1+2+2+\frac{4}{3}+\frac{2}{3}+\frac{4}{15}} = 0.037$.
+\end{itemize}}
+
+\Q{Pure loss system with finite sources: Engset and binomial models}{\m{4+4}\m{3+5}\m{2+6}\m{4+6}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\texttt{\bo{80 Ch}}, \texttt{82 Shr}, \bo{80 Bh}, \bo{72 Ch}, 72 Ka} \gap$\cdot$\gap 80 Ch also: ``infinite system and pure loss system''}
+
+\sbs{%
+\lead{Infinite system vs pure loss system}
+\begin{itemize}
+  \item \textbf{Infinite system}: servers $\ge$ possible calls $\rightarrow$ every call served at once, nothing lost. Calls in progress are Poisson ($M$ sources $\rightarrow$ binomial).
+  \item \textbf{Pure loss system}: $N$ servers $<$ demand, blocked calls cleared, no queue.
+  \begin{itemize}
+    \item Infinite sources $\rightarrow$ Erlang B.
+    \item Finite sources $M$ $\rightarrow$ Engset.
+  \end{itemize}
+\end{itemize}
+\lead{Why finite sources need a separate model}
+\begin{itemize}
+  \item Poisson assumes arrival rate independent of how many are busy.
+  \item With few sources, each busy source cannot call $\rightarrow$ arrival rate falls as load rises.
+  \item Use when sources are fewer than about 8 times the servers. Eg 5 buyers sharing lines in a PBX: no more than 5 lines are ever needed.
+\end{itemize}
+\lead{Binomial (Bernoulli) model}
+\begin{itemize}
+  \item $M$ sources, each busy with probability $a$ (traffic per source), $M \le N$ or LCH:
+  \[ P(k) = \binom{M}{k} a^k (1-a)^{M-k} \]
+  \item Blocking (LCH): $P_B = \sum_{k=N}^{M} \binom{M}{k} a^k (1-a)^{M-k}$.
+  \item No call is lost if $M \le N$. Gives slightly higher blocking than Engset.
+\end{itemize}}{%
+\lead{Engset model (finite sources, LCC)}
+\begin{itemize}
+  \item $M$ sources, $N$ servers, $M > N$. Calling rate per \textbf{idle} source $\lambda$, holding time $h$, $\alpha = \lambda h$.
+  \item Birth rate in state $k$: $(M-k)\lambda$. Death rate: $k/h$.
+  \item State probabilities (truncated binomial, Engset distribution):
+  \[ P(k) = \frac{\binom{M}{k}\alpha^k}{\sum_{i=0}^{N}\binom{M}{i}\alpha^i}, \quad 0 \le k \le N \]
+  \item \textbf{Time congestion} $= P(N)$.
+  \item \textbf{Call congestion} (GoS): only idle sources can arrive, so
+  \[ B = \frac{\binom{M-1}{N}\alpha^N}{\sum_{i=0}^{N}\binom{M-1}{i}\alpha^i} \]
+  \item = time congestion of the same system with $M-1$ sources.
+  \item Always $B <$ time congestion $<$ Erlang B for the same total traffic.
+  \item $M \rightarrow \infty$ with $M\alpha$ fixed $\rightarrow$ Engset becomes Erlang B.
+\end{itemize}
+\lead{Comparison (Parkinson, 5 lines, 2 E total)}
+\par
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\hrow \thead{Sources} & \thead{10} & \thead{20} & \thead{30} & \thead{40} \\
+Engset $P_B$ & .0175 & .0294 & .0335 & .0336 \\
+\end{tabularx}
+\par
+{\color{sub}\footnotesize Rises towards Erlang B (.0367) as sources grow.}}
+
+\Q{Extended Erlang B (short note)}{\m{4}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{81 Ch}}} \gap$\cdot$\gap also ``lost calls returned'' background}
+
+\sbs{%
+\lead{Idea}
+\begin{itemize}
+  \item Erlang B assumes blocked calls vanish. In practice a fraction \textbf{retries}.
+  \item Retries add to offered traffic: offered = demand traffic + retry traffic.
+  \item EEB (Jewitt + Shrago, 1970s) iterates Erlang B with a \textbf{recall factor} $R$ (fraction of blocked calls that retry).
+\end{itemize}
+\lead{Steps}
+\begin{enumerate}
+  \item Find $P_b = E_{1,N}(A)$.
+  \item Blocked traffic $B_e = A\,P_b$. Recall traffic $= R\,B_e$.
+  \item New offered load $= A_{\text{first}} + R\,B_e$.
+  \item Repeat until $P_b$ stops changing.
+\end{enumerate}}{%
+\lead{Example (Parkinson): 3 E, 6 trunks, $R=0.5$}
+\par
+\begin{tabularx}{\linewidth}{@{}rXrr@{}}
+\hrow \thead{Iter} & \thead{Offered} & \thead{$P_b$} & \thead{Recall E} \\
+1 & 3.0000 & .0522 & .0782 \\
+2 & 3.0782 & .0565 & .0870 \\
+3 & 3.0870 & .0570 & .0880 \\
+5 & 3.0882 & .0571 & .0882 \\
+\end{tabularx}
+\par
+\begin{itemize}
+  \item Converges in a few iterations. Blocking 5.7\,\% vs 5.2\,\% by plain Erlang B.
+  \item Difference small at good GoS ($<5$\,\%), large at high blocking.
+  \item Related LCR result: total arrival rate $\lambda' = \dfrac{\lambda}{1-B}$ when every blocked call returns.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{6.3 Delay system: queuing theory}
+
+\Q{Queuing system and its characteristics in Kendall's (Kendall-Lee) notation}{\m{2+6}\m{3+5}\m{4+4}\m{4}\m{8}\m{10}}
+{\color{sub}\footnotesize \tS{11} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{82 Shr}, \texttt{\bo{79 Ch}}, \bo{81 Bh}, \bo{80 Bh}, \bo{79 Bh}, \bo{76 Ch}, 76 Ash, 75 Ash, 73 Shr, \bo{65 Ma}} \gap$\cdot$\gap 81 Bh: ``principles of queuing theory, how it manages delay'' \gap 80 Bh: ``+Eg''}
+
+\sbsr{0.5}{%
+\lead{Queuing (delay) system}
+\begin{itemize}
+  \item All $N$ servers busy $\rightarrow$ new request placed in a \textbf{queue} until a server becomes free.
+  \item Calls delayed, not lost. Also called waiting-call or lost-calls-delayed system.
+  \item Better utilisation of servers than a loss system: peak excess is served later.
+  \item Eg message/packet switching, SPC call processor, digit receivers waiting for dial tone, PBX operators.
+\end{itemize}
+\figT{ch6_queue_model.png}
+{\color{sub}\footnotesize Queuing model: Poisson arrivals at rate $\lambda$, queue, $N$ exponential servers each at rate $\mu$. Gnanasivam, Fig.\ 8.10.}
+\lead{Random variables of a delay system}
+\begin{itemize}
+  \item State $k$ = calls in system. Queue length $k_q$. Calls in service $k_s$.
+  \item Mean arrival rate $\lambda$, mean service rate $\mu = 1/t_h$.
+  \item Mean inter-arrival time $\tau = 1/\lambda$, mean service (holding) time $t_h$.
+  \item Mean waiting time $t_q$, mean time in system $t = t_q + t_h$.
+  \item Traffic intensity $\rho = A = \lambda/\mu$. Server utilisation $U = \rho/N$.
+\end{itemize}
+\lead{Stability}
+\begin{itemize}
+  \item Infinite queue is stable only if $\rho/N < 1$, ie $A < N$.
+  \item $A \ge N$ $\rightarrow$ arrivals outpace service $\rightarrow$ queue grows without limit.
+\end{itemize}}{%
+\lead{Kendall's notation: \code{A/B/c/K/m/Z}}
+\begin{itemize}
+  \item \textbf{A}: arrival process. M = Markov/Poisson (exponential inter-arrival), D = deterministic, $E_k$ = Erlang-$k$, H = hyper-exponential, G = general.
+  \item \textbf{B}: service-time distribution, same letters (M = exponential).
+  \item \textbf{c}: number of servers, positive finite integer.
+  \item \textbf{K}: queue (system) capacity, finite or $\infty$.
+  \item \textbf{m}: number of sources, finite or $\infty$.
+  \item \textbf{Z}: service discipline: FCFS (FIFO), LCFS, random, priority.
+\end{itemize}
+\lead{Defaults}
+\begin{itemize}
+  \item Unless stated: $K = \infty$, $m = \infty$, Z = FCFS.
+  \item So K/m/Z are dropped $\rightarrow$ written \textbf{A/B/c}.
+\end{itemize}
+\lead{Examples}
+\begin{itemize}
+  \item \textbf{M/M/1}: Poisson arrivals, exponential service, 1 server. Eg one public call office.
+  \item \textbf{M/M/N}: Erlang's delay model. Eg PBX operators.
+  \item \textbf{M/D/1}: constant service time. Eg fixed-length packet on a link.
+  \item \textbf{M/M/N/K}: finite waiting room, calls beyond K are lost.
+\end{itemize}
+\lead{M/M/1 results ($A<1$)}
+\begin{itemize}
+  \item $P(\text{delay}>0) = A$. \quad $P(k) = (1-A)A^k$.
+  \item Mean delay, all calls: $t_q = \dfrac{A\,t_h}{1-A}$.
+  \item Mean delay, delayed calls: $t_q' = \dfrac{t_h}{1-A}$.
+  \item Mean queue length: $\dfrac{A^2}{1-A}$.
+\end{itemize}}
+
+\Q{Erlang's delay model M/M/N: derive the probability of delay (Erlang C)}{\m{7}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{76 Ash}}
+
+\sbs{%
+\lead{Birth-death model}
+\begin{itemize}
+  \item Assumptions: pure-chance traffic, statistical equilibrium, full availability, blocked calls wait in an infinite FCFS queue, $A < N$.
+  \item Birth rate in every state: $\lambda_k = \lambda$.
+  \item Death rate: $\mu_k = k\mu$ for $k \le N$, $\mu_k = N\mu$ for $k \ge N$ (only $N$ calls in service).
+  \item Equilibrium between neighbouring states: $\lambda P(k-1) = \mu_k P(k)$.
+\end{itemize}
+\lead{State probabilities}
+\[ P(k) = \frac{A^k}{k!}P(0), \quad k \le N \]
+\[ P(k) = \frac{A^N}{N!}\left(\frac{A}{N}\right)^{k-N} P(0), \quad k \ge N \]
+\begin{itemize}
+  \item Sum to 1, geometric tail sums since $A/N < 1$:
+\end{itemize}
+\[ P(0) = \left[\sum_{k=0}^{N-1}\frac{A^k}{k!} + \frac{A^N}{N!}\cdot\frac{N}{N-A}\right]^{-1} \]}{%
+\lead{Probability of delay}
+\begin{itemize}
+  \item A call waits if it finds $k \ge N$:
+\end{itemize}
+\[ P_D = \sum_{k\ge N} P(k) = \frac{A^N}{N!}\cdot\frac{N}{N-A}\,P(0) \]
+\[ E_{2,N}(A) = \frac{\dfrac{A^N}{N!}\dfrac{N}{N-A}}{\sum_{k=0}^{N-1}\dfrac{A^k}{k!} + \dfrac{A^N}{N!}\dfrac{N}{N-A}} \]
+\begin{itemize}
+  \item This is the \textbf{Erlang C} formula (Erlang's second formula).
+  \item From Erlang B: $E_{2,N} = \dfrac{N\,E_{1,N}}{N - A(1-E_{1,N})}$.
+  \item Mean delay, all calls: $t_q = E_{2,N}\,\dfrac{h}{N-A}$. Delayed calls only: $\dfrac{h}{N-A}$.
+  \item $P(\text{delay} > t) = E_{2,N}\, e^{-(N-A)t/h}$.
+\end{itemize}
+\lead{Example (Flood 4.11)}
+\begin{itemize}
+  \item 3 operators, 400 calls/BH, 18 s each $\rightarrow$ $A = 2$ E.
+  \item $E_{2,3}(2) = 4/9 = 0.444$ $\rightarrow$ 44\,\% of calls wait. Mean delay all calls $= 0.444 \times 18/1 = 8$ s.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{6.4 Routing}
+
+\Q{Routing plan of a telephone network}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet \gap$\cdot$\gap (routing in data networks is Ch8)}
+
+\sbs{%
+\lead{Purpose}
+\begin{itemize}
+  \item Routing plan = procedures deciding which path through the network a call takes.
+  \item Exchanges joined by trunk groups. Fixed routes, or adaptive routes that change with traffic.
+\end{itemize}
+\lead{Topologies}
+\begin{itemize}
+  \item \textbf{Mesh}: every exchange linked to every other. $N(N-1)/2$ trunk groups. Reliable, but too many small inefficient groups.
+  \item \textbf{Star}: all exchanges via one tandem exchange. Fewer, larger, better-used trunk groups. Tandem is a single point of failure.
+  \item \textbf{Hierarchical}: multi-level stars (local, tandem, toll, transit). Traffic flows up only as far as needed.
+\end{itemize}
+\lead{Direct vs tandem: cost ratio}
+\[ \text{CR} = \frac{\text{cost of tandem connection}}{\text{cost of direct circuit}} \]
+\begin{itemize}
+  \item CR $\le 1$ $\rightarrow$ tandem routing always cheaper.
+\end{itemize}}{%
+\lead{Alternate routing}
+\begin{itemize}
+  \item Direct \textbf{high-usage} route offered first: few heavily used trunks.
+  \item All high-usage trunks busy $\rightarrow$ call \textbf{overflows} to the alternate (final) route via tandem.
+  \item High-usage route carries $A(1-E_{1,N}(A))$, overflow $= A\,E_{1,N}(A)$.
+  \item Overflow traffic is \textbf{peaky}, not Poisson $\rightarrow$ final route sized by Wilkinson's equivalent random theory, not Erlang B.
+  \item Final route is engineered for low GoS. Traffic always uses the lowest available level of the hierarchy.
+\end{itemize}
+\lead{Routing methods}
+\begin{itemize}
+  \item \textbf{Right-through (fixed)}: originating exchange decides the whole route. No choice at intermediate nodes.
+  \item \textbf{Own-exchange / progressive}: each intermediate exchange chooses the next leg, alternate routes possible.
+  \item \textbf{Computer-controlled (dynamic)}: SPC exchanges with CCS share network state $\rightarrow$ route choice changes with traffic and failures.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+
+%=====================================================================
+\T{6.5 Numbering plans and charging plans}
+
+\Q{National and international numbering plans, with types, format and examples}{\m{4}\m{5}\m{2+6}\m{8}}
+{\color{sub}\footnotesize \tS{11} \gap \yr{\texttt{\bo{80 Ch}}, \texttt{82 Shr}, 81 Ba, 80 Ba, \bo{76 Ch}, 75 Ash, \bo{74 Ch}, 74 Ash, \bo{73 Ch}, 73 Shr, 71 Shr} \gap$\cdot$\gap 80 Ch: ``as per ITU rules'' \gap 71 Shr: ``for landline exchange''}
+
+\sbsr{0.5}{%
+\lead{Numbering plan}
+\begin{itemize}
+  \item Scheme that gives every subscriber a \textbf{unique} number so the network can identify and route to it.
+  \item Objectives:
+  \begin{itemize}
+    \item standardise number length, per ITU-T.
+    \item user friendly, meaningful numbers.
+    \item reserve capacity for future growth and new services.
+    \item allow subscriber trunk dialling (STD) and international direct dialling (ISD).
+  \end{itemize}
+\end{itemize}
+\lead{ITU-T recommendations}
+\begin{itemize}
+  \item \textbf{E.164}: structure of international public numbers, max \textbf{15 digits} excluding prefix.
+  \item \textbf{E.163}: earlier telephone numbering plan (merged into E.164).
+  \item \textbf{E.123}: how to write numbers (+977 1 4xxxxxx).
+  \item \textbf{E.160 to E.162}: world numbering plan. Originating country analyses at most 7 digits of an international number.
+\end{itemize}
+\lead{International numbering plan}
+\begin{itemize}
+  \item World split into \textbf{9 zones}, first digit of the country code:
+  \item 1 N America, 2 Africa, 3+4 Europe, 5 S/Central America, 6 Oceania + S Pacific, 7 Russia, 8 E Asia + special, 9 Middle East + S Asia.
+  \item Country code 1 to 3 digits. Eg 1 USA, 44 UK, 91 India, 880 Bangladesh, \textbf{977 Nepal}.
+  \item Dial: international prefix (00) + CC + national significant number.
+\end{itemize}
+\figT{ch6_intl_number.png}
+{\color{sub}\footnotesize International number: CC + national number, 15 digits max. Gnanasivam, Fig.\ 9.6.}}{%
+\lead{National numbering plan: types}
+\begin{itemize}
+  \item \textbf{Open (non-uniform)}: number length varies widely inside the country. Used with non-director Strowger switching, almost extinct.
+  \item \textbf{Closed (uniform)}: every number has the same fixed length. Eg USA (10 digits).
+  \item \textbf{Semi-open}: lengths differ by 1 or 2 digits. Most common: India, UK, Sweden, Switzerland, Nepal.
+\end{itemize}
+\lead{Dialling procedure}
+\begin{itemize}
+  \item \textbf{Closed dialling}: full number incl.\ area code always dialled, even for local calls.
+  \item \textbf{Open dialling}: local calls without trunk prefix + area code.
+\end{itemize}
+\lead{National number format}
+\figT{ch6_nsn_format.png}
+{\color{sub}\footnotesize National significant number. Gnanasivam, Fig.\ 9.7.}
+\begin{itemize}
+  \item \textbf{NSN} = trunk/area code + exchange code + line number.
+  \item \textbf{Subscriber number (SN)} = exchange code + line number. Enough for a local call.
+  \item National call: trunk prefix (0) + NSN.
+  \item International call: international prefix (00) + CC + NSN.
+\end{itemize}
+\lead{Number levels (leading digit)}
+\begin{itemize}
+  \item 0: prefixes (0 national, 00 international).
+  \item 1: short codes, emergency + special services (Nepal: 100 police, 101 fire, 102 ambulance).
+  \item 2 to 8: exchange codes of fixed subscribers (some reserved).
+  \item 9: mobile and new services (Nepal 98, 97, 96).
+\end{itemize}}
+
+\Q{National numbering according to E.164, and E.164 for Nepal}{\m{3}\m{4}\m{5}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{82 Shr}, 80 Ba, \bo{74 Ch}, 73 Shr}}
+
+\sbs{%
+\lead{E.164 number for geographic areas}
+\begin{itemize}
+  \item \textbf{CC} country code (1 to 3 digits) + \textbf{NDC} national destination code + \textbf{SN} subscriber number.
+  \item NDC + SN = national (significant) number $N(S)N$.
+  \item Total $\le$ 15 digits.
+\end{itemize}
+\lead{E.164 for global services}
+\begin{itemize}
+  \item 3-digit CC (8XX or 9XX range) + global subscriber number. Eg 800 international freephone.
+\end{itemize}
+\lead{E.164 for international networks}
+\begin{itemize}
+  \item 3-digit CC (8XX) + identification code (1 to 4 digits) + SN. Total $\le$ 15.
+\end{itemize}}{%
+\lead{Nepal (NTA)}
+\begin{itemize}
+  \item CC = \textbf{977}. Trunk prefix 0, international prefix 00.
+  \item \textbf{Fixed line, 8 digits}:
+  \begin{itemize}
+    \item Kathmandu valley: 1-digit area code (1) + 1-digit operator code + 6-digit SN.
+    \item Outside valley: 2-digit area code + 1-digit operator code + 5-digit SN.
+    \item Eg Kathmandu from abroad: +977 1 4xxxxxx.
+  \end{itemize}
+  \item \textbf{GSM mobile, 10 digits}: 98 (system code) + 1-digit operator code + 7-digit SN.
+  \item Rural telecom service: 99 + operator + 2-digit area + 4-digit SN (9 digits).
+  \item Limited mobility: 96/97 + operator + area code + SN (10 digits).
+  \item \textbf{Short codes}: 3 or 4 digits, leading digit 1 (emergency, toll free, customer service).
+  \item NTA's consultation plan proposes a 10-digit NSN for both fixed and mobile.
+\end{itemize}}
+
+\Q{Charging plan used in a telephone network; basic charging plan needs of a telecom company}{\m{4}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{81 Ch}}, \bo{72 Ch}, 70 Asa}}
+
+\sbs{%
+\lead{Why charging}
+\begin{itemize}
+  \item Operator must recover from subscribers:
+  \begin{itemize}
+    \item capital cost: switches, buildings, lines, trunks, land.
+    \item running cost: staff salaries, maintenance, power, interest, depreciation.
+  \end{itemize}
+  \item Plus a return on investment and funds for expansion.
+\end{itemize}
+\lead{Basic charging plan needs (components of a bill)}
+\begin{itemize}
+  \item \textbf{Installation / connection charge}: one-time, covers the cost of connecting the line.
+  \item \textbf{Rental (fixed) charge}: periodic, covers line plant + exchange equipment reserved for the subscriber whether used or not.
+  \item \textbf{Call (usage) charge}: per call, depends on duration, distance, time of day.
+  \item Fair: heavy users pay more. Simple to understand. Cheap to implement.
+\end{itemize}}{%
+\lead{Call charging methods}
+\begin{itemize}
+  \item \textbf{Flat rate}: fixed monthly fee, unlimited local calls. No metering needed.
+  \item \textbf{Message rate / bulk billing}: one meter unit per local call regardless of duration.
+  \item \textbf{Periodic pulse metering (Karlsson)}: meter pulses sent at a rate set by distance (charging zone) $\rightarrow$ cost $\propto$ duration $\times$ distance. Used for STD.
+  \item \textbf{Detailed billing (CDR / AMA)}: SPC exchange records calling no., called no., start time, duration for every call $\rightarrow$ itemised bill.
+  \item \textbf{Time-of-day tariffs}: cheaper off-peak $\rightarrow$ shifts traffic out of the busy hour.
+\end{itemize}
+\lead{Charging areas}
+\begin{itemize}
+  \item Local call area: low flat or unit rate.
+  \item Charging zones by distance for national calls, separate tariff per country for international.
+\end{itemize}}
+
+\Q{Planning telephone service extension to a remote area: services and plans to consider}{\m{7}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{78 Bh}} \gap \added}
+
+\sbs{%
+\lead{Network services to provide}
+\begin{itemize}
+  \item Basic voice: local, national (STD), international (ISD).
+  \item Emergency short codes (100, 101, 102) reachable always.
+  \item Data / internet access: DSL over copper, or wireless broadband.
+  \item Public call offices / community access points where few homes can afford a line.
+  \item Value added: voice mail, SMS where wireless is used.
+\end{itemize}
+\lead{Access technology for a remote area}
+\begin{itemize}
+  \item Sparse users + long distances + difficult terrain $\rightarrow$ copper is too costly.
+  \item Wireless local loop / mobile base station, microwave or VSAT backhaul to the nearest exchange.
+  \item Solar or hybrid power where grid is unreliable.
+\end{itemize}}{%
+\lead{Plans to make, argued}
+\begin{itemize}
+  \item \textbf{Traffic (dimensioning) plan}: estimate subscribers, busy-hour calling rate, holding time $\rightarrow$ busy-hour erlangs $\rightarrow$ trunks to the parent exchange via Erlang B at the target GoS.
+  \item \textbf{Routing plan}: connect as a remote line unit to the nearest host exchange, alternate route if possible.
+  \item \textbf{Numbering plan}: allocate area/operator code + number block from the national plan (E.164, NTA), with room for growth.
+  \item \textbf{Charging plan}: affordable tariff, rural subsidy, prepaid billing.
+  \item \textbf{Transmission plan}: loss budget, quality of the backhaul link.
+  \item \textbf{Signalling plan}: CCS7 compatibility with the host exchange.
+  \item \textbf{Regulatory}: NTA licence, Rural Telecommunications Development Fund.
+\end{itemize}}

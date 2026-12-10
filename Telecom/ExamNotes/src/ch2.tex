@@ -1,0 +1,315 @@
+\section{Transmission Media}
+
+{\color{sub}\footnotesize Syllabus: 4 hours, 7 marks \gap$\cdot$\gap 2.1 Media characteristics \gap$\cdot$\gap 2.2 Transmission lines \gap$\cdot$\gap 2.3 Hybrid transformer and circuits \gap$\cdot$\gap 2.4 Signal and noise measurement \gap$\cdot$\gap asked in 26 of 31 papers \gap$\cdot$\gap numericals in the companion file}
+
+\T{Read this first}
+
+\sbs{%
+\lead{What carries this chapter}
+\begin{itemize}
+  \item Almost every paper: a \textbf{two-part question}.
+  \begin{itemize}
+    \item Part 1 (2 to 4 marks): \textbf{guided vs unguided} media, or compare twisted pair / coax / fibre (\tS{16}).
+    \item Part 2 (4 to 6 marks): \textbf{hybrid transformer}, two-wire to four-wire conversion (\tS{14}).
+  \end{itemize}
+  \item Back papers: subscriber loop / technical structure of an exchange (\tF{4}), impairments (\tF{5}).
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Subscriber loop = \textbf{two wires}, both directions at once.
+  \item Long-distance amplifiers are \textbf{one-way} $\rightarrow$ trunks need \textbf{four wires}.
+  \item The \textbf{hybrid} joins the two; its imperfect balance causes \textbf{echo} and \textbf{singing}.
+  \item Learn the hybrid figure. It earns marks in 14 papers.
+\end{itemize}}
+
+%=====================================================================
+\T{2.1 Transmission media and their characteristics}
+
+\Q{Guided vs unguided transmission media; types of media with their characteristics}{\m{3}\m{2}\m{4}\m{8}\m{10}\m{6}}
+{\color{sub}\footnotesize \tS{16} \gap \texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, \texttt{82 Shr}, \bo{74 Ch}, \bo{72 Ch}, \bo{70 Ch}, \bo{69 Ch}, \bo{81 Bh}, \bo{80 Bh}, \bo{78 Bh}, \bo{76 Ch}, \bo{75 Ch}, 81 Ba, 74 Ash, 72 Ka \gap$\cdot$\gap variants: wired vs wireless +Eg; compare twisted pair, coax and fibre; (+) of fibre over copper}
+
+\sbs{%
+\lead{Guided (wired, bounded)}
+\begin{itemize}
+  \item Signal confined to a physical conductor or fibre.
+  \item \textbf{Twisted pair:} two insulated copper wires twisted together.
+  \begin{itemize}
+    \item Twisting cancels induced noise and crosstalk.
+    \item UTP (Cat 3: 10 Mbps, Cat 5: 100 Mbps, Cat 6: 1 Gbps) and STP (shielded).
+    \item Use: subscriber loop, DSL, LAN.
+  \end{itemize}
+  \item \textbf{Coaxial:} centre conductor, insulator, braided outer shield, jacket.
+  \begin{itemize}
+    \item Shield $\rightarrow$ good noise immunity, wider bandwidth (to about 1 GHz).
+    \item Use: cable TV, old FDM trunks, HFC.
+  \end{itemize}
+  \item \textbf{Optical fibre:} glass core + cladding; light kept in by total internal reflection.
+  \begin{itemize}
+    \item LED / laser at Tx, PIN / APD photodiode at Rx.
+    \item Single mode (long haul) and multimode (short).
+    \item Use: backbone, submarine, FTTH.
+  \end{itemize}
+\end{itemize}}{%
+\lead{Unguided (wireless, unbounded)}
+\begin{itemize}
+  \item Signal radiated by an antenna through free space.
+  \item \textbf{Radio wave} (3 kHz to 1 GHz): omnidirectional, passes walls; AM/FM broadcast, HF sky-wave.
+  \item \textbf{Microwave} (1 to 300 GHz): directional, line of sight.
+  \begin{itemize}
+    \item Terrestrial: towers about 50 km apart.
+    \item Satellite: GEO at 36{,}000 km, 3 satellites cover the earth, about 270 ms one-way delay.
+  \end{itemize}
+  \item \textbf{Infrared} (300 GHz to 400 THz): short range, no wall penetration; remotes.
+\end{itemize}
+\lead{Guided vs unguided}
+\par\begin{tabularx}{\linewidth}{@{}L{1.7cm}XX@{}}
+\hrow & \thead{Guided} & \thead{Unguided} \\
+Path & physical medium & free space \\
+Noise & low, shielded & fading, interference \\
+Install & digging, right of way & towers, fast \\
+Mobility & fixed & mobile users \\
+Security & hard to tap & easy to intercept \\
+Example & loop, coax, fibre & radio, microwave, satellite \\
+\end{tabularx}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.55}{%
+\lead{Comparison of guided media}
+\par\begin{tabularx}{\linewidth}{@{}L{1.45cm}XXX@{}}
+\hrow & \thead{Twisted pair} & \thead{Coax} & \thead{Fibre} \\
+Signal & electrical & electrical & light \\
+Bandwidth & low (MHz) & medium (to 1 GHz) & very high (THz) \\
+Attenuation & high & medium & 0.2 dB/km \\
+EMI & susceptible & shielded & immune \\
+Repeaters & 2 to 5 km & 1 to 10 km & 50 to 100 km \\
+Cost & lowest & medium & highest install \\
+Use & loop, LAN & CATV & backbone \\
+\end{tabularx}}{%
+\lead{(+) of fibre over copper}
+\begin{itemize}
+  \item Huge bandwidth, very low loss $\rightarrow$ few repeaters.
+  \item Immune to EMI, lightning, crosstalk; no ground loops.
+  \item Small, light, secure (hard to tap).
+  \item Glass is plentiful; no copper theft.
+\end{itemize}
+\lead{Suitable applications}
+\begin{itemize}
+  \item Copper: subscriber loop, short LAN runs, power-fed phones.
+  \item Fibre: trunks, backbone, submarine, FTTH.
+\end{itemize}}
+
+\Q{Working of wireless technologies (high-frequency radio, microwave) and their typical error rates; mobile vs nomadic}{\m{4+4}\m{2}}
+{\color{sub}\footnotesize 2/31 \gap \bo{81 Bh}, 72 Ka}
+
+\sbs{%
+\lead{HF radio (3 to 30 MHz)}
+\begin{itemize}
+  \item Sky wave reflected by the ionosphere $\rightarrow$ long range without repeaters.
+  \item Ionosphere varies by day, season $\rightarrow$ fading, multipath.
+  \item Typical BER about $10^{-3}$ to $10^{-5}$ \added{}.
+\end{itemize}
+\lead{Microwave}
+\begin{itemize}
+  \item Directional dishes, line of sight; repeaters every 30 to 60 km.
+  \item Rain fade above 10 GHz; satellite adds 270 ms delay.
+  \item Typical BER about $10^{-6}$ to $10^{-9}$ (fibre about $10^{-12}$) \added{}.
+\end{itemize}}{%
+\lead{Mobile vs nomadic}
+\begin{itemize}
+  \item \textbf{Mobile:} user keeps the connection while moving (handoff); Eg cellular in a car.
+  \item \textbf{Nomadic:} user moves between places but is stationary while connected; Eg laptop on Wi-Fi at different sites.
+  \item Nomadic needs no handoff, only re-attachment at each location.
+\end{itemize}}
+
+%=====================================================================
+\T{2.2 Transmission lines and the subscriber loop}
+
+\Q{Define subscriber loop. Explain the subscriber loop system (line plant) showing the cable hierarchy and the technical structure of a telephone office}{\m{1+5}\m{7}\m{10}\m{4}}
+{\color{sub}\footnotesize \tF{4} \gap 71 Shr, 70 Asa, \bo{71 Ch}, 75 Ash}
+
+\sbs{%
+\lead{Subscriber loop}
+\begin{itemize}
+  \item Dedicated pair of wires from the subscriber's premises to the local exchange.
+  \item Carries speech both ways, dc loop current, ringing, dial pulses.
+  \item Loop resistance limit (about 1200 to 1800 $\Omega$) caps loop length to a few km.
+\end{itemize}
+\lead{Why the hierarchy}
+\begin{itemize}
+  \item Pairs are allocated in stages $\rightarrow$ spare capacity can be moved where demand grows.
+  \item Cross-connect points let a new subscriber be served without new cable to the exchange.
+\end{itemize}}{%
+\lead{Cable hierarchy (outward from exchange)}
+\begin{itemize}
+  \item \textbf{MDF} (main distribution frame) in the exchange: every pair terminates here; jumpers link line equipment to cable pairs.
+  \item \textbf{Main feeder cable:} large cables (up to 2000+ pairs) leaving the exchange.
+  \item \textbf{Branch feeder:} split towards areas.
+  \item \textbf{Feeder point / cabinet (FP):} flexible cross-connect between feeder and distribution.
+  \item \textbf{Distribution cable} to the \textbf{distribution point (DP)} on a pole or wall.
+  \item \textbf{Drop wire} from DP to the subscriber.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbs{%
+\lead{Technical structure of a telephone office}
+\begin{itemize}
+  \item \textbf{Line plant / outside plant:} loops and cables above.
+  \item \textbf{MDF:} protection (fuses, arresters), test access, cross-connect.
+  \item \textbf{Switching equipment:} line circuits, switching network, control.
+  \item \textbf{Trunk equipment:} interfaces to junctions and toll trunks; transmission (multiplex, fibre terminals).
+  \item \textbf{Power plant:} $-48$ V dc battery + rectifiers + generator.
+\end{itemize}}{%
+\lead{}
+\begin{itemize}
+  \item \textbf{Signalling and service circuits:} tones, ringing, digit receivers.
+  \item \textbf{OAM:} test desk, billing, operator positions.
+\end{itemize}}
+
+\Q{Explain the incremental length of a transmission line with distributed L, C, R and G; role of characteristic impedance}{\m{2}\m{2}}
+{\color{sub}\footnotesize 2/31 \gap 80 Ba, \bo{69 Ch}}
+
+\sbs{%
+\lead{Incremental model}
+\begin{itemize}
+  \item Line = cascade of short sections $\Delta x$, each with
+  \begin{itemize}
+    \item series $R\Delta x$ (conductor loss) and $L\Delta x$ (magnetic field),
+    \item shunt $G\Delta x$ (insulation leakage) and $C\Delta x$ (electric field).
+  \end{itemize}
+  \item Telegrapher's equations: $\dfrac{dV}{dx} = -(R+j\omega L)I$, $\dfrac{dI}{dx} = -(G+j\omega C)V$.
+  \item Propagation constant $\gamma = \sqrt{(R+j\omega L)(G+j\omega C)} = \alpha + j\beta$.
+\end{itemize}}{%
+\lead{Characteristic impedance}
+\begin{itemize}
+  \item $Z_0 = \sqrt{\dfrac{R + j\omega L}{G + j\omega C}}$; twisted pair about 600 $\Omega$ at voice frequency, coax 50 / 75 $\Omega$.
+  \item Load $= Z_0$ $\rightarrow$ no reflection, maximum power transfer.
+  \item Mismatch between equipment $\rightarrow$ reflected signal $\rightarrow$ echo, ripple in response.
+  \item Hybrid balancing network is built to match the line's $Z_0$.
+  \item Twisted pair vs coax carrying radio signals: coax shield keeps $Z_0$ constant and radiation low; twisted pair radiates and picks up noise at RF.
+\end{itemize}}
+
+%=====================================================================
+\T{2.3 Hybrid transformer: two-wire to four-wire conversion}
+
+\Q{Explain the need and operation of the hybrid transformer (two-wire to four-wire converter) with balancing network; how it eliminates singing}{\m{5}\m{4}\m{6+2}\m{4+6}\m{2+6}}
+{\color{sub}\footnotesize \tS{14} \gap \texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, \texttt{\bo{79 Ch}}, \bo{73 Ch}, \bo{74 Ch}, \bo{72 Ch}, \bo{71 Ch}, \bo{69 Ch}, \bo{78 Bh}, \bo{75 Ch}, 81 Ba, 76 Ash, 75 Ash \gap$\cdot$\gap variants: two vs four wire; ``how one twisted pair keeps a full duplex connection''}
+
+\sbsr{0.42}{%
+\figT{ch2_hybrid}
+{\color{sub}\footnotesize (a) Two-wire / four-wire / two-wire circuit. (b) Hybrid transformer with balancing network. Gnanasivam Fig 3.11.}}{%
+\lead{Need}
+\begin{itemize}
+  \item Loop is 2-wire: both directions on one pair, separated only by the hybrid in the telephone set.
+  \item Long trunks need amplifiers; amplifiers are unidirectional.
+  \item $\rightarrow$ separate go and return paths = 4-wire (or equivalent 4-wire on separate frequency bands).
+  \item Hybrid = \textbf{4-wire terminating set} at the junction.
+\end{itemize}
+\lead{Two-wire vs four-wire}
+\begin{itemize}
+  \item 2-wire: cheap, both directions on one pair; no amplification possible.
+  \item 4-wire: one pair per direction; amplifiers, multiplexing, digital switching.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{%
+\lead{Operation}
+\begin{itemize}
+  \item Two cross-connected transformers $T_1$, $T_2$; balancing network $Z_B \approx Z_{line}$.
+  \item \textbf{2W $\rightarrow$ 4W:} signal from the line splits equally into send amplifier and balance network.
+  \item \textbf{4W $\rightarrow$ 2W:} receive signal splits between line and $Z_B$.
+  \item If $Z_B = Z_{line}$, the currents induced in the send winding cancel $\rightarrow$ received signal does \textbf{not} leak into the send path.
+  \item Price: \textbf{3 dB loss} each way (half the power goes to the balance network).
+\end{itemize}
+\lead{How singing is prevented}
+\begin{itemize}
+  \item Good balance network (compromise or adaptive) $\rightarrow$ high BRL.
+  \item Keep 4-wire gain below the loop loss: \textbf{stability margin} $= 2(\text{BRL} + L) > 0$, where $L$ = 2W-to-2W loss of the 4-wire circuit.
+  \item Echo suppressors / echo cancellers on long circuits.
+  \item Digital exchanges: hybrid in the line card (BORSCHT), 4-wire inside the switch.
+\end{itemize}}{%
+\lead{Balance return loss and singing}
+\begin{itemize}
+  \item Real lines vary with frequency and length $\rightarrow$ $Z_B \ne Z_{line}$ exactly.
+  \item \textbf{Balance return loss (BRL):} $20\log_{10}\left|\dfrac{Z_{line}+Z_B}{Z_{line}-Z_B}\right|$ dB.
+  \item Transhybrid loss (4W in $\rightarrow$ 4W out) $=$ BRL $+ 6$ dB.
+  \item Leakage at both ends forms a loop round the 4-wire circuit.
+  \item Loop gain $\ge 1$ $\rightarrow$ self-oscillation $=$ \textbf{singing}.
+  \item Loop gain slightly $< 1$ $\rightarrow$ hollow, ringing speech $=$ near-singing.
+\end{itemize}}
+
+\Q{Explain echo in the four-wire circuit (talker echo, listener echo)}{\m{3}}
+{\color{sub}\footnotesize 2/31 \gap \bo{73 Ch} (singing), 80 Ba (numerical) \gap$\cdot$\gap numerical in the companion file}
+
+\sbsr{0.5}{%
+\figT{ch2_echo_path}
+{\color{sub}\footnotesize Talker and listener echo paths. Gnanasivam Fig 3.12.}}{%
+\begin{itemize}
+  \item \textbf{Talker echo:} talker's own speech reflected at the far hybrid, heard by the talker after one round trip.
+  \begin{itemize}
+    \item Delay $>$ about 25 ms $\rightarrow$ annoying even at low level.
+  \end{itemize}
+  \item \textbf{Listener echo:} reflected at the far hybrid, then again at the near hybrid $\rightarrow$ listener hears the speech twice.
+  \begin{itemize}
+    \item Its attenuation relative to direct speech = loop loss = stability margin.
+  \end{itemize}
+  \item Control: added loss (via net loss plan), echo suppressor (blocks return path while one talks), echo canceller (adaptive filter subtracts estimated echo).
+\end{itemize}}
+
+%=====================================================================
+\T{2.4 Signal and noise measurement: impairments}
+
+\Q{What is noise? Explain its types; impairments to voice channel transmission (attenuation distortion, phase distortion, noise, crosstalk)}{\m{1+3}\m{8}\m{2+6}\m{3}\m{4}}
+{\color{sub}\footnotesize \tF{5} \gap \texttt{\bo{79 Ch}}, \texttt{82 Shr}, \bo{79 Bh}, 73 Shr, 75 Ash}
+
+\sbs{%
+\lead{Attenuation}
+\begin{itemize}
+  \item Loss of signal power with distance: $\text{Loss (dB)} = 10\log_{10}(P_{in}/P_{out})$.
+  \item Grows with frequency and length $\rightarrow$ amplifiers / repeaters.
+\end{itemize}
+\lead{Attenuation distortion}
+\begin{itemize}
+  \item Different frequencies attenuated differently $\rightarrow$ waveform changes.
+  \item Measured relative to 1004 Hz across 300 to 3400 Hz; fixed by equalizers, loading coils.
+\end{itemize}
+\lead{Phase (delay) distortion}
+\begin{itemize}
+  \item Phase not linear in frequency $\rightarrow$ components arrive at different times (envelope delay).
+  \item Worst at band edges; ear tolerant, data not $\rightarrow$ ISI. Fixed by delay equalizers.
+\end{itemize}
+\lead{Sources of attenuation and distortion}
+\begin{itemize}
+  \item Conductor resistance + skin effect, dielectric leakage, impedance mismatch (reflections), loading coils, filters, bridged taps.
+\end{itemize}}{%
+\lead{Noise (unwanted signal)}
+\begin{itemize}
+  \item \textbf{Thermal:} random electron motion; $P_n = kTB$; white, Gaussian.
+  \item \textbf{Intermodulation:} non-linearity mixes signals $\rightarrow$ sum / difference frequencies.
+  \item \textbf{Crosstalk:} coupling from an adjacent pair.
+  \begin{itemize}
+    \item Causes: capacitive / inductive coupling, poor twisting, unbalanced pairs, overload in FDM.
+    \item NEXT (near end) and FEXT (far end).
+  \end{itemize}
+  \item \textbf{Impulse:} spikes from switching, lightning; harmless to speech, ruinous to data.
+\end{itemize}
+\lead{Measurement}
+\begin{itemize}
+  \item $\text{SNR (dB)} = 10\log_{10}(P_s/P_n)$; power levels in dBm (re 1 mW).
+  \item Psophometric weighting (dBmp), C-message (dBrnC) for how the ear perceives noise.
+  \item Echo, singing, jitter, dropouts also counted as impairments.
+\end{itemize}}
+
+\Q{Guidelines for the transmission plan defined by CCITT recommendation Q.40}{\m{4}}
+{\color{sub}\footnotesize 1/31 \gap \bo{69 Ch}}
+
+\sbs{%
+\begin{itemize}
+  \item Transmission plan sets the \textbf{loss allotted} to each part of a national connection \added{}.
+  \item Overall reference equivalent kept within limits so speech is loud enough and echo is controlled.
+  \item Loss shared between subscriber lines, local, toll and international sections.
+\end{itemize}}{%
+\begin{itemize}
+  \item 4-wire international chain at fixed nominal loss; via-net loss raised with distance to hold echo down.
+  \item Stability (singing margin) guaranteed for every possible routing.
+  \item Noise and crosstalk objectives per section.
+\end{itemize}}

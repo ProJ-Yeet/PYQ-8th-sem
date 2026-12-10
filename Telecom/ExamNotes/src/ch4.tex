@@ -1,0 +1,519 @@
+\section{Digital Switching}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{TST Vs STS}: compare, draw, blocking probability. In 8 papers, plus 7 more asking the blocking derivation.
+  \item \textbf{Why three stages}: the drawback of TS and ST and how STS or TST fixes it (9 papers).
+  \item \textbf{Three-stage crosspoint count} (9 papers): pure arithmetic, see the Numerical companion.
+  \item \textbf{Dual-processor modes of centralized SPC} (8 papers): standby, synchronous duplex, load sharing.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item A \textbf{space switch} moves a sample to another \textbf{line}, same time slot.
+  \item A \textbf{time switch} (TSI) moves a sample to another \textbf{time slot}, same line.
+  \item A real call needs both $\rightarrow$ combine them.
+  \item Two stages (TS, ST) still block $\rightarrow$ three stages (TST, STS) give a choice of internal paths.
+  \item TST wins at high load: time expansion = memory = cheap.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item S and T switch $+$ ``show 3 stages minimise the 2-stage problem''.
+  \item TST figure $+$ its blocking probability.
+  \item Advantages of multistage $+$ crosspoint count.
+\end{itemize}}
+
+% ====================================================================
+\T{4.1 Digital telephone exchange}
+
+\Q{Working principle of a digital telephone exchange (+Fig)}{\m{4}\m{10}\m{12}\m{4+12}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{82 Shr}, \bo{80 Bh}, 70 Asa, \textit{\bo{69 Bh}}, \bo{65 Ma}, 65 Ba}}
+
+\sbsr{0.46}{%
+\lead{Definition}
+\begin{itemize}
+  \item Exchange that switches \textbf{PCM (digital) samples} under \textbf{stored program control}.
+  \item Speech carried as 8-bit samples, 8000 per second $\rightarrow$ 64 kbps per channel.
+  \item Switching = moving samples between time slots and lines (T and S stages).
+\end{itemize}
+\lead{Blocks (+Fig)}
+\begin{itemize}
+  \item \textbf{Line terminating modules (LTM)}: interface analog subscriber lines.
+  \begin{itemize}
+    \item BORSCHT functions: Battery, Overvoltage protection, Ringing, Supervision, Coding (A/D), Hybrid (2W/4W), Testing. \added
+  \end{itemize}
+  \item \textbf{Trunk modules (TM)}: interface digital trunks (E1 / T1) to other exchanges.
+  \item \textbf{Digital switching subsystem}: the T and S stages (TST or STS network).
+  \item \textbf{Service circuits}: tones, digit receivers, conference.
+  \item \textbf{Control}: network control processors (low level) $\rightarrow$ central processor (high level) $\rightarrow$ maintenance, printer, tape.
+\end{itemize}}{%
+\figT{ch4_dss_hw}
+{\color{sub}\footnotesize Hardware architecture of a digital switching system (Gnanasivam Fig 6.4).}}
+
+\lead{Call through the exchange}
+\begin{enumerate}
+  \item Off-hook detected by the line module scanner.
+  \item Processor attaches a digit receiver, sends dial tone.
+  \item Digits stored, number translated, route chosen.
+  \item Free path through the T--S--T network found and stored in control memories.
+  \item Ringing applied; on answer the path carries both directions.
+  \item On-hook $\rightarrow$ path released, call charged.
+\end{enumerate}
+
+\Q{Basic switching functions of an exchange}{\m{3}}
+{\color{sub}\footnotesize \yr{\bo{72 Ch}}}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Interconnection}: connect any line to any line or trunk.
+  \item \textbf{Control}: process the request, select the path.
+  \item \textbf{Alerting}: ring the called party.
+  \item \textbf{Attending}: watch idle lines for a call request.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{Information receiving}: dialled digits, on/off hook.
+  \item \textbf{Information transmitting}: to other exchanges (signalling).
+  \item \textbf{Busy testing}: of lines and trunks.
+  \item \textbf{Supervisory}: detect answer and clear, for charging and release.
+\end{itemize}}
+
+\Q{Advantages and issues of PCM (digital) switching over analog switching}{\m{3}\m{4}}
+{\color{sub}\footnotesize \yr{\bo{74 Ch}, 81 Ba, 73 Shr}}
+
+\sbs{%
+\lead{Economic (+)}
+\begin{itemize}
+  \item Far fewer equivalent crosspoints for the same lines and trunks.
+  \item Much smaller size; common modules.
+  \item Full availability easier within cost limits.
+\end{itemize}
+\lead{Technical (+)}
+\begin{itemize}
+  \item Regenerative: output cleaner than input, no distortion.
+  \item Noise resistant; \textbf{lossless} (no insertion loss).
+  \item Computer based $\rightarrow$ all SPC benefits.
+  \item Binary format suits computers and common channel signalling.
+  \item Rides the falling cost of LSI/VLSI logic and memory.
+\end{itemize}}{%
+\lead{Issues (-)}
+\begin{itemize}
+  \item Every switch adds bit errors $\rightarrow$ degrades network error performance (slightly).
+  \item \textbf{Synchronization}: switch and network clocks must agree.
+  \begin{itemize}
+    \item Wander and jitter control can gate the design.
+  \end{itemize}
+  \item Analog lines still need per-line A/D and BORSCHT $\rightarrow$ line interface dominates cost.
+  \item More complex hardware and software.
+\end{itemize}}
+
+\Q{Stored program control (SPC)}{\m{2}\m{4}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{80 Ch}}, \bo{76 Ch}, 81 Ba} \gap$\cdot$\gap usually the first part of the dual-processor question below}
+
+\sbsr{0.55}{%
+\lead{Definition}
+\begin{itemize}
+  \item Exchange control functions done by a \textbf{program stored in the memory of a digital computer}.
+  \item Changing a feature = changing software, not rewiring.
+\end{itemize}
+\lead{Two ways}
+\begin{itemize}
+  \item \textbf{Centralized SPC}: one control computer (usually duplicated) does everything.
+  \item \textbf{Distributed SPC}: functions spread over many small processors (per module or per function) $\rightarrow$ better reliability and growth.
+\end{itemize}
+\lead{Facilities it gives}
+\begin{itemize}
+  \item Automation of exchange functions; abbreviated dialling, call forwarding, call waiting.
+  \item Common channel signalling (CCS).
+  \item Centralized maintenance, automatic fault diagnosis.
+  \item Interactive human-machine interface; easy charging and statistics.
+\end{itemize}}{%
+\figT{ch4_spc_central}
+{\color{sub}\footnotesize Centralized SPC, dual processors P$_1$, P$_2$ with memories M$_1$, M$_2$ (Gnanasivam Fig 4.16).}}
+
+\Q{Three modes of dual-processor architecture in centralized SPC}{\m{4}\m{5}\m{6}\m{8}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, 81 Ba, \bo{79 Bh}, \bo{76 Ch}, 76 Ash, \bo{73 Ch}, \bo{69 Ch}}}
+
+\sbs{%
+\lead{Why two processors}
+\begin{itemize}
+  \item One control computer = single point of failure for the whole exchange.
+  \item All centralized SPC exchanges use a dual-processor configuration, in one of three modes.
+\end{itemize}
+\lead{1. Standby mode}
+\begin{itemize}
+  \item One processor \textbf{active}, the other \textbf{standby}.
+  \item Standby takes over only when the active one fails.
+  \item Active processor copies system status to \textbf{secondary storage} periodically.
+  \item On switch-over the standby loads the latest copy and continues.
+  \item Simplest.
+  \item (-) Calls that changed state between the last copy and the failure are disturbed.
+\end{itemize}
+\lead{2. Synchronous duplex mode}
+\begin{itemize}
+  \item Both processors execute the \textbf{same program on the same data}, in step.
+  \item A \textbf{comparator} checks results continuously.
+  \item Only one actually controls the exchange; the other is synchronized but passive.
+  \item Mismatch $\rightarrow$ processors decoupled, each runs a check-out program.
+  \begin{itemize}
+    \item Faulty one taken out, the good one runs alone.
+    \item If no fault is found (transient error): keep both, or drop either one.
+  \end{itemize}
+  \item (+) No call lost on a hardware failure.
+\end{itemize}}{%
+\lead{3. Load sharing mode}
+\begin{itemize}
+  \item \textbf{Both processors active}, sharing calls and resources dynamically.
+  \item An incoming call is assigned to one processor, which handles it to completion.
+  \item \textbf{Exclusion device (ED)}: stops both seizing the same resource at once.
+  \item Inter-processor link: exchange coordination data and check each other's ``state of health''.
+  \item One fails $\rightarrow$ the other takes the whole load, including calls already set up.
+  \begin{itemize}
+    \item Calls \textbf{being set up} by the failed processor are usually lost.
+  \end{itemize}
+  \item (+) Best performance in heavy traffic; each runs at about half load normally.
+\end{itemize}
+\lead{Compare in one line}
+\par\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\hrow \thead{Mode} & \thead{Both active?} & \thead{Calls lost on failure} \\
+Standby & no & changed since last copy \\
+Sync duplex & both run, one controls & none \\
+Load sharing & yes, split load & those in set-up \\
+\end{tabularx}}
+
+% ====================================================================
+\T{4.2 Space (S) switch}
+
+\Q{Space switch: working principle (time-division space switch)}{\m{4}\m{5}\m{6}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{74 Ash, 71 Shr, \textit{\bo{69 Bh}}, \bo{68 Bh}, \bo{65 Ma}} \gap$\cdot$\gap the 74 Ash numerical is Problem 5 of the companion}
+
+\sbsr{0.5}{%
+\lead{Definition}
+\begin{itemize}
+  \item Connects a time slot of any \textbf{incoming line} to the \textbf{same time slot} of any outgoing line.
+  \item Matrix of $M$ inputs $\times$ $N$ outputs; each crosspoint = AND gate.
+\end{itemize}
+\lead{Working}
+\begin{itemize}
+  \item Each output column has a \textbf{control (gate-select) memory} with one word per time slot.
+  \item Time-slot counter reads the memory cyclically, slot by slot.
+  \item The word decoded $\rightarrow$ enables one crosspoint in that column for that slot.
+  \item Next slot $\rightarrow$ a completely different set of connections.
+  \item So one physical matrix is \textbf{time-shared} by many connections.
+\end{itemize}
+\lead{Control}
+\begin{itemize}
+  \item \textbf{Output-associated}: one memory per output, holds which input to take. $N$ memories of $\log_2 M$ bits.
+  \item \textbf{Input-associated}: one memory per input, holds which output to drive. $M$ memories of $\log_2 N$ bits.
+\end{itemize}
+\lead{Limitation}
+\begin{itemize}
+  \item A sample \textbf{cannot change its time slot}.
+  \item Two inputs wanting the same output in the same slot $\rightarrow$ one is blocked.
+\end{itemize}}{%
+\figT{ch4_space_sw}
+{\color{sub}\footnotesize Time-division space switch: counter $\rightarrow$ gate-select memory $\rightarrow$ translator $\rightarrow$ crosspoint gates S$_{ij}$ (Gnanasivam Fig 5.20).}}
+
+\Q{Single-stage Vs multistage switching; crosspoints of a three-stage switch}{\m{2+6}\m{3+5}\m{2+5}\m{8}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{80 Ch}}, \texttt{\bo{79 Ch}}, \bo{81 Bh}, \bo{80 Bh}, \bo{79 Bh}, \bo{78 Bh}, \bo{75 Ch}, 73 Shr, \bo{72 Ch}} \gap$\cdot$\gap worked counts: companion Problems 1--4}
+
+\sbsr{0.5}{%
+\lead{Single stage}
+\begin{itemize}
+  \item $N \times N$ matrix $\rightarrow$ $N^2$ crosspoints.
+  \item One crosspoint per connection $\rightarrow$ best quality, fastest set-up, non-blocking.
+  \item (-) Grows as $N^2$; at most $N/2$ crosspoints in use at once $\rightarrow$ wasteful.
+  \item (-) A failed crosspoint kills that pair for good.
+\end{itemize}
+\lead{Multistage (three stage)}
+\begin{itemize}
+  \item $N$ inlets split into $N/n$ groups of $n$.
+  \item Stage 1: $N/n$ arrays $n \times k$.
+  \item Stage 2: $k$ arrays $(N/n) \times (N/n)$.
+  \item Stage 3: $N/n$ arrays $k \times n$.
+  \[ N_X = 2Nk + k\left(\frac{N}{n}\right)^{2} \]
+\end{itemize}
+\lead{Advantages of multistage}
+\begin{itemize}
+  \item Far fewer crosspoints for large $N$.
+  \item $k$ alternate paths $\rightarrow$ survives a failed crosspoint.
+  \item Less capacitive loading per link.
+  \item Concentration or expansion can be built into stage 1.
+\end{itemize}
+\lead{Disadvantages}
+\begin{itemize}
+  \item Blocking possible unless $k \ge 2n-1$.
+  \item Path search needs more control.
+\end{itemize}}{%
+\figT{ch4_three_stage}
+{\color{sub}\footnotesize Three-stage switching structure (Gnanasivam Fig 5.11).}
+\lead{The standard example}
+\begin{itemize}
+  \item 4 first-stage arrays, $n = 4$, $k = 5$ $\rightarrow$ $16 \times 16$.
+  \item $2(16)(5) + 5(4)^2 = 160 + 80 = $ \mk{240} Vs $16^2 = 256$.
+\end{itemize}}
+
+\Q{Blocking Vs non-blocking; condition for a strictly non-blocking 3-stage network (Clos)}{\m{2}\m{3+5}\m{6}\m{7}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{\bo{81 Ch}}, \bo{80 Bh}, 80 Ba, \bo{78 Bh}, 76 Ash, \bo{71 Ch}}}
+
+\sbsr{0.53}{%
+\lead{Definitions}
+\begin{itemize}
+  \item \textbf{Blocking}: a call to a \textbf{free} called party fails because no internal path is free.
+  \item \textbf{Non-blocking}: a path always exists when the called party is free.
+  \item \textbf{Clos network} (Charles Clos, Bell Labs, 1953): three-stage network with $k = 2n-1$ middle arrays $\rightarrow$ strictly non-blocking.
+\end{itemize}
+\lead{Derivation (worst case)}
+\begin{enumerate}
+  \item My inlet is idle $\rightarrow$ at most $n-1$ other inlets of my first-stage array are busy, using $n-1$ middle arrays.
+  \item My outlet is idle $\rightarrow$ at most $n-1$ other outlets of my third-stage array are busy, via $n-1$ middle arrays.
+  \item Worst case: these two sets are \textbf{different} $\rightarrow$ $2(n-1)$ middle arrays unusable.
+  \item One more middle array is then certainly free on both sides:
+  \[ k = (n-1) + (n-1) + 1 = 2n - 1 \]
+\end{enumerate}
+\lead{Crosspoints of the non-blocking switch}
+\begin{itemize}
+  \item Put $k = 2n-1$: $N_X = 2N(2n-1) + (2n-1)(N/n)^2$.
+  \item Minimum at $n = \sqrt{N/2}$: $N_X(\min) = 4N(\sqrt{2N} - 1)$.
+  \item Eg $N = 128$: 7,680 Vs 16,384 single stage (Bellamy Table 5.1).
+\end{itemize}}{%
+\figT{ch4_nonblock_worst}
+{\color{sub}\footnotesize Worst case: $n-1$ busy on each side, through different middle arrays (Bellamy Fig 5.7).}
+\lead{For time-division switches}
+\begin{itemize}
+  \item STS: same rule, $k = 2N-1$ centre time stages for $N$ links.
+  \item TST: $l = 2c - 1$ space-stage time slots for $c$ channels per frame.
+\end{itemize}
+\lead{Example}
+\begin{itemize}
+  \item $16 \times 16$, $n = 4$ $\rightarrow$ $k = 7$ non-blocking.
+  \item 120-slot TST $\rightarrow$ 239 internal slots.
+\end{itemize}
+\lead{In practice}
+\begin{itemize}
+  \item Strictly non-blocking is rarely needed: a residential line is busy only 5--10\% of the busy hour.
+  \item Design for a small blocking probability (eg 0.002) $\rightarrow$ far fewer crosspoints.
+\end{itemize}}
+
+% ====================================================================
+\T{4.3 Time (T) switch}
+
+\Q{Time switch (time slot interchanger, TSI): working; sequential write/random read Vs random write/sequential read}{\m{5}\m{8}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{81 Ba, \bo{76 Ch}, 76 Ash, 71 Shr, 70 Asa, \bo{68 Bh}, \bo{64 Po}}}
+
+\sbsr{0.5}{%
+\lead{Definition}
+\begin{itemize}
+  \item Moves the sample in one time slot of an incoming TDM stream to a \textbf{different time slot} of the outgoing stream.
+  \item Needs memory: a sample is \textbf{stored} until its output slot comes round.
+\end{itemize}
+\lead{Parts}
+\begin{itemize}
+  \item \textbf{Speech (data) memory}: one 8-bit word per time slot.
+  \item \textbf{Control (connection) memory}: one address per time slot.
+  \item \textbf{Time-slot counter}: modulo-$c$, steps once per slot.
+\end{itemize}
+\lead{1. Sequential write, random read}
+\begin{itemize}
+  \item Counter addresses speech memory for \textbf{writing}: slot $i$ $\rightarrow$ location $i$, in order.
+  \item Counter also reads the control memory; its content = which location to \textbf{read} now.
+  \item Output-associated control.
+\end{itemize}
+\lead{2. Random write, sequential read}
+\begin{itemize}
+  \item Control memory says \textbf{where to write} each incoming sample.
+  \item Speech memory \textbf{read} out in order by the counter.
+  \item Input-associated control.
+\end{itemize}}{%
+\figT{ch4_tsi}
+{\color{sub}\footnotesize Time slot interchange: 4 3 2 1 / D C B A in, B A D C out (Gnanasivam Fig 5.16).}
+\figT{ch4_tsi_modes}
+{\color{sub}\footnotesize (a) sequential write/random read; (b) random write/sequential read; slot 3 $\rightarrow$ slot 17 (Bellamy Fig 5.18).}
+\lead{Numbers}
+\begin{itemize}
+  \item Frame = 125 $\mu$s (8 kHz sampling); slot = $125/c$ $\mu$s.
+  \item Each slot needs one write and one read $\rightarrow$ $c_{\max} = \dfrac{125\,\mu\text{s}}{2\,t_{\text{mem}}}$.
+  \item Delay through a TSI: 1 slot to a full frame ($c$ slots).
+  \item Memory: speech $8c$ bits; control $c \log_2 c$ bits.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbs{%
+\lead{Compare the two modes}
+\par\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\hrow & \thead{Seq. write / random read} & \thead{Random write / seq. read} \\
+Write & in arrival order & at the address in control memory \\
+Read & at the address in control memory & in order \\
+Control & output associated & input associated \\
+Broadcast & easy: many outputs read one word & not possible \\
+Use & most common & concentrators \\
+\end{tabularx}}{%
+\lead{Properties of a T switch}
+\begin{itemize}
+  \item Non-blocking inside: any input slot to any free output slot.
+  \item Cheap: memory, not crosspoints.
+  \item (-) Only one TDM line: cannot move a sample to another line.
+  \item (-) Size limited by memory speed.
+  \item Hence it is combined with a space switch.
+\end{itemize}}
+
+% ====================================================================
+\T{4.4 ST, TS, STS and TST switches}
+
+\Q{Two-stage TS and ST switches, their drawbacks, and why a 3-stage STS or TST network solves them}{\m{2+6}\m{2+2+4}\m{4}\m{4+4}\m{1+4+1+10}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{82 Shr}, \bo{81 Bh}, 81 Ba, \bo{70 Ch}, \textit{\bo{69 Bh}}, \bo{69 Ch}, \bo{68 Bh}, \bo{65 Ma}, \bo{64 Po}}}
+
+\sbsr{0.52}{%
+\lead{Notation}
+\begin{itemize}
+  \item I$_{47}$ = input line 4, time slot 7. O$_{56}$ = output line 5, slot 6.
+\end{itemize}
+\lead{TS switch (time stage, then space stage)}
+\begin{itemize}
+  \item I$_{47}$ $\xrightarrow{\text{TSI}}$ slot 6 on line 4 $\xrightarrow{\text{S}}$ O$_{56}$.
+  \item \textbf{Drawback}: two calls from the \textbf{same input line} wanting the \textbf{same output slot} on different lines.
+  \begin{itemize}
+    \item I$_{47}\rightarrow$O$_{56}$ and I$_{42}\rightarrow$O$_{96}$: both need slot 6 on line 4 $\rightarrow$ second blocked.
+  \end{itemize}
+  \item Usable only when outlets are trunk groups (any channel will do).
+\end{itemize}
+\lead{ST switch (space stage, then time stage)}
+\begin{itemize}
+  \item I$_{47}$ $\xrightarrow{\text{S}}$ line 5, slot 7 $\xrightarrow{\text{TSI}}$ O$_{56}$.
+  \item \textbf{Drawback}: two calls in the \textbf{same input slot} on different lines wanting the \textbf{same output line}.
+  \begin{itemize}
+    \item I$_{47}\rightarrow$O$_{56}$ and I$_{87}\rightarrow$O$_{52}$: both need line 5 in slot 7 $\rightarrow$ second blocked.
+  \end{itemize}
+\end{itemize}}{%
+\figT{ch4_ts}
+{\color{sub}\footnotesize Time-space (TS) switch: TSI per input line, then an $N \times N$ space array (Gnanasivam Fig 5.22).}
+\lead{The 3-stage fix}
+\begin{itemize}
+  \item \textbf{STS}: S picks a free time switch, T moves the slot, S delivers.
+  \begin{itemize}
+    \item I$_{47}$ S$\rightarrow$ I$_{57}$ T$\rightarrow$ I$_{56}$ S$\rightarrow$ O$_{56}$.
+    \item I$_{42}$ S$\rightarrow$ I$_{92}$ T$\rightarrow$ I$_{96}$ S$\rightarrow$ O$_{96}$: no clash.
+  \end{itemize}
+  \item \textbf{TST}: T picks a free internal slot, S moves the line, T sets the final slot.
+  \begin{itemize}
+    \item I$_{47}$ T$\rightarrow$ I$_{46}$ S$\rightarrow$ I$_{56}$ T$\rightarrow$ O$_{56}$.
+    \item I$_{87}$ T$\rightarrow$ I$_{82}$ S$\rightarrow$ I$_{52}$ T$\rightarrow$ O$_{52}$: no clash.
+  \end{itemize}
+  \item Point: the middle stage gives a \textbf{choice of paths}, so a busy slot or line can be avoided.
+\end{itemize}
+\lead{Bigger networks (STTS, TSST, TSSST)}
+\begin{itemize}
+  \item When one space stage grows too large, split it into several stages: TSSST.
+  \item Extra stages keep crosspoints manageable for very large exchanges (No. 4 ESS is a time-space-time design for 100,000+ channels). \added
+\end{itemize}}
+
+\Q{STS (space-time-space) switch: operation (+Fig)}{\m{4}\m{2+6}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{82 Ch}}, \bo{72 Ch}} \gap$\cdot$\gap also inside every TST Vs STS question}
+
+\sbsr{0.5}{%
+\begin{itemize}
+  \item Stage 1: $N \times k$ space array, one TDM link per input.
+  \item Stage 2: $k$ time switches (TSM), one per array output.
+  \item Stage 3: $k \times N$ space array.
+  \item Call set-up: find a centre time switch with a \textbf{free write} in the incoming slot and a \textbf{free read} in the outgoing slot.
+  \item Each stage non-blocking $\rightarrow$ behaves like a three-stage space switch.
+  \item $k < N$ = space concentration; $k > N$ = space expansion.
+  \item Complexity $\approx$ $2kN$ crosspoints $+$ (memory bits)/100.
+\end{itemize}}{%
+\figT{ch4_sts}
+{\color{sub}\footnotesize STS switching structure (Gnanasivam Fig 5.23).}}
+
+\Q{TST (time-space-time) switch: operation (+Fig)}{\m{4}\m{2+5}\m{3+4}\m{2+6}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{82 Ch}}, \bo{79 Bh}, \bo{78 Bh}, 73 Shr} \gap$\cdot$\gap with its blocking probability, below}
+
+\sbsr{0.5}{%
+\begin{itemize}
+  \item Stage 1: inlet TSI on each incoming TDM link.
+  \item Stage 2: one $N \times N$ space switch, reconfigured \textbf{every internal time slot}.
+  \item Stage 3: outlet TSI on each outgoing link.
+  \item Sample held in the inlet TSI until an internal slot is found in which:
+  \begin{itemize}
+    \item the link from the inlet TSI is idle, and
+    \item the link to the outlet TSI is idle.
+  \end{itemize}
+  \item Crosses the space stage in that slot; held in the outlet TSI until the wanted outgoing slot.
+  \item Space stage works independently of external slots: $l$ internal slots need not equal $c$.
+  \begin{itemize}
+    \item $l < c$: time concentration. $l > c$: time expansion.
+    \item $l = 2c - 1$: strictly non-blocking.
+  \end{itemize}
+  \item Used in most digital exchanges (AXE 10, EWSD, E10B, C-DOT).
+\end{itemize}}{%
+\figT{ch4_tst}
+{\color{sub}\footnotesize Principle of TST switching (Gnanasivam Fig 5.24).}}
+
+\Q{Blocking probability of STS and TST switches (Lee graphs); show TST is lower}{\m{3}\m{3+4}\m{2+5}\m{6}\m{2+6}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, 80 Ba, \bo{79 Bh}, \bo{78 Bh}, 73 Shr, \bo{72 Ch}}}
+
+\sbsr{0.53}{%
+\lead{Lee graph rules}
+\begin{itemize}
+  \item $p$ = probability a link is busy (occupancy), $q = 1-p$.
+  \item Links in \textbf{series} (all needed): $B = 1 - q^n$.
+  \item Paths in \textbf{parallel} (any one will do): $B = p^n$.
+  \item Assumes links busy independently.
+\end{itemize}
+\lead{STS}
+\begin{itemize}
+  \item $k$ parallel paths (one per centre time switch), each needs 2 idle inter-stage links.
+  \item Space expansion $\beta = k/N$ $\rightarrow$ inter-stage link busy $p' = p/\beta$.
+  \[ B_{STS} = \left(1 - q'^{\,2}\right)^{k}, \quad q' = 1 - \frac{p}{\beta} \]
+\end{itemize}
+\lead{TST}
+\begin{itemize}
+  \item $l$ parallel paths (one per internal time slot), each needs 2 idle links.
+  \item Time expansion $\alpha = l/c$ $\rightarrow$ $p_1 = p/\alpha$.
+  \[ B_{TST} = \left(1 - q_1^{\,2}\right)^{l}, \quad q_1 = 1 - \frac{p}{\alpha} \]
+\end{itemize}}{%
+\figT{ch4_prob3}
+{\color{sub}\footnotesize Probability graph: $k$ parallel paths, 2 links each, $p' = p(n/k)$. Same shape for STS (k centre stages) and TST (l internal slots) (Gnanasivam Fig 5.12).}
+\lead{Why TST blocks less}
+\begin{itemize}
+  \item Same formula, different \textbf{exponent}: $k$ (number of centre switches, a few) Vs $l$ (internal slots, 32 to 1000s).
+  \item Base $(1-q^2) < 1$ $\rightarrow$ the bigger exponent wins.
+  \item Eg $p' = 0.5$: STS with $k = 8$: $0.75^8 = $ \mk{0.100}; TST with $l = 32$: $0.75^{32} = $ \mk{$1.0\times10^{-4}$}.
+  \item Expansion to cut $B$ further: time expansion = more memory (cheap); space expansion = more crosspoints (costly).
+  \item Bellamy, 2048 channels, $p = 0.1$, $B \le 0.002$: STS needs $k = 7$ ($B = 0.0018$); TST needs $l = 25$ ($B = 0.0011$).
+\end{itemize}}
+
+% ====================================================================
+\T{4.5 Comparison between TST and STS switch}
+
+\Q{Compare TST and STS switches used in digital exchanges}{\m{3}\m{4}\m{6}\m{8}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, \bo{75 Ch}, 75 Ash, 74 Ash, \bo{73 Ch}, 72 Ka, 71 Shr}}
+
+\sbsr{0.62}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}XX@{}}
+\hrow \thead{Point} & \thead{STS} & \thead{TST} \\
+Structure & time stage between two space stages & space stage between two time stages \\
+Paths & $k$ centre time switches & $l$ internal time slots \\
+Growth & space switch grows as square of lines & time switch grows linearly \\
+Expansion & space expansion: costly crosspoints & time expansion: cheap memory \\
+Blocking & higher for same cost & lower: many internal slots \\
+Cost & lower for small switches & lower for large, heavy-traffic switches \\
+Control & simpler & more complex (two TSIs per call) \\
+Peripherals & cannot be put on the time stage & tones, test gear attach at TSIs \\
+Delay & up to one frame & up to two frames \\
+Use & small exchanges & almost all large exchanges \\
+\end{tabularx}}{%
+\lead{Same capability}
+\begin{itemize}
+  \item Both can be designed with identical capacity and blocking.
+  \item One-to-one mapping exists between time-division and space-division networks.
+\end{itemize}
+\lead{The deciding factor}
+\begin{itemize}
+  \item As input loading $p$ rises, less concentration is acceptable $\rightarrow$ expansion needed.
+  \item Time expansion costs less than space expansion $\rightarrow$ TST wins at high load.
+  \item Small switch, light load $\rightarrow$ STS simpler.
+  \item Real choice also depends on modularity, testability, expandability.
+\end{itemize}}

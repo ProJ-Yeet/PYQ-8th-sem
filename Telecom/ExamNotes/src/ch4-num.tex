@@ -1,0 +1,309 @@
+\section*{4. Digital Switching: Numerical Problems \& Solutions}
+
+\T{Read this first}
+
+\sbs{%
+\lead{What the papers set}
+\begin{itemize}
+  \item \textbf{Three-stage crosspoint count}: 6 papers, always 5--8 marks.
+  \begin{itemize}
+    \item Usually ``arrays of 4 input lines and 5 second-stage arrays''.
+    \item That is Freeman's 16 $\times$ 16 textbook example: \textbf{4 first-stage arrays} is assumed.
+  \end{itemize}
+  \item \textbf{Clos redesign} of a blocking three-stage switch (\bo{78 Bh}).
+  \item \textbf{TDM space switch} read off a connection memory (74 Ash).
+  \item \textbf{TST time-slot sizing} and Lee blocking (80 Ba).
+\end{itemize}}{%
+\lead{The 4 formulas everything here is built on}
+\begin{itemize}
+  \item Three-stage crosspoints (Bellamy eq 5.1):
+  \[ N_X = 2Nk + k\left(\frac{N}{n}\right)^{2} \]
+  \item Clos strictly non-blocking: $k = 2n-1$.
+  \item Minimum non-blocking crosspoints, at $n=\sqrt{N/2}$:
+  \[ N_X(\min) = 4N\left(\sqrt{2N}-1\right) \]
+  \item Lee blocking (three-stage, STS, TST):
+  \[ B = \left(1-q'^{\,2}\right)^{k}, \quad q' = 1-p' \]
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+{\color{sub}\footnotesize Symbols: $N$ = inlets = outlets, $n$ = lines per first-stage array, $m = N/n$ = number of first-stage (and third-stage) arrays, $k$ = number of second-stage arrays. Every answer below is recomputed by \texttt{verify\_ch4.py}.}
+
+% ====================================================================
+\T{Problem 1: three-stage switch, n = 4, k = 4}
+
+\begin{asked}{\bo{72 Ch} \textperiodcentered{} Q5 \textperiodcentered{} [3+5]}
+What are the basic switching functions? Calculate and draw, how many cross points are found in three stage switching system, where as 3 stage, array of 4 input lines and 4 second stages array.
+\end{asked}
+{\color{sub}\footnotesize The paper gives no $N$. As in Freeman's worked example, take 4 first-stage arrays, so $N = 4 \times 4 = 16$. The basic switching functions (the [3]) are in Ch4 notes, 4.1.}
+
+\sbsr{0.52}{%
+\lead{Given}
+\begin{itemize}
+  \item $n = 4$ inputs per first-stage array, $m = 4$ arrays $\rightarrow N = 16$.
+  \item $k = 4$ second-stage arrays.
+\end{itemize}
+\lead{Step-by-step}
+\begin{itemize}
+  \item Stage 1: $m$ arrays of $n \times k$: $4 \times (4 \times 4) = 64$.
+  \item Stage 2: $k$ arrays of $m \times m$: $4 \times (4 \times 4) = 64$.
+  \item Stage 3 (mirror of stage 1): $4 \times (4 \times 4) = 64$.
+  \item Check with the formula: $2Nk + k(N/n)^2 = 2(16)(4) + 4(16) = 128 + 64$.
+  \item Single-stage $16 \times 16$ would need $N^2 = 256$.
+\end{itemize}}{%
+\lead{Final answer}
+\begin{itemize}
+  \item \mk{Total = 192 crosspoints} (64 + 64 + 64).
+  \item Saving over single stage: $(256-192)/256 = $ \mk{25\%}.
+  \item Draw: 4 blocks ($4\times4$) $\rightarrow$ 4 blocks ($4\times4$) $\rightarrow$ 4 blocks ($4\times4$), each first-stage block wired once to every middle block.
+\end{itemize}
+\figT{ch4_three_stage}
+{\color{sub}\footnotesize General three-stage structure (Gnanasivam Fig 5.11): $\alpha = N/n$ outer arrays, $k$ middle arrays.}}
+
+% ====================================================================
+\T{Problem 2: three-stage switch, n = 4, k = 5 (the most repeated one)}
+
+\begin{asked}{\texttt{\bo{79 Ch}} Q4 [3+5] \textperiodcentered{} 73 Shr Q5 [3+5]}
+What are the advantages of multi-stage switching over single-stage switching? Calculate and draw, How many cross points are found in three stages switching system, whereas 3 stages array of 4 input lines and 5 second stages array.
+\end{asked}
+{\color{sub}\footnotesize 73 Shr asks the same count with ``advantages and issues of PCM switching'' as the [3]. Freeman's example: 4 first-stage arrays, so a $16 \times 16$ switch.}
+
+\sbsr{0.52}{%
+\lead{Given}
+\begin{itemize}
+  \item $n = 4$, $m = 4$ $\rightarrow N = 16$; $k = 5$.
+\end{itemize}
+\lead{Step-by-step}
+\begin{itemize}
+  \item Stage 1: $m \cdot n \cdot k = 4 \times 4 \times 5 = 80$ (equals $Nk$).
+  \item Stage 2: $k \cdot m^2 = 5 \times 4 \times 4 = 80$ (five $4\times4$ arrays).
+  \item Stage 3: same as stage 1 $= 80$.
+  \item Formula: $2(16)(5) + 5(16/4)^2 = 160 + 80$.
+\end{itemize}}{%
+\lead{Final answer}
+\begin{itemize}
+  \item \mk{Total = 240 crosspoints}.
+  \item Single stage: 256 $\rightarrow$ saving only \mk{6.25\%} at this small size.
+  \item Not strictly non-blocking: Clos needs $k = 2n - 1 = 7$ $\rightarrow$ 336 crosspoints, \textbf{more} than 256.
+  \begin{itemize}
+    \item Multistage pays off only for large $N$ (see Problem 4).
+  \end{itemize}
+\end{itemize}
+\lead{Advantages of multistage (the [3])}
+\begin{itemize}
+  \item Fewer crosspoints for large $N$ $\rightarrow$ cheaper.
+  \item $k$ alternate paths $\rightarrow$ a failed crosspoint does not kill a connection.
+  \item Each link drives few crosspoints $\rightarrow$ less capacitive loading.
+  \item Cost: blocking becomes possible, path search needs control.
+\end{itemize}}
+
+% ====================================================================
+\T{Problem 3: three-stage switch, 4 arrays of 5 lines, k = 6}
+
+\begin{asked}{\bo{75 Ch} \textperiodcentered{} Q4 \textperiodcentered{} [3+6]}
+Differentiate between TST and STS switch. Design a three stage switching system having 4 stage array of 5 input line and 6 second stage array. Also calculate the total number of cross points of the switching system.
+\end{asked}
+{\color{sub}\footnotesize ``4 stage array of 5 input line'' = 4 first-stage arrays with 5 inputs each. The TST Vs STS part is in Ch4 notes, 4.4.}
+
+\sbsr{0.52}{%
+\lead{Given}
+\begin{itemize}
+  \item $m = 4$, $n = 5$ $\rightarrow N = 20$ inlets (and 20 outlets).
+  \item $k = 6$ second-stage arrays, each $m \times m = 4 \times 4$.
+\end{itemize}
+\lead{Design}
+\begin{itemize}
+  \item Stage 1: 4 arrays of $5 \times 6$.
+  \item Stage 2: 6 arrays of $4 \times 4$.
+  \item Stage 3: 4 arrays of $6 \times 5$.
+\end{itemize}
+\lead{Step-by-step}
+\begin{itemize}
+  \item Stage 1: $4 \times 5 \times 6 = 120$.
+  \item Stage 2: $6 \times 4 \times 4 = 96$.
+  \item Stage 3: $4 \times 6 \times 5 = 120$.
+\end{itemize}}{%
+\lead{Final answer}
+\begin{itemize}
+  \item \mk{Total = 336 crosspoints}.
+  \item Formula check: $2(20)(6) + 6(20/5)^2 = 240 + 96 = 336$.
+  \item Single stage $20 \times 20 = 400$ $\rightarrow$ saving \mk{16\%}.
+  \item Blocking: $k = 6 < 2n-1 = 9$, so the design can block.
+\end{itemize}}
+
+% ====================================================================
+\T{Problem 4: 200 x 200 switch, then Clos redesign}
+
+\begin{asked}{\bo{78 Bh} \textperiodcentered{} Q4 \textperiodcentered{} [8]}
+Design a three-stage, 200$\times$200 switch with division of input lines (N = 200) into groups with each group of n = 20 lines. Use k number of crossbars in the middle stage where k = 4. Also, redesign this three stage 200$\times$200 switch using Clos criteria with a minimum number of cross points.
+\end{asked}
+
+\sbsr{0.5}{%
+\lead{Part 1: given design}
+\begin{itemize}
+  \item $N = 200$, $n = 20$ $\rightarrow m = 200/20 = 10$ arrays per outer stage.
+  \item $k = 4$ middle crossbars.
+  \item Stage 1: 10 arrays of $20 \times 4$ $= 10 \times 80 = 800$.
+  \item Stage 2: 4 arrays of $10 \times 10$ $= 4 \times 100 = 400$.
+  \item Stage 3: 10 arrays of $4 \times 20$ $= 800$.
+  \item \mk{Total = 2000 crosspoints} (single stage: $200^2 = 40{,}000$).
+  \item Strongly blocking: only 4 paths, while up to 19 other inlets of the same group can be busy.
+\end{itemize}
+\lead{Part 2a: Clos with the same n = 20}
+\begin{itemize}
+  \item $k = 2n - 1 = 39$.
+  \item $N_X = 2(200)(39) + 39(10)^2 = 15{,}600 + 3{,}900 = 19{,}500$.
+\end{itemize}}{%
+\lead{Part 2b: Clos with minimum crosspoints}
+\begin{itemize}
+  \item Optimum group size $n = \sqrt{N/2} = \sqrt{100} = 10$.
+  \item $k = 2n - 1 = 19$; $m = 200/10 = 20$ arrays.
+  \item Stage 1: 20 arrays of $10 \times 19$ $= 3{,}800$.
+  \item Stage 2: 19 arrays of $20 \times 20$ $= 7{,}600$.
+  \item Stage 3: 20 arrays of $19 \times 10$ $= 3{,}800$.
+  \item \mk{Total = 15,200 crosspoints}.
+  \item Check: $4N(\sqrt{2N}-1) = 800 \times (20-1) = 15{,}200$.
+\end{itemize}
+\lead{Final answer}
+\begin{itemize}
+  \item Given design: 2000 crosspoints, blocking.
+  \item Clos minimum: $n = 10$, $k = 19$, \mk{15,200} crosspoints, strictly non-blocking.
+  \item Still \mk{62\%} fewer than the 40,000 of a single stage.
+\end{itemize}}
+
+% ====================================================================
+\T{Problem 5: TDM space switch from a connection memory}
+
+\begin{asked}{74 Ash \textperiodcentered{} Q4 \textperiodcentered{} [5+1+2]}
+Design space switch with following input trunks, output trunks and connection memory. How many virtual paths are required in this switch? Write down each output channels of output trucks in time t0 to t3, with respect to decode logic.
+
+{\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{|c|*{20}{c|}}
+  \hline
+  Input trunk & \multicolumn{4}{c|}{I$_1$} & \multicolumn{4}{c|}{I$_2$} & \multicolumn{4}{c|}{I$_3$} & \multicolumn{4}{c|}{I$_4$} & \multicolumn{4}{c|}{I$_5$} \\ \hline
+  Channels & A$_4$ & A$_3$ & A$_2$ & A$_1$ & B$_4$ & B$_3$ & B$_2$ & B$_1$ & C$_4$ & C$_3$ & C$_2$ & C$_1$ & D$_4$ & D$_3$ & D$_2$ & D$_1$ & E$_4$ & E$_3$ & E$_2$ & E$_1$ \\ \hline
+\end{tabular}
+
+\vspace{3pt}
+\begin{tabular}{|c|*{20}{c|}}
+  \hline
+  Connection memory & \multicolumn{5}{c|}{O$_1$} & \multicolumn{5}{c|}{O$_2$} & \multicolumn{5}{c|}{O$_3$} & \multicolumn{5}{c|}{O$_4$} \\ \hline
+  $t_0$ & 0&0&1&0&0 & 0&1&0&0&0 & 1&0&0&0&0 & 0&0&0&1&0 \\ \hline
+  $t_1$ & 1&0&0&0&0 & 0&0&1&0&0 & 0&1&0&0&0 & 0&0&0&0&1 \\ \hline
+  $t_2$ & 0&0&0&0&1 & 0&0&0&1&0 & 0&0&1&0&0 & 1&0&0&0&0 \\ \hline
+  $t_3$ & 0&1&0&0&0 & 1&0&0&0&0 & 0&0&0&1&0 & 0&0&1&0&0 \\ \hline
+\end{tabular}
+
+(connection memory $\rightarrow$ decode logic)}
+\end{asked}
+{\color{sub}\footnotesize Paper prints ``output trucks'' for ``output trunks''. Reading convention used (state it in the exam): bit $j$ of each 5-bit word, left to right, enables input trunk I$_j$; channel subscript 1 arrives first, so A$_1$ is in $t_0$, A$_2$ in $t_1$, and so on.}
+
+\sbsr{0.47}{%
+\lead{Design}
+\begin{itemize}
+  \item 5 input trunks $\times$ 4 output trunks $\rightarrow$ $5 \times 4$ gate matrix = \mk{20 crosspoints} (AND gates).
+  \item Each output column has a 5-bit control word per time slot.
+  \item Exactly one bit is 1 $\rightarrow$ one input gated to that output in that slot.
+  \item Control memory read cyclically by a time-slot counter ($t_0 \rightarrow t_3$, repeat each frame).
+\end{itemize}
+\lead{Virtual paths}
+\begin{itemize}
+  \item 4 connections per slot $\times$ 4 slots = \mk{16 virtual paths} per frame.
+  \item Time-shared over only 20 physical crosspoints.
+  \item Channels never change slot: a space switch cannot move A$_2$ out of $t_1$.
+\end{itemize}}{%
+\figT{ch4_space_sw}
+{\color{sub}\footnotesize Time-division space switch: gate-select memory drives the crosspoint gates (Gnanasivam Fig 5.20).}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.5}{%
+\lead{Decode, slot by slot}
+\begin{itemize}
+  \item $t_0$: O$_1 \leftarrow$ I$_3$, O$_2 \leftarrow$ I$_2$, O$_3 \leftarrow$ I$_1$, O$_4 \leftarrow$ I$_4$ (I$_5$ idle).
+  \item $t_1$: O$_1 \leftarrow$ I$_1$, O$_2 \leftarrow$ I$_3$, O$_3 \leftarrow$ I$_2$, O$_4 \leftarrow$ I$_5$ (I$_4$ idle).
+  \item $t_2$: O$_1 \leftarrow$ I$_5$, O$_2 \leftarrow$ I$_4$, O$_3 \leftarrow$ I$_3$, O$_4 \leftarrow$ I$_1$ (I$_2$ idle).
+  \item $t_3$: O$_1 \leftarrow$ I$_2$, O$_2 \leftarrow$ I$_1$, O$_3 \leftarrow$ I$_4$, O$_4 \leftarrow$ I$_3$ (I$_5$ idle).
+\end{itemize}}{%
+\lead{Final answer: output channels}
+\par
+\begin{tabular}{@{}lcccc@{}}
+\hrow \thead{Trunk} & \thead{$t_0$} & \thead{$t_1$} & \thead{$t_2$} & \thead{$t_3$} \\
+O$_1$ & C$_1$ & A$_2$ & E$_3$ & B$_4$ \\
+O$_2$ & B$_1$ & C$_2$ & D$_3$ & A$_4$ \\
+O$_3$ & A$_1$ & B$_2$ & C$_3$ & D$_4$ \\
+O$_4$ & D$_1$ & E$_2$ & A$_3$ & C$_4$ \\
+\end{tabular}
+\begin{itemize}
+  \item Written as streams (last slot left): O$_1$ = B$_4$ E$_3$ A$_2$ C$_1$, O$_2$ = A$_4$ D$_3$ C$_2$ B$_1$, O$_3$ = D$_4$ C$_3$ B$_2$ A$_1$, O$_4$ = C$_4$ A$_3$ E$_2$ D$_1$.
+\end{itemize}}
+
+% ====================================================================
+\T{Problem 6: TST switch, 120-slot secondary multiplex}
+
+\begin{asked}{80 Ba \textperiodcentered{} Q4(b) \textperiodcentered{} [6]}
+A TST network is used in a digital switch and the secondary multiplex contains 120 time slots. How many time slots would be included in the time multiplexed space stage for non-blocking operation? What would be the blocking probability if the time multiplexed space stage contained 120 time slots, 150 time slots, and 200 time slots?
+\end{asked}
+{\color{sub}\footnotesize The paper gives no channel loading, so the blocking part cannot be answered as printed. Assume a heavily loaded trunk switch, $p = 0.9$ erlang per channel (the loading Bellamy uses for the same question, Problem 5.11), and say so in the answer. The method is what earns the marks.} \added
+
+\sbsr{0.5}{%
+\lead{Given}
+\begin{itemize}
+  \item External slots per frame $c = 120$.
+  \item Space-stage slots $l$ = 120, 150, 200 (to test).
+  \item Channel occupancy $p = 0.9$ (assumed).
+\end{itemize}
+\lead{Formula (Bellamy eq 5.16)}
+\begin{itemize}
+  \item Time expansion $\alpha = l/c$.
+  \item Internal link busy: $p_1 = p/\alpha = p\,c/l$; $q_1 = 1 - p_1$.
+  \item $B = \left(1 - q_1^{\,2}\right)^{l}$: $l$ parallel paths, each needing 2 idle links.
+\end{itemize}
+\lead{Non-blocking}
+\begin{itemize}
+  \item TST is the time analogue of Clos: $l = 2c - 1$.
+  \item $l = 2(120) - 1 = $ \mk{239 time slots}.
+\end{itemize}}{%
+\lead{Step-by-step}
+\begin{itemize}
+  \item $l = 120$: $\alpha = 1$, $p_1 = 0.9$, $q_1 = 0.1$, $q_1^2 = 0.01$.
+  \begin{itemize}
+    \item $B = 0.99^{120} = $ \mk{0.299}.
+  \end{itemize}
+  \item $l = 150$: $\alpha = 1.25$, $p_1 = 0.72$, $q_1 = 0.28$, $q_1^2 = 0.0784$.
+  \begin{itemize}
+    \item $B = 0.9216^{150} = $ \mk{$4.80 \times 10^{-6}$}.
+  \end{itemize}
+  \item $l = 200$: $\alpha = 1.667$, $p_1 = 0.54$, $q_1 = 0.46$, $q_1^2 = 0.2116$.
+  \begin{itemize}
+    \item $B = 0.7884^{200} = $ \mk{$2.24 \times 10^{-21}$}.
+  \end{itemize}
+\end{itemize}
+\lead{Final answer}
+\begin{itemize}
+  \item Non-blocking needs 239 slots.
+  \item With $p = 0.9$: $B \approx 0.30$, $4.8\times10^{-6}$, $2.2\times10^{-21}$.
+  \item Lesson: modest time expansion (25\%) already makes blocking negligible, and time expansion is cheap (memory), which is why TST beats STS at high load.
+\end{itemize}}
+
+% ====================================================================
+\T{Problem 7: when is a digital switch non-blocking? (worked example)}
+
+\begin{asked}{\bo{80 Bh} \textperiodcentered{} Q5 \textperiodcentered{} [3+5]}
+What is blocking and non-blocking switching system? At which condition digital switch work as no blocking? Explain with example.
+\end{asked}
+
+\sbs{%
+\lead{Condition}
+\begin{itemize}
+  \item Single-stage $N \times N$: always non-blocking ($N^2$ crosspoints).
+  \item Three-stage (or STS): non-blocking if middle arrays $k \ge 2n - 1$ (Clos).
+  \item TST: non-blocking if space-stage slots $l \ge 2c - 1$.
+\end{itemize}
+\lead{Example: 16 x 16 switch, n = 4}
+\begin{itemize}
+  \item Worst case: other $n-1 = 3$ inlets of my first-stage array busy on 3 middle arrays.
+  \item The $n-1 = 3$ other outlets of my third-stage array busy via 3 \textbf{different} middle arrays.
+  \item 6 middle arrays unusable $\rightarrow$ the 7th is free: $k = 2(4) - 1 = $ \mk{7}.
+  \item With $k = 5$ (Problem 2) and inlet load $p = 0.1$: $p' = pn/k = 0.08$, $B = (1-0.92^2)^5 = $ \mk{$8.55\times10^{-5}$}: small, not zero.
+\end{itemize}}{%
+\figT{ch4_nonblock_worst}
+{\color{sub}\footnotesize Worst case for a Clos network: $n-1$ busy links out of the first stage plus $n-1$ busy links into the third stage block $2n-2$ middle arrays (Bellamy Fig 5.7).}}

@@ -1,0 +1,275 @@
+\section{Signaling System}
+
+{\color{sub}\footnotesize Syllabus: 4 hours, 7 marks \gap$\cdot$\gap 5.1 Classification: CAS and CCS \gap$\cdot$\gap 5.2 ITU Common Channel Signaling System \#7 (SS7) \gap$\cdot$\gap asked in 26 of 31 papers \gap$\cdot$\gap no numericals}
+
+\T{Read this first}
+
+\sbs{%
+\lead{What carries this chapter}
+\begin{itemize}
+  \item The standard 8: ``What is CCS / why is signaling important (2)'' + ``SS7 protocol stack / architecture (6)''.
+  \begin{itemize}
+    \item Signaling, CAS vs CCS: \tS{16}.
+    \item SS7 protocol stack and architecture: \tS{13}.
+  \end{itemize}
+  \item Next: SS7 network elements (SSP, STP, SCP) and link types (\tF{6}); call set-up with SS7 (\tF{4}).
+  \item Detail questions: MTP levels and signal units, SCCP (\tP{3}).
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item CAS sends control \textbf{in or beside each voice channel}.
+  \item CCS moves all control onto a \textbf{separate shared data network}.
+  \item SS7 is that network: packets (signal units) between signaling points, layered like OSI.
+  \item Draw the \textbf{stack} (MTP1-3, SCCP, TUP / ISUP, TCAP) and the \textbf{network} (SSP, STP pairs, SCP). Those two figures answer most questions.
+\end{itemize}}
+
+%=====================================================================
+\T{5.1 Signaling: importance, forms and classification}
+
+\Q{What is signaling? Why is it important? Explain its forms and types in a telecom network}{\m{10}\m{2+5}\m{2}\m{1+2}}
+{\color{sub}\footnotesize \tS{16} (with CAS vs CCS below) \gap \texttt{\bo{81 Ch}}, \bo{72 Ch}, \bo{71 Ch}, \bo{78 Bh}, 81 Ba, 74 Ash, 71 Shr \gap$\cdot$\gap 78 Bh adds ``signaling activities in a telephone system''}
+
+\sbs{%
+\lead{Definition and importance}
+\begin{itemize}
+  \item \textbf{Signaling:} exchange of control information to set up, supervise, release and bill a call.
+  \item Without it: no dial tone, no digit transfer, no ringing, no busy indication, no charging.
+  \item Lets exchanges of different makes and countries cooperate.
+  \item Enables features: call forwarding, roaming, free-phone, prepaid, number portability.
+\end{itemize}
+\lead{Signaling activities in one call}
+\begin{itemize}
+  \item Off-hook (seize) $\rightarrow$ dial tone $\rightarrow$ digits.
+  \item Exchange-to-exchange: route selection, trunk seizure, address.
+  \item Ringing to called, ringback to caller (or busy tone).
+  \item Answer $\rightarrow$ start charging; on-hook $\rightarrow$ release, stop charging.
+\end{itemize}}{%
+\lead{Classification by function}
+\begin{itemize}
+  \item \textbf{Supervisory:} line state (idle, seize, answer, clear).
+  \item \textbf{Address:} the dialled digits.
+  \item \textbf{Information / call progress:} tones, announcements.
+  \item \textbf{Management:} congestion, maintenance, routing updates.
+\end{itemize}
+\lead{Classification by where}
+\begin{itemize}
+  \item \textbf{Subscriber loop signaling:} phone $\leftrightarrow$ local exchange (dc loop, pulse, DTMF, ringing).
+  \item \textbf{Inter-exchange (trunk) signaling:} exchange $\leftrightarrow$ exchange.
+  \item \textbf{Intra-exchange / register signaling} inside one switch.
+\end{itemize}
+\lead{Classification by channel}
+\begin{itemize}
+  \item \textbf{Channel associated (CAS):} in-band, out-of-band, or a time slot tied to the voice channel.
+  \item \textbf{Common channel (CCS):} separate signaling link for many trunks; SS7.
+\end{itemize}}
+
+\Q{Channel associated (in-channel) vs common channel signaling. Why is CCS preferred? How does CCS give faster call set-up and better trunking efficiency?}{\m{5}\m{4}\m{4+4}\m{3+5}\m{6+2}}
+{\color{sub}\footnotesize \tS{16} (counted with the question above) \gap \texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, \texttt{\bo{79 Ch}}, \bo{73 Ch}, \bo{75 Ch}, \bo{69 Ch}, \bo{79 Bh}, 71 Shr, 75 Ash}
+
+\sbsr{0.47}{%
+\figT{ch5_outband}
+{\color{sub}\footnotesize Out-band CAS on an FDM circuit: 3850 Hz signaling tone outside the 300 to 3400 Hz speech band. Gnanasivam Fig 7.4.}
+\lead{CAS (in-channel)}
+\begin{itemize}
+  \item Signals travel with their own voice channel.
+  \item \textbf{In-band:} tones inside 300 to 3400 Hz (SF 2600 Hz, MF R1 / R2).
+  \begin{itemize}
+    \item (+) passes any voice path. (-) talk-off, only when no speech.
+  \end{itemize}
+  \item \textbf{Out-band:} 3825 / 3850 Hz, just above the speech band.
+  \item \textbf{Digital CAS:} bit-robbing (T1) or time slot 16 (E1).
+\end{itemize}}{%
+\lead{CCS (common channel)}
+\begin{itemize}
+  \item One dedicated data link carries signaling for hundreds of trunks.
+  \item Messages carry a label (circuit code) saying which trunk they refer to.
+\end{itemize}
+\lead{CAS vs CCS}
+\par\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow & \thead{CAS} & \thead{CCS} \\
+Path & with voice circuit & separate link \\
+Set-up time & slow, seconds (MF digit by digit) & fast, $<$ 1 s (whole message) \\
+During call & limited, no speech overlap & any time, both ways \\
+Capacity & few fixed signals & rich message set \\
+Fraud & tones can be faked (blue box) & users cannot reach the link \\
+Trunk use & trunk seized during set-up & trunk seized only after called is free \\
+Cost & per-trunk signaling equipment & shared, cheaper per trunk \\
+\end{tabularx}
+\lead{Why CCS wins}
+\begin{itemize}
+  \item \textbf{Faster set-up:} all digits in one message at kbit/s, no per-digit tone exchange.
+  \item \textbf{Better trunking efficiency:} voice trunk reserved only once the called party is found free $\rightarrow$ fewer trunks idle in set-up, busy calls never seize a trunk.
+  \item Signaling during conversation; database queries (free-phone, roaming).
+  \item Central management; ISDN and IN services.
+  \item (-) one failed link affects many trunks $\rightarrow$ duplicated links, STP pairs; continuity check needed because the voice path is not tested by signaling.
+\end{itemize}}
+
+\Q{Explain the design considerations for an in-channel multi-frequency signaling system}{\m{4}}
+{\color{sub}\footnotesize 1/31 \gap 76 Ash}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Frequency choice:} inside the voice band so any channel passes them, but where speech energy is low.
+  \item \textbf{Two-out-of-$n$ code} (MF: 2 of 6 tones) $\rightarrow$ validity check, speech rarely produces exactly two.
+  \item Tones not harmonics of each other $\rightarrow$ no false detection from distortion.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{Talk-off guard:} minimum duration, guard circuits comparing tone and broadband energy.
+  \item \textbf{Level and twist limits;} receiver must tolerate line loss and frequency drift.
+  \item \textbf{Compelled vs non-compelled} sequence (R2 is compelled: each forward signal acknowledged) \added{}.
+  \item Speed: about 7 to 10 digits/s.
+\end{itemize}}
+
+%=====================================================================
+\T{5.2 SS7: protocol stack}
+
+\Q{Explain the common channel signaling system 7 (SS7) protocol structure / stack with block diagram. Compare it with the OSI layers}{\m{8}\m{6+2}\m{2+6}\m{2+5}\m{3+5}}
+{\color{sub}\footnotesize \tS{13} \gap \texttt{\bo{82 Ch}}, \texttt{\bo{81 Ch}}, \bo{74 Ch}, \bo{73 Ch}, \bo{72 Ch}, \bo{70 Ch}, \bo{69 Ch}, \bo{80 Bh}, \bo{78 Bh}, \bo{75 Ch}, 81 Ba, 76 Ash, 74 Ash \gap$\cdot$\gap variants: ``working principle of SS7'', ``(+) of SS7'', ``reason behind the development of SS7''}
+
+\sbsr{0.5}{%
+\figT{ch5_ss7_stack}
+{\color{sub}\footnotesize OSI vs SS7 protocol architecture. Gnanasivam Fig 7.14.}
+\lead{Why SS7 was developed}
+\begin{itemize}
+  \item CCITT No.\,6 (1970s) was analog-era, 28-bit units, limited.
+  \item Digital exchanges and ISDN needed a fast, packet-based, layered, international standard.
+  \item SS7 (CCITT 1980, ITU-T Q.700 series): 64 kbit/s links, variable-length messages, database access.
+\end{itemize}}{%
+\lead{Levels 1 to 3: MTP (network service part with SCCP)}
+\begin{itemize}
+  \item \textbf{MTP 1 (signaling data link):} physical layer; 64 kbit/s (E1 slot 16 or T1 56 kbit/s), bidirectional.
+  \item \textbf{MTP 2 (signaling link):} data link; framing with flags, CRC-16 error detection, retransmission, sequence numbers, link alignment, error rate monitoring.
+  \item \textbf{MTP 3 (signaling network):} routing by point codes, message discrimination / distribution, link and route management, rerouting on failure.
+\end{itemize}
+\lead{Level 4: user / application parts}
+\begin{itemize}
+  \item \textbf{SCCP:} adds connectionless + connection-oriented service and \textbf{global title translation} (route on dialled digits, not point codes). MTP 3 + SCCP $=$ NSP $\approx$ OSI layer 3.
+  \item \textbf{TUP:} telephone user part, basic call control (older).
+  \item \textbf{ISUP:} ISDN user part, call set-up / release for voice and data; replaces TUP.
+  \item \textbf{TCAP:} transaction capabilities; queries to databases (free-phone, prepaid, roaming via MAP, INAP).
+  \item \textbf{OMAP:} operation, maintenance and administration; \textbf{DUP:} data user part.
+\end{itemize}
+\lead{Mapping to OSI}
+\begin{itemize}
+  \item MTP1 = L1, MTP2 = L2, MTP3 + SCCP = L3.
+  \item TCAP = L7 (via ISP for L4 to L6, mostly empty); ISUP / TUP sit directly on MTP3 (span L4 to L7).
+\end{itemize}}
+
+\Q{Purpose of the message transfer part; functions and frame formats of MTP levels 1, 2 and 3; format of MTP-L2 signal units; addressing of the signaling units}{\m{4}\m{6+4}\m{2+6}}
+{\color{sub}\footnotesize \tP{3} \gap \bo{79 Bh}, 76 Ash, 72 Ka}
+
+\sbsr{0.52}{%
+\figT{ch5_signal_units}
+{\color{sub}\footnotesize FISU, LSSU and MSU formats (bits). Gnanasivam Fig 7.15.}}{%
+\lead{Three signal units (MTP 2)}
+\begin{itemize}
+  \item \textbf{FISU} (fill-in): no payload; sent when idle $\rightarrow$ link stays aligned and errors are monitored.
+  \item \textbf{LSSU} (link status): status field (alignment, out of service, busy).
+  \item \textbf{MSU} (message): carries user part messages in SIF.
+\end{itemize}
+\lead{Fields}
+\begin{itemize}
+  \item \textbf{Flag} 01111110: start/end of unit.
+  \item \textbf{BSN / BIB:} backward sequence number + indicator: acknowledgement / negative ack.
+  \item \textbf{FSN / FIB:} forward sequence number + indicator of this unit.
+  \item \textbf{LI} (length indicator): 0 = FISU, 1 or 2 = LSSU, $>2$ = MSU.
+  \item \textbf{SIO} (service information octet): which user part (ISUP, SCCP, TUP) + national / international.
+  \item \textbf{SIF:} the message; starts with the \textbf{routing label}.
+  \item \textbf{CRC} 16 bits.
+\end{itemize}
+\lead{Addressing (routing label in SIF)}
+\begin{itemize}
+  \item \textbf{DPC} destination point code, \textbf{OPC} originating point code (14 bits ITU, 24 bits ANSI).
+  \item \textbf{SLS} signaling link selection: load sharing across links.
+  \item ISUP also carries \textbf{CIC}: which voice trunk the message concerns.
+\end{itemize}}
+
+\Q{Explain the signaling connection control part (SCCP) and its message structure}{\m{2+6}}
+{\color{sub}\footnotesize \tP{1} \gap 73 Shr}
+
+\sbs{%
+\lead{SCCP}
+\begin{itemize}
+  \item Sits on MTP 3; together they form the network service part.
+  \item Adds what MTP lacks:
+  \begin{itemize}
+    \item Addressing by \textbf{subsystem number (SSN)} $\rightarrow$ reach an application (HLR, 800 database) inside a node.
+    \item \textbf{Global title translation:} route on a number (eg dialled 1-800 digits) to the right point code.
+    \item Four classes: 0 basic connectionless, 1 sequenced connectionless, 2 basic connection-oriented, 3 with flow control.
+  \end{itemize}
+\end{itemize}}{%
+\lead{Message structure (inside MSU SIF)}
+\begin{itemize}
+  \item Routing label (DPC, OPC, SLS).
+  \item \textbf{Message type} code (eg UDT unitdata, CR connection request, CC confirm, DT1 data, RLSD released).
+  \item \textbf{Mandatory fixed part:} fixed-length parameters (eg protocol class).
+  \item \textbf{Mandatory variable part:} pointers + called / calling party address (SSN, point code, global title).
+  \item \textbf{Optional part:} tagged parameters (name, length, value), ends with end-of-optional octet.
+\end{itemize}}
+
+%=====================================================================
+\T{5.3 SS7: network architecture, nodes and links}
+
+\Q{Explain the CCS7 network architecture: major building blocks, signaling points (SSP, STP, SCP) and their roles, and the types of signaling links; CCS7 terminology}{\m{4+4}\m{5+3}\m{4}}
+{\color{sub}\footnotesize \tF{6} \gap \texttt{\bo{81 Ch}}, \texttt{\bo{80 Ch}}, \texttt{82 Shr}, \bo{81 Bh}, \bo{80 Bh}, 70 Asa}
+
+\sbsr{0.47}{%
+\figT{ch5_ss7_network}
+{\color{sub}\footnotesize Typical SS7 network: SSPs, mated STP pairs, SCPs. Gnanasivam Fig 7.12.}
+\lead{Signaling points}
+\begin{itemize}
+  \item \textbf{SP:} any node with SS7, identified by a \textbf{point code}.
+  \item \textbf{SSP} (service switching point): telephone exchange; originates / terminates ISUP, sends TCAP queries.
+  \item \textbf{STP} (signal transfer point): packet switch of the SS7 network; routes MSUs, does global title translation, screening. Deployed in \textbf{mated pairs}.
+  \item \textbf{SCP} (service control point): database (free-phone, calling card, HLR, number portability); answers TCAP queries. Also paired.
+\end{itemize}}{%
+\figT{ch5_link_types}
+{\color{sub}\footnotesize Link types A to F between STPs, SCPs and SSPs. Gnanasivam Fig 7.13.}
+\lead{Link types}
+\begin{itemize}
+  \item \textbf{A} (access): SSP / SCP to its home STP pair.
+  \item \textbf{B} (bridge): between STP pairs of the same level.
+  \item \textbf{C} (cross): between the two STPs of a mated pair; used only on failure.
+  \item \textbf{D} (diagonal): between STP pairs of different hierarchy levels.
+  \item \textbf{E} (extended): SSP to a remote STP pair (extra reliability).
+  \item \textbf{F} (fully associated): direct SSP to SSP, bypassing STPs, heavy traffic.
+\end{itemize}
+\lead{Terminology}
+\begin{itemize}
+  \item \textbf{Linkset:} links between two adjacent SPs (up to 16). \textbf{Route / routeset:} linksets to a destination.
+  \item \textbf{Point code, CIC, SLS, global title, subsystem} as in the MTP / SCCP answers.
+  \item Signaling modes: \textbf{associated} (link parallels the trunk), \textbf{non-associated}, \textbf{quasi-associated} (via one STP, the SS7 norm).
+\end{itemize}}
+
+%=====================================================================
+\T{5.4 Call set-up and release with SS7}
+
+\Q{Explain the basic call set-up and release using SS7 (sequence of steps during a call)}{\m{6}\m{7}\m{2+6}}
+{\color{sub}\footnotesize \tF{4} \gap \texttt{\bo{79 Ch}}, \bo{76 Ch}, 80 Ba, 75 Ash}
+
+\sbs{%
+\lead{Set-up (ISUP, SSP A to SSP B via STP)}
+\begin{enumerate}
+  \item Caller dials; SSP A analyses digits, picks a free trunk to B (CIC).
+  \item A sends \textbf{IAM} (initial address message: called / calling number, CIC) via STP to B.
+  \item B checks the called line: free $\rightarrow$ rings it, sends \textbf{ACM} (address complete) back.
+  \item A connects ringback tone to caller over the reserved trunk.
+  \item Called answers $\rightarrow$ B sends \textbf{ANM} (answer); both cut through the speech path; charging starts.
+\end{enumerate}
+\lead{If busy}
+\begin{itemize}
+  \item B returns \textbf{REL} (cause: user busy) instead of ACM $\rightarrow$ A plays busy tone, trunk never used for speech.
+\end{itemize}}{%
+\lead{Release}
+\begin{enumerate}
+  \item Either party hangs up; its exchange sends \textbf{REL} (release).
+  \item Other exchange frees the trunk, replies \textbf{RLC} (release complete).
+  \item Charging stops; CIC is idle again.
+\end{enumerate}
+\lead{Notes for full marks}
+\begin{itemize}
+  \item All messages go over the signaling network, never the voice trunk.
+  \item Optional \textbf{continuity check} (COT) tests the voice path.
+  \item Free-phone / roaming: SSP first sends a TCAP query to the SCP to translate the number, then IAM.
+  \item Draw: two SSPs, an STP pair, trunk between SSPs, arrows IAM, ACM, ANM, REL, RLC.
+\end{itemize}}

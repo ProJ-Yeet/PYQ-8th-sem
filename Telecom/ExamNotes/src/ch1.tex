@@ -1,0 +1,400 @@
+\section{Telecommunication Networks}
+
+{\color{sub}\footnotesize Syllabus: 4 hours, 7 marks \gap$\cdot$\gap 1.1 Evolution of telecommunications \gap$\cdot$\gap 1.2 Classification of switching system \gap$\cdot$\gap asked in 26 of 31 papers}
+
+\T{Read this first}
+
+\sbs{%
+\lead{What carries this chapter}
+\begin{itemize}
+  \item \textbf{One 8-mark question, every year:} ``What is telecommunication? Explain its evolution'' (\tS{9}).
+  \begin{itemize}
+    \item Opens with a \textbf{definition} (CCITU Geneva 1992 / Nepal Act wording) for 2 marks.
+    \item Then the \textbf{evolution told through switching}: manual $\rightarrow$ Strowger $\rightarrow$ crossbar $\rightarrow$ SPC $\rightarrow$ digital.
+  \end{itemize}
+  \item Second favourite: \textbf{telephone exchange}, its types and functions (\tF{7}).
+  \item Back papers add \textbf{Nepal since 1913} (\tF{5}) and the \textbf{switching hierarchy} (\tF{4}).
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Fully connecting $n$ users needs $n(n-1)/2$ links.
+  \begin{itemize}
+    \item 50 users $\rightarrow$ 1225 links. Not buildable.
+  \end{itemize}
+  \item A \textbf{switching system} (exchange) cuts this to \textbf{one line per user}.
+  \item Every later step (automatic, electronic, digital) = a cheaper, faster, smarter way to do that switching.
+  \item Examiner pairs: definition + evolution; exchange + its types; classification + functions of digital switching.
+\end{itemize}}
+
+%=====================================================================
+\T{1.1 Definition and evolution of telecommunication}
+
+\Q{What is telecommunication? Explain its evolution with reference to the development of switching systems}{\m{2+6}\m{8}\m{7}\m{2+10}}
+{\color{sub}\footnotesize \tS{9} \gap \texttt{\bo{82 Ch}}, \texttt{\bo{79 Ch}}, \texttt{\bo{81 Ch}}, \texttt{82 Shr}, \bo{81 Bh}, \bo{75 Ch}, \bo{69 Ch}, 71 Shr, \textit{\bo{69 Bh}} \gap$\cdot$\gap variants: ``major milestones'', ``telegraphy to fiber optics and wireless: the key breakthroughs'', ``evolution until the telephone''}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Tele} (Greek, ``at a distance'') + \textbf{communication} (exchange of information).
+  \item \textbf{ITU (CCITU, Geneva 1992) wording:} any transmission, emission or reception of signs, signals, writing, images, sounds or intelligence of any nature by wire, radio, optical or other electromagnetic systems.
+  \item \textbf{Nepal Telecommunications Act 2053, Sec 2(a):} same wording, ``through the agency of electricity or electromagnetism'', whether or not the signal is rearranged or computed on the way.
+  \item In one line: electronic transfer of voice, data, text, image or video over distance.
+\end{itemize}
+}{%
+\lead{Why switching drove the evolution}
+\begin{itemize}
+  \item Point-to-point: $n$ entities need $L = n(n-1)/2$ links.
+  \begin{itemize}
+    \item 5 users $\rightarrow$ 10 links; 50 users $\rightarrow$ 1225 links.
+  \end{itemize}
+  \item With a switching system: one line per subscriber $\rightarrow$ $n$ links.
+  \item Exchanges then interconnected by \textbf{trunks}; subscribers reach them on \textbf{subscriber lines}.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbs{%
+\lead{Milestones (write 8 to 10 of these)}
+\begin{itemize}
+  \item \textbf{Pre-electrical:} smoke signals, drum beats, semaphore, postal / Pony Express (to 1850s).
+  \item \textbf{1837 / 1844:} electrical telegraph (Cooke-Wheatstone, GB; Morse, USA), Morse code over iron wire, about 2 letters/s.
+  \item \textbf{1876:} Bell demonstrates the telephone; point-to-point voice.
+  \item \textbf{1878:} first manual exchange, New Haven, 21 lines; operator connects calls.
+  \item \textbf{1889:} Strowger step-by-step, first \textbf{automatic} exchange; 1896 rotary dial.
+  \item \textbf{1894-1901:} Marconi wireless telegraphy (induction coil + coherer).
+\end{itemize}}{%
+\lead{}
+\begin{itemize}
+  \item \textbf{1907 / 1912:} De Forest's Audion (triode), Armstrong's feedback $\rightarrow$ amplification, radio.
+  \item \textbf{1913 / 1938:} crossbar switch (Reynolds); AT\&T No.\,1 crossbar in service 1938.
+  \item \textbf{1946:} first mobile car phone (Bell Labs, St Louis).
+  \item \textbf{1962:} Telstar satellite carries TV + telephony across the Atlantic.
+  \item \textbf{1965:} No.\,1 ESS, first \textbf{stored program control} exchange (space division).
+  \item \textbf{1976:} No.\,4 ESS, digital \textbf{time division} switching.
+  \item \textbf{1980s-now:} optical fibre, ISDN, cellular (GSM, 3G, 4G), DSL, IP / NGN, soft switching.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.53}{%
+\lead{Switching generations in one table}
+\par\begin{tabularx}{\linewidth}{@{}L{1.55cm}X@{}}
+\hrow \thead{Generation} & \thead{How the connection is made} \\
+Manual & operator, cord + jack on a switchboard \\
+Strowger & selectors stepped by dial pulses; direct control \\
+Crossbar & relay matrix, hard-wired common control \\
+SPC & computer runs control; space division matrix \\
+Digital & PCM samples moved in time slots (T, S, TST) \\
+Soft switch & call control as software over IP \\
+\end{tabularx}}{%
+\lead{8-mark answer skeleton}
+\begin{itemize}
+  \item Definition (2 lines).
+  \item $n(n-1)/2$ argument $\rightarrow$ need for exchanges.
+  \item Manual $\rightarrow$ automatic: Strowger, crossbar.
+  \item Electronic: SPC $\rightarrow$ digital TDM.
+  \item Transmission side: telegraph, radio, coax, satellite, fibre.
+  \item Present: mobile, ISDN/DSL, IP/NGN.
+  \item +Fig: classification tree (1.3) earns the diagram mark.
+\end{itemize}}
+
+\Q{Explain how Marconi's induction coil radio transmitter functions as wireless technology}{\m{4}}
+{\color{sub}\footnotesize 2/31 \gap 73 Shr, 72 Ka \gap$\cdot$\gap asked with the switching hierarchy}
+
+\sbs{%
+\lead{Working (1894-1901)}
+\begin{itemize}
+  \item \textbf{Induction coil:} wire wound in layers on an iron rod; primary current interrupted $\rightarrow$ very high voltage across the secondary.
+  \item Coil keyed by a \textbf{telegraph key}.
+  \begin{itemize}
+    \item Key pressed $\rightarrow$ spark across a gap between two brass spheres.
+    \item Spark $\rightarrow$ radiates an electromagnetic wave from the antenna.
+  \end{itemize}
+  \item Short press = dot, long press = dash: Morse code in the air.
+\end{itemize}}{%
+\lead{Receiver and significance}
+\begin{itemize}
+  \item \textbf{Coherer:} metal filings in a glass tube.
+  \begin{itemize}
+    \item Wave arrives $\rightarrow$ filings cohere $\rightarrow$ resistance drops $\rightarrow$ current flows.
+    \item Duration of cohering = short or long pulse $\rightarrow$ Morse printer.
+  \end{itemize}
+  \item First practical \textbf{wireless} telegraphy; 1901 transatlantic signal.
+  \item Same signals as wired telegraph, no wire $\rightarrow$ ships, remote areas.
+  \item Led to radio, broadcasting, and eventually mobile telephony.
+\end{itemize}}
+
+%=====================================================================
+\T{1.2 Telecommunication in Nepal since 1913 A.D.}
+
+\Q{Historical background of telecommunication in Nepal since 1913 A.D.}{\m{8}\m{4}}
+{\color{sub}\footnotesize \tF{5} \gap \bo{74 Ch}, 74 Ash, 75 Ash, \bo{76 Ch}, \bo{75 Ch} \gap$\cdot$\gap usually the second half of the definition question}
+
+\sbs{%
+\lead{Timeline (Nepal Telecom)}
+\begin{itemize}
+  \item \textbf{1913:} first telephone line in Kathmandu (palace and offices).
+  \item \textbf{1914:} open-wire trunk line Kathmandu to Raxaul (India).
+  \item \textbf{1955:} telephone service opened to the public.
+  \item \textbf{1963:} 1000-line crossbar exchange in Kathmandu.
+  \item \textbf{1975:} Nepal Telecommunications Corporation formed \added{}.
+  \item \textbf{1983:} first digital telephone exchange.
+  \item \textbf{1987:} ISD (international direct dialling) starts.
+\end{itemize}}{%
+\lead{}
+\begin{itemize}
+  \item \textbf{1997 (2053 BS):} Telecommunications Act; \textbf{1998:} NTA established \added{}.
+  \item \textbf{1999:} GSM mobile service.
+  \item \textbf{2000:} Internet service.
+  \item \textbf{2003:} GSM prepaid; \textbf{2004:} Nepal Doorsanchar Company Ltd (Nepal Telecom) \added{}.
+  \item \textbf{2005:} CDMA (voice, data, EVDO).
+  \item \textbf{2007:} GPRS, 3G, CRBT.
+  \item \textbf{2008:} ADSL internet.
+  \item \textbf{2010:} telephone service in all VDCs.
+  \item \textbf{2013:} IP-based wireline network (NGN); \textbf{2014:} Wi-Fi hotspots.
+  \item \textbf{2017:} 4G LTE launched \added{}.
+\end{itemize}}
+
+%=====================================================================
+\T{1.3 Telephone exchange: concept, types, functions}
+
+\Q{What is a telephone exchange? Explain its types, roles and essential features}{\m{3+5}\m{3+4}\m{7+3}\m{4}}
+{\color{sub}\footnotesize \tF{7} \gap \texttt{\bo{80 Ch}}, 72 Ka, \bo{74 Ch}, 70 Asa, 81 Ba, 80 Ba, \bo{78 Bh} \gap$\cdot$\gap variants: ``roles and operations of an exchange; demerits of manual switching'', ``role and need of an exchange or branch office''}
+
+\sbs{%
+\lead{Concept}
+\begin{itemize}
+  \item Exchange (switching office, central office) = node where subscriber lines and trunks terminate.
+  \item Job: connect any \textbf{inlet} to any \textbf{outlet} on demand, then release.
+  \item Hardware making the path = \textbf{switching network}; logic deciding it = \textbf{control subsystem}.
+  \item Four call types: local, outgoing, incoming, transit.
+\end{itemize}
+\lead{Types of exchange}
+\begin{itemize}
+  \item \textbf{Local (end office, class 5):} subscribers attached directly.
+  \item \textbf{Tandem:} switches calls between local exchanges of one area; no subscribers.
+  \item \textbf{Trunk / toll / transit:} long-distance calls between areas.
+  \item \textbf{International gateway:} national $\leftrightarrow$ international network.
+  \item \textbf{PBX / branch office:} private exchange inside an organisation, few trunks to the public network.
+  \item By technology: manual, Strowger, crossbar, SPC electronic, digital.
+\end{itemize}}{%
+\lead{Basic functions (conventional exchange)}
+\begin{itemize}
+  \item \textbf{Attending:} detect the off-hook (call request).
+  \item \textbf{Information receiving:} dial tone, collect dialled digits.
+  \item \textbf{Information processing:} translate digits $\rightarrow$ route.
+  \item \textbf{Busy testing:} is called line / trunk free?
+  \item \textbf{Interconnection:} set path through switching network.
+  \item \textbf{Alerting:} ring the called party, ringback to caller.
+  \item \textbf{Supervision:} watch for answer and clear; charging.
+  \item \textbf{Information sending:} signalling to other exchanges.
+\end{itemize}
+\lead{Essential features (major equipment)}
+\begin{itemize}
+  \item Subscriber line and trunk interface circuits.
+  \item Switching network + control subsystem.
+  \item Scanners (read line state) and distributors (send signals).
+  \item Service circuits: tone, ringing, digit receivers; MDF; power plant; operator / maintenance console.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbsr{0.56}{%
+\lead{Demerits of manual exchange}
+\begin{itemize}
+  \item Slow: every call waits for an operator.
+  \item Operator error $\rightarrow$ wrong numbers; no privacy (operator hears the call).
+  \item Staff cost grows with subscribers; 24-hour shifts.
+  \item Language and courtesy dependence; cannot scale to large cities.
+  \item Led to Strowger's automatic switch (story: an undertaker's calls diverted by an operator).
+\end{itemize}}{%
+\figT{ch1_strowger_block}
+{\color{sub}\footnotesize Strowger exchange: line finder, group selectors, final selector. Gnanasivam Fig 4.7.}}
+
+\Q{In the Strowger system, explain the two design approaches for subscriber access. How did Strowger begin automatic switching?}{\m{4}\m{4}}
+{\color{sub}\footnotesize 2/31 \gap \bo{79 Bh}, 76 Ash}
+
+\sbs{%
+\lead{Two ways a subscriber reaches the selectors}
+\begin{itemize}
+  \item \textbf{Selector hunter (uniselector, pre-selector):} one per subscriber.
+  \begin{itemize}
+    \item Off-hook $\rightarrow$ the subscriber's own uniselector hunts for a free first selector.
+    \item Fast, simple, but one device per line $\rightarrow$ costly, mostly idle.
+  \end{itemize}
+  \item \textbf{Line finder:} one per group of subscribers, shared.
+  \begin{itemize}
+    \item Off-hook $\rightarrow$ a free line finder searches the group for the calling line.
+    \item Fewer devices (sized for traffic, not lines) $\rightarrow$ cheaper.
+  \end{itemize}
+\end{itemize}}{%
+\lead{Working (step-by-step)}
+\begin{itemize}
+  \item Each dialled digit = a train of loop-break pulses.
+  \item Pulses step a selector \textbf{vertically} to the level = digit.
+  \item Selector then hunts \textbf{horizontally} for a free outlet to the next stage.
+  \item Final selector: two digits, vertical then rotary to the called line.
+  \item Control = direct (pulses drive the switch itself) $\rightarrow$ first truly automatic switching.
+  \item (-) moving parts, wear, noise, slow, no alternate routing.
+\end{itemize}}
+
+%=====================================================================
+\T{1.4 Classification of switching systems and digital switching}
+
+\Q{Classify switching systems. Explain the functions of a digital switching system. Why is digital switching preferred over manual?}{\m{4+4}\m{8}\m{7}\m{4}}
+{\color{sub}\footnotesize \tF{6} \gap \bo{73 Ch}, \bo{72 Ch}, \bo{70 Ch}, \bo{76 Ch}, \texttt{82 Shr}, 75 Ash \gap$\cdot$\gap 70 Ch: ``role of logic / digital electronics in upgrading electromechanical switching''}
+
+\sbsr{0.5}{%
+\figT{ch1_classification}
+{\color{sub}\footnotesize Classification of switching systems (AKS notes, after Viswanathan Fig 1.3).}}{%
+\lead{Reading the tree}
+\begin{itemize}
+  \item \textbf{Manual:} operator.
+  \item \textbf{Electromechanical:} Strowger (direct control), crossbar (common control, hard-wired).
+  \item \textbf{Electronic = SPC:} control by a stored program.
+  \begin{itemize}
+    \item \textbf{Space division:} dedicated metallic path for the whole call.
+    \item \textbf{Time division:} samples share a path in time slots; analog (PAM) or digital (PCM).
+    \item Digital: space switch, time switch, or combination (TST, STS).
+  \end{itemize}
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\sbs{%
+\lead{Functions of a digital switching system}
+\begin{itemize}
+  \item Switching: connect PCM time slots of any inlet to any outlet.
+  \item Signalling: subscriber loop, inter-exchange (CAS, SS7), register.
+  \item Control: SPC processors run call processing.
+  \item Charging and billing (CDRs); traffic measurement.
+  \item Operation, administration and maintenance (OAM): self-test, alarms.
+  \item Interfaces: BORSCHT at the line card (Battery, Overvoltage, Ringing, Supervision, Codec, Hybrid, Test).
+\end{itemize}}{%
+\lead{Why digital beats manual / electromechanical}
+\begin{itemize}
+  \item No operator $\rightarrow$ fast, private, 24 hours.
+  \item No moving parts $\rightarrow$ low maintenance, small size, low power.
+  \item Software features: call waiting, forwarding, conferencing, ISDN.
+  \item Digital transmission + switching integrate $\rightarrow$ no repeated A/D conversion, better quality.
+  \item Common control + logic circuits $\rightarrow$ alternate routing, fault diagnosis, easy upgrades.
+\end{itemize}}
+
+\Q{Explain the switching hierarchy used in the telecommunication switching system}{\m{5}\m{4}\m{3+4}\m{3+5}}
+{\color{sub}\footnotesize \tF{4} \gap \texttt{\bo{81 Ch}}, 73 Shr, 81 Ba, \bo{78 Bh}}
+
+\sbsr{0.5}{%
+\figT{ch1_hierarchy_ituT}
+{\color{sub}\footnotesize AT\&T five-class hierarchy and ITU-T structure. Gnanasivam Fig 1.11.}}{%
+\lead{Why a hierarchy}
+\begin{itemize}
+  \item Fully meshing all exchanges of a country is uneconomic.
+  \item Exchanges arranged as a tree (concatenated stars); traffic climbs only as high as needed.
+  \item Direct \textbf{high-usage trunks} added where traffic between two exchanges is heavy.
+  \item \textbf{Automatic alternative routing:} direct route busy $\rightarrow$ overflow up to the next level.
+\end{itemize}
+\lead{AT\&T levels (class 1 at top)}
+\begin{itemize}
+  \item Class 1 regional, 2 sectional, 3 primary, 4 toll, 5 end office (local).
+  \item Final (fully provisioned) trunks along the tree, high-usage trunks across it.
+\end{itemize}
+\lead{ITU-T levels}
+\begin{itemize}
+  \item International: CT1, CT2, CT3 (international transit / gateway).
+  \item National: quaternary, tertiary, secondary, primary centres.
+  \item Local exchange + tandem exchange (TE) at the bottom.
+\end{itemize}}
+
+\Q{Main components of telecommunication networks (and the definition per the Electronic Communication Act, Norway 2003)}{\m{3+5}}
+{\color{sub}\footnotesize 1/31 \gap \bo{80 Bh}}
+
+\sbs{%
+\lead{Definition \added{}}
+\begin{itemize}
+  \item \textbf{Electronic communication:} transmission of sound, text, picture or other data by electromagnetic signals in free space or by cable.
+  \item \textbf{Electronic communication network:} radio, cable or other transmission system with switching, routing and associated equipment used to transmit electronic communication between network termination points.
+\end{itemize}}{%
+\lead{Components}
+\begin{itemize}
+  \item \textbf{Terminals:} telephone, mobile, modem, computer.
+  \item \textbf{Access network:} subscriber loop, radio access.
+  \item \textbf{Switching nodes:} local, tandem, transit exchanges, routers.
+  \item \textbf{Transmission links:} trunks over copper, fibre, microwave, satellite.
+  \item \textbf{Signalling network} (SS7) and \textbf{management / billing} systems.
+\end{itemize}}
+
+%=====================================================================
+\T{1.5 Old course: telephone set, pulse and DTMF dialling}
+
+\Q{DTMF vs pulse dialling; advantages, disadvantages and design features of the DTMF telephone set}{\m{2+14}\m{4+12}\m{8}\m{4}}
+{\color{sub}\footnotesize \tF{7} (old course) \gap \bo{64 Po}, \bo{68 Bh}, 65 Ba, \bo{70 Ch}, 72 Ka, 80 Ba, \bo{79 Bh} \gap$\cdot$\gap 65 Ba adds ``talk-off'' \gap$\cdot$\gap old course, not in the EX 756 syllabus}
+
+\sbs{%
+\lead{Pulse (rotary) dialling}
+\begin{itemize}
+  \item Digit $n$ = $n$ breaks of the loop current; 0 = 10 breaks.
+  \item 10 pulses/s; break 66\,2/3 ms, make 33\,1/3 ms (break : make = 2 : 1).
+  \item Inter-digit pause $\ge$ 200 ms marks the end of a digit.
+  \item Rotary dial: wind up, release, governor returns the dial at constant speed while cam breaks the loop.
+  \item (-) slow: about 12 s for 7 digits; sparking, clicks; cannot signal end to end after connection.
+\end{itemize}
+\figT{ch1_pulse_train}
+{\color{sub}\footnotesize Pulse train for digits 3, 2. Gnanasivam Fig 3.6.}}{%
+\lead{DTMF (touch tone)}
+\begin{itemize}
+  \item Each key = one low-group + one high-group tone.
+  \begin{itemize}
+    \item Rows: 697, 770, 852, 941 Hz. Columns: 1209, 1336, 1477, (1633) Hz.
+    \item Eg 9 = 852 + 1477 Hz.
+  \end{itemize}
+  \item 16 combinations: 0 to 9, *, \#, A to D.
+\end{itemize}
+\lead{Design features}
+\begin{itemize}
+  \item Tones chosen so no frequency is a harmonic of another $\rightarrow$ no false digits.
+  \item Two tones from two groups, both required $\rightarrow$ speech rarely imitates them.
+  \item \textbf{Talk-off protection:} minimum tone duration (about 40 ms), twist limits, guard time, signal-to-speech energy check.
+  \item Tone levels within $\pm$ few dB; pause 40 ms $\rightarrow$ up to about 10 digits/s.
+\end{itemize}
+\lead{(+) and (-) of DTMF}
+\begin{itemize}
+  \item (+) fast, no moving parts, end-to-end signalling (IVR, banking), extra keys.
+  \item (-) needs tone receivers at exchange; talk-off risk; costlier set (historically).
+\end{itemize}}
+
+\Q{Draw the pulse dialling waveform for 401; calculate the time to dial 011-91-44-414630 on a rotary dial}{\m{1}\m{3}}
+{\color{sub}\footnotesize 1/31 \gap \bo{79 Bh} (old course) \gap$\cdot$\gap worked in full below}
+
+\begin{asked}{2079 Bhadra \textperiodcentered{} Q1 \textperiodcentered{} [1] [3]}
+a) Draw the pulse dialing waveform for the number 401.\\
+b) Calculate the time required to dial the number 011-91-44-414630 using a rotary dial telephone. Assume the subscriber takes 600 milliseconds on average to rotate the dial for a single digit; the pulse rate is 10 pulses per second with a 10\% tolerance, the inter-digit gap is 200 milliseconds, and the duty ratio of a pulse is 33\%.
+\end{asked}
+
+\sbs{%
+\lead{(a) Waveform for 401}
+\begin{itemize}
+  \item Digit 4: 4 breaks of the loop, each 100 ms period (break 67 ms, make 33 ms at 33\% duty).
+  \item Inter-digit gap: loop closed $\ge$ 200 ms.
+  \item Digit 0: \textbf{10} breaks (1000 ms).
+  \item Inter-digit gap 200 ms.
+  \item Digit 1: 1 break (100 ms).
+  \item Draw as in the pulse-train figure above: 4 dips, pause, 10 dips, pause, 1 dip.
+\end{itemize}
+\lead{(b) Given}
+\begin{itemize}
+  \item Digits: 0 1 1 9 1 4 4 4 1 4 6 3 0 $\rightarrow$ 13 digits, 12 inter-digit gaps.
+  \item Rotation 600 ms per digit; gap 200 ms.
+  \item 10 pps $\pm$ 10\% $\rightarrow$ 9 to 11 pps $\rightarrow$ pulse period 111.1 ms to 90.9 ms.
+  \item Duty ratio fixes break/make split only, not the period $\rightarrow$ does not change total time.
+\end{itemize}}{%
+\lead{Step by step}
+\begin{itemize}
+  \item Pulses: $10+1+1+9+1+4+4+4+1+4+6+3+10 = 58$.
+  \item Rotation: $13 \times 0.6 = 7.8$ s.
+  \item Gaps: $12 \times 0.2 = 2.4$ s.
+  \item Pulsing, nominal (100 ms): $58 \times 0.1 = 5.8$ s.
+  \item Pulsing, fast (11 pps): $58/11 = 5.27$ s.
+  \item Pulsing, slow (9 pps): $58/9 = 6.44$ s.
+\end{itemize}
+\lead{Final answer}
+\begin{itemize}
+  \item Nominal: $7.8 + 2.4 + 5.8 = $ \mk{16.0 s}.
+  \item With tolerance: \mk{15.47 s} (11 pps) to \mk{16.64 s} (9 pps).
+  \item If the examiner counts a gap after every digit (13 gaps), add 0.2 s to each figure.
+\end{itemize}}
