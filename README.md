@@ -8,7 +8,7 @@ This is a collection of **Past Year Questions (PYQ)** of the Institute of Engine
 | Subject | Code | Papers | Span |
 |---|---|---|---|
 | Energy, Environment and Society | EX 757 (BEI); EX 701 (old BEX/BCT) | 29 (5 + 24) | 2069–2083 |
-| Engineering Professional Practice | CE 752 | 30 | 2064–2082 |
+| Engineering Professional Practice | CE 752 | 29 | 2064–2082 |
 | Telecommunication | EX 756 (BEI); EX 703 (old BEX) | 31 (5 + 26) | 2064–2082 |
 | Information Systems | CT 751 | 25 | 2065–2082 |
 | Big Data Technologies (Elective II) | CT 765 07 | 18 | 2071–2082 |
