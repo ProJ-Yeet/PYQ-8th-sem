@@ -1,0 +1,105 @@
+% Ch7 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Bow-tie structure of the web (Broder et al. 1999; Ch7 deck)
+\newcommand{\figBowTie}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[accL, draw=acc] (-4.2,1.5) -- (-1.3,0.55) -- (-1.3,-0.55) -- (-4.2,-1.5) -- cycle;
+  \fill[accL, draw=acc] (4.2,1.5) -- (1.3,0.55) -- (1.3,-0.55) -- (4.2,-1.5) -- cycle;
+  \fill[acc, draw=acc] (0,0) ellipse (1.35 and 0.95);
+  \node[font=\footnotesize\bfseries, text=white, align=center] at (0,0) {SCC\\(giant core)};
+  \node[font=\footnotesize\bfseries, align=center] at (-3.0,0) {IN};
+  \node[font=\footnotesize\bfseries, align=center] at (3.0,0) {OUT};
+  \draw[isarr, line width=1pt] (-2.1,0) -- (-1.4,0);
+  \draw[isarr, line width=1pt] (1.4,0) -- (2.1,0);
+  \draw[isline] (-3.6,1.3) -- (-3.6,2.0) node[isbox, above, font=\scriptsize] {tendril};
+  \draw[isline] (3.6,-1.3) -- (3.6,-2.0) node[isbox, below, font=\scriptsize] {tendril};
+  \draw[isline] (-3.9,-1.35) .. controls (-2,-2.6) and (2,-2.6) .. (3.9,-1.35);
+  \node[isnote] at (0,-2.3) {tube: IN to OUT, bypassing the core};
+  \node[isbox, font=\scriptsize] at (3.4,2.0) {disconnected};
+  \node[isnote, text width=2.6cm] at (-3.0,-0.85) {reach the core, not reachable from it};
+  \node[isnote, text width=2.6cm] at (3.0,-0.85) {reachable from the core, do not link back};
+\end{tikzpicture}}}
+
+% Small link graph for the PageRank example
+\newcommand{\figPRGraph}{%
+\begin{tikzpicture}[pg/.style={circle, draw=acc, fill=accL, minimum size=0.75cm, font=\footnotesize\bfseries}]
+  \node[pg] (a) at (0,1.3) {A};
+  \node[pg] (b) at (-1.2,0) {B};
+  \node[pg] (c) at (1.2,0) {C};
+  \draw[isarr] (a) -- (b);
+  \draw[isarr] (a) to[bend left=15] (c);
+  \draw[isarr] (b) -- (c);
+  \draw[isarr] (c) to[bend left=15] (a);
+\end{tikzpicture}}
+
+% Search engine architecture (Joshi, Ch7 slides p5-7)
+\newcommand{\figSearch}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=1.4cm] (u) at (0,1.2) {Known URLs};
+  \node[isgrp, text width=1.4cm] (s) at (2.2,1.2) {Scheduler};
+  \node[isgrp, text width=1.4cm] (c) at (4.4,1.2) {Crawler};
+  \node[isbox, text width=1.2cm] (w) at (4.4,2.45) {Web};
+  \node[isgrp, text width=1.4cm] (p) at (6.6,1.2) {Parser};
+  \node[isgrp, text width=1.4cm] (i) at (6.6,-0.3) {Indexer};
+  \node[isbox, text width=1.4cm] (x) at (4.4,-0.3) {Search index};
+  \node[isgrp, text width=1.4cm] (r) at (2.2,-0.3) {Ranking};
+  \node[isbox, fill=white, text width=1.4cm] (q) at (0,-0.3) {User query, results};
+  \draw[isarr] (u) -- (s);
+  \draw[isarr] (s) -- (c);
+  \draw[isarr, latex-latex] (c) -- (w);
+  \draw[isarr] (c) -- (p);
+  \draw[isarr] (p) -- (i);
+  \draw[isarr] (i) -- (x);
+  \draw[isarr] (x) -- (r);
+  \draw[isarr, latex-latex] (r) -- (q);
+  \draw[isarr] (p.north) -- ++(0,0.55) -| node[isnote, above, pos=0.25] {new links} (s.north);
+\end{tikzpicture}}}
+
+% Web mining taxonomy (Joshi, Ch7 slides p19-21)
+\newcommand{\figWebMining}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.6cm] (w) at (0,0) {Web mining};
+  \node[isgrp, text width=2.3cm] (c) at (-3.4,-1.3) {Content mining};
+  \node[isgrp, text width=2.3cm] (s) at (0,-1.3) {Structure mining};
+  \node[isgrp, text width=2.3cm] (u) at (3.4,-1.3) {Usage mining};
+  \node[isbox, text width=2.3cm] at (-3.4,-2.55) {page text, images, audio, video; NLP, text mining};
+  \node[isbox, text width=2.3cm] at (0,-2.55) {hyperlink graph; PageRank, HITS, communities};
+  \node[isbox, text width=2.3cm] at (3.4,-2.55) {server logs, cookies, clicks; sessions, patterns};
+  \foreach \n in {c,s,u}{\draw[isline] (w.south) -- ++(0,-0.3) -| (\n.north);}
+\end{tikzpicture}}}
+
+% Web usage mining process (Joshi, Ch7 slides p23-27)
+\newcommand{\figWUM}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=1.7cm] (l) at (0,0) {Logs, cookies, profiles};
+  \node[isgrp, text width=1.9cm] (p) at (2.6,0) {Preprocessing};
+  \node[isgrp, text width=1.9cm] (d) at (5.2,0) {Pattern discovery};
+  \node[isgrp, text width=1.9cm] (a) at (7.8,0) {Pattern analysis};
+  \node[isbox, text width=1.7cm] (k) at (10.4,0) {Useful patterns};
+  \draw[isarr] (l) -- (p); \draw[isarr] (p) -- (d); \draw[isarr] (d) -- (a); \draw[isarr] (a) -- (k);
+  \node[isnote, text width=2.3cm] at (2.6,-0.95) {clean, identify users and sessions, path completion};
+  \node[isnote, text width=2.3cm] at (5.2,-0.95) {statistics, clustering, classification, association rules};
+  \node[isnote, text width=2.3cm] at (7.8,-0.95) {validate, interpret};
+\end{tikzpicture}}}
+
+% Types of recommender systems (Joshi, Ch7 slides p30-36; hybrid added)
+\newcommand{\figRecTypes}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.8cm] (r) at (0,0) {Recommender systems};
+  \node[isgrp, text width=2.3cm] (cf) at (-3.3,-1.2) {Collaborative filtering};
+  \node[isgrp, text width=2.3cm] (cb) at (0,-1.2) {Content-based filtering};
+  \node[isgrp, text width=2.3cm] (hy) at (3.3,-1.2) {Hybrid};
+  \node[isbox, text width=1.4cm] (ub) at (-4.15,-2.45) {User-based};
+  \node[isbox, text width=1.4cm] (ib) at (-2.45,-2.45) {Item-based};
+  \node[isbox, text width=2.3cm] at (0,-2.45) {item features $+$ user profile};
+  \node[isbox, text width=2.3cm] at (3.3,-2.45) {CF $+$ content, eg Netflix};
+  \foreach \n in {cf,cb,hy}{\draw[isline] (r.south) -- ++(0,-0.3) -| (\n.north);}
+  \draw[isline] (cf.south) -- ++(0,-0.25) -| (ub.north);
+  \draw[isline] (cf.south) -- ++(0,-0.25) -| (ib.north);
+\end{tikzpicture}}}

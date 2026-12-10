@@ -25,6 +25,10 @@ Each subject folder contains:
 
 `Syllabus/` holds each subject's syllabus as LaTeX, with its source noted at the top of the file.
 
+## Exam notes
+
+Telecommunication and Information Systems also have full exam notes in `<Subject>/ExamNotes/`: one PDF per syllabus chapter, a combined `Complete Exam Notes` PDF ending in a Last-Minute Revision page, sources in `ExamNotes/src/`, and an Anki deck in `<Subject>/Anki/`. Every question carries a tier chip (how many past papers asked it) and its year codes.
+
 ## Notes
 
 - Questions are grouped by syllabus subsection, not by year. Each document's own Notes block says which papers it uses and how they are marked.

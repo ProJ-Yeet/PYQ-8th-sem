@@ -1,0 +1,562 @@
+\section{Scalable and Emerging Information System Techniques}
+\input{ch8-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Cloud computing}: definition, associated technologies, types (service and deployment models), issues: in \textbf{15 of 25} papers; the types question alone in 11.
+  \item \textbf{MapReduce and Hadoop}: working of MapReduce, Hadoop system, MapReduce Vs Hadoop, GFS / HDFS: \textbf{13} papers.
+  \item \textbf{Data management in the cloud}: 5 papers, up to [10].
+  \item \textbf{Information retrieval in the cloud}: 5 papers, up to [8]--[10].
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Data has outgrown one machine. Scale \textbf{out}, not up: many cheap nodes, data \textbf{split and replicated} across them, work sent \textbf{to the data}.
+  \item \textbf{Cloud} rents that capacity on demand; \textbf{HDFS} stores the pieces; \textbf{MapReduce} processes them in parallel.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Types of cloud $+$ information retrieval in the cloud \m{6+8}.
+  \item Types of cloud services $+$ data management in the cloud \m{4+6}.
+  \item Data management in the cloud $+$ deployment models \m{2+6}.
+  \item Service and deployment models $+$ cloud threats $+$ solutions \m{3+3+3}.
+\end{itemize}}
+
+% ====================================================================
+\T{8.1 Techniques for voluminous data}
+
+\Q{Big data; techniques to handle voluminous data; how big data is processed; challenges in the cloud; scalable Vs fixed infrastructure}{\m{4}\m{5}\m{2+4}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{78 Ka, 72 Ma, \bo{71 Bh}} \gap$\cdot$\gap variants: ``discuss two of the techniques'' and ``key challenges in the cloud architecture'' (71 Bh); ``scalable Vs fixed infrastructure based IS'' (78 Ka)}
+
+\sbs{%
+\lead{Big data}
+\begin{itemize}
+  \item Data so large, fast or complex that \textbf{traditional tools cannot store or process it} efficiently; growing exponentially.
+  \item Eg: Facebook ingests 500+ TB of new data a day; one jet engine makes 10+ TB in 30 minutes of flight.
+  \item \textbf{Structured} (fixed format, tables), \textbf{unstructured} (text, images, video), \textbf{semi-structured} (XML, JSON).
+\end{itemize}
+\lead{Characteristics (the Vs)}
+\begin{itemize}
+  \item \textbf{Volume}: enormous size.
+  \item \textbf{Velocity}: speed of generation and arrival.
+  \item \textbf{Variety}: many sources and formats.
+  \item \textbf{Variability}: inconsistent, changing data.
+  \item Also \textbf{veracity} (trustworthiness) and \textbf{value}. \added
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Outside intelligence in decisions; better customer service; early warning of product or service risk.
+\end{itemize}}{%
+\lead{Techniques for voluminous data}
+\begin{itemize}
+  \item \textbf{Distributed storage}: split files into blocks over many nodes, replicated (GFS, HDFS).
+  \item \textbf{Parallel processing}: MapReduce, Spark; work goes to where the data is.
+  \item \textbf{Cloud computing}: elastic compute and storage on demand.
+  \item \textbf{NoSQL databases}: key-value, document, column, graph (HBase, Cassandra, MongoDB). \added
+  \item \textbf{Partitioning (sharding)}, indexing, compression, sampling. \added
+  \item \textbf{Stream processing} for fast data (Kafka, Spark Streaming). \added
+  \item \textbf{Data mining} and machine learning to extract value (Ch4).
+\end{itemize}
+\lead{How big data is processed (72 Ma)}
+\begin{enumerate}
+  \item \textbf{Ingest}: collect from logs, sensors, transactions, social media.
+  \item \textbf{Store}: distributed file system or NoSQL, replicated.
+  \item \textbf{Process}: batch (MapReduce) or stream, in parallel.
+  \item \textbf{Analyse}: queries (Hive), mining, machine learning.
+  \item \textbf{Visualize and act}: dashboards, reports, decisions.
+\end{enumerate}}
+
+\sbs{%
+\lead{Key challenges in the cloud (71 Bh) \added}
+\begin{itemize}
+  \item \textbf{Moving data}: uploading terabytes takes days; bandwidth costs.
+  \item \textbf{Latency} between distant nodes and users.
+  \item \textbf{Security and privacy} of data on someone else's hosts.
+  \item \textbf{Consistency} of replicas far apart.
+  \item \textbf{Cost} control as storage and compute grow.
+  \item \textbf{Lock-in}, data residency and compliance rules.
+\end{itemize}}{%
+\lead{Scalable Vs fixed infrastructure (78 Ka) \added}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Scalable (cloud)} & \thead{Fixed (own servers)} \\
+Capacity & grows and shrinks with load & set when bought \\
+Cost & pay per use (opex) & up-front purchase (capex) \\
+Peak load & add nodes in minutes & must buy for the peak; idle otherwise \\
+Scaling & horizontal (more nodes) & vertical (bigger box), limited \\
+Failure & replicas take over & single box can stop the IS \\
+Eg & online shop during a festival sale & office file server \\
+\end{tabularx}
+\normalsize}
+
+% ====================================================================
+\T{8.2 Cloud computing technologies and their types}
+
+\Q{Cloud computing: definition, associated technologies, types (service models and deployment models)}{\m{4}\m{6}\m{8}\m{4+4}\m{1+2+3}\m{3+3+3}}
+{\color{sub}\footnotesize \tS{11} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{80 Ch}, 79 Shr, 79 Jth, \bo{77 Ch}, \bo{76 Bh}, \bo{75 Bh}, \bo{74 Bh}, 74 Ma, \bo{70 Bh}} \gap$\cdot$\gap variants: ``types of cloud services'' (80 Ch); ``service deployment models'' (82 Ch); ``common service and deployment models'' (79 Shr)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Cloud computing = \textbf{on-demand network access to a shared pool of configurable computing resources} (servers, storage, networks, applications, services), provisioned and released quickly with minimal management effort (NIST). \added
+  \item Pay for what you use, like electricity.
+\end{itemize}
+\lead{Essential characteristics (NIST) \added}
+\begin{itemize}
+  \item On-demand self-service; broad network access; resource pooling (multi-tenant); \textbf{rapid elasticity}; measured service (pay per use).
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Reduced cost (paid incrementally); more storage; highly automated updates; flexibility; mobility; IT free to focus on innovation.
+\end{itemize}}{%
+\figCloudStack\par
+{\color{sub}\footnotesize Service models: who manages each layer \added.}
+\lead{Service models}
+\begin{itemize}
+  \item \textbf{SaaS}: the provider runs the whole application; users reach it through a browser; multi-tenant. Eg: Gmail, Google Docs, Salesforce CRM, Office 365.
+  \item \textbf{PaaS}: you run your own applications on the provider's platform; a full stack for developers; scales with demand. Eg: Google App Engine, Azure App Service, Force.com.
+  \item \textbf{IaaS}: virtual servers, storage and networks on demand, even a virtual data centre; you control the OS up. Eg: Amazon EC2, Rackspace, GoGrid.
+\end{itemize}}
+
+\sbs{%
+\lead{Associated technologies}
+\begin{itemize}
+  \item \textbf{Virtualization}: a hypervisor runs many virtual machines on one server.
+  \item \textbf{Service-oriented architecture}, web services, APIs.
+  \item \textbf{Multi-tenancy}: one instance serves many customers.
+  \item \textbf{Distributed storage and processing}: GFS / HDFS, MapReduce.
+  \item \textbf{Grid and utility computing}; broadband internet.
+  \item \textbf{Containers} (Docker), orchestration (Kubernetes), automation. \added
+\end{itemize}}{%
+\figCloudDeploy\par
+{\color{sub}\footnotesize Deployment models \added.}
+\lead{Deployment models}
+\begin{itemize}
+  \item \textbf{Public}: provider-owned, shared over the internet; cheapest, least control.
+  \item \textbf{Private}: one organization, own or dedicated data centre; most control and cost.
+  \item \textbf{Hybrid}: private and public linked; sensitive data private, bursts to public.
+  \item \textbf{Community}: shared by organizations with common needs (banks, government).
+\end{itemize}}
+
+\Q{Why cloud knowledge is essential for an IS professional; importance in MIS; has the hype lived up to expectations?}{\m{2}\m{3}\m{4}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{79 Jth, \bo{77 Ch}, \bo{76 Bh}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Why essential for an IS designer}
+\begin{itemize}
+  \item Most new IS are built on or bought from the cloud (SaaS ERP, CRM, email).
+  \item Design choices change: scalability, multi-tenancy, APIs, pay-per-use cost.
+  \item Security is shared: the designer must know what the provider covers and what remains.
+  \item Data location, backup, recovery and vendor exit must be planned.
+\end{itemize}
+\lead{Importance in MIS}
+\begin{itemize}
+  \item Managers reach reports and dashboards anywhere, on any device.
+  \item Cheap storage for history; analytics and BI on demand.
+  \item Small firms get enterprise-grade systems without data centres.
+\end{itemize}}{%
+\lead{Has the hype lived up?}
+\begin{itemize}
+  \item \textbf{Largely yes}: AWS, Azure and Google Cloud run a large share of the world's workloads; start-ups launch with no servers; SaaS is the default for email, office and CRM.
+  \item \textbf{Not fully}: bills grow unexpectedly; outages take down many firms at once; lock-in is real; some firms move workloads back on-premises; security breaches from misconfiguration.
+  \item Verdict: a lasting shift, but it saves money only with good governance and design.
+\end{itemize}}
+
+\Q{Issues to consider before choosing the cloud as an IS platform; requirements better served by the cloud; cloud for a small business needing accuracy and security; threats and solutions}{\m{3}\m{5}\m{6}\m{3+5}\m{3+3}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{79 Shr, 78 Ka, \bo{75 Bh}, 72 Ma, \bo{71 Bh}} \gap$\cdot$\gap variants: ``various issues'' (75 Bh); ``threats posed to the cloud and solutions'' (79 Shr)}
+
+\sbs{%
+\lead{Issues to consider}
+\begin{itemize}
+  \item \textbf{Security and privacy}: who can see the data; encryption.
+  \item \textbf{Compliance and data residency}: laws on where data may be stored.
+  \item \textbf{Availability}: SLA, uptime, outage history.
+  \item \textbf{Vendor lock-in}; exit plan and data portability.
+  \item \textbf{Total cost} over years, not only the monthly fee.
+  \item \textbf{Performance and latency}; internet dependence.
+  \item \textbf{Integration} with existing systems; support quality.
+\end{itemize}
+\lead{Requirements better served by the cloud (78 Ka)}
+\begin{itemize}
+  \item Variable or seasonal load; fast growth.
+  \item Remote and mobile users; collaboration.
+  \item Short projects, testing; backup and disaster recovery.
+  \item Big data analytics needing bursts of compute.
+\end{itemize}
+\lead{Small business, high accuracy and security (72 Ma)}
+\begin{itemize}
+  \item Recommend \textbf{SaaS} (eg cloud accounting or ERP) from a reputable \textbf{public} provider with security certifications and a strong SLA; or \textbf{hybrid} if a regulator requires the transaction database on premises.
+  \item Why: no data-centre cost or staff; provider's security and backups exceed a small firm's own; built-in validation and audit trails keep transactions accurate.
+  \item Add: MFA, encryption, role-based access, daily backup export.
+\end{itemize}}{%
+\lead{Threats to the cloud (79 Shr) \added}
+\begin{itemize}
+  \item Data breaches; \textbf{misconfiguration} (open storage buckets).
+  \item Insecure APIs and interfaces.
+  \item Account hijacking; malicious insiders.
+  \item Denial of service; data loss.
+  \item Shared-technology flaws between tenants.
+\end{itemize}
+\lead{Solutions \added}
+\begin{itemize}
+  \item Encryption at rest and in transit (TLS).
+  \item Identity and access management: MFA, least privilege.
+  \item Secure configuration, regular audits.
+  \item Logging and monitoring (SIEM); intrusion detection.
+  \item Backups in another region; disaster recovery plan.
+  \item Understand the \textbf{shared responsibility model}: the provider secures the cloud, the customer secures what is in it.
+\end{itemize}}
+
+\Q{Cloud management and how it works}{\m{2+4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{79 Ch}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Cloud management}
+\begin{itemize}
+  \item The tools and processes to \textbf{control, monitor and optimize} cloud resources, whether public, private or hybrid.
+  \item Covers: provisioning, monitoring, performance, cost, security and compliance, backup, automation.
+  \item Eg: AWS CloudWatch, Azure portal, multi-cloud consoles.
+\end{itemize}}{%
+\lead{How it works}
+\begin{enumerate}
+  \item Management software connects to each cloud through its APIs or agents.
+  \item It collects usage, performance, cost and security data into one dashboard.
+  \item Administrators set \textbf{policies} (budgets, auto-scaling rules, access rights).
+  \item The system \textbf{automates}: starts or stops instances, scales out, raises alerts, applies patches.
+  \item Reports feed back into capacity and cost planning.
+\end{enumerate}}
+
+% ====================================================================
+\T{8.3 MapReduce and Hadoop systems}
+
+\Q{MapReduce: working mechanism for big data, with an example}{\m{3}\m{4}\m{8}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{82 Ch}, \bo{81 Ch}, 79 Jth, \bo{77 Ch}, 74 Ma} \gap$\cdot$\gap variants: short notes ``big-data processing with MapReduce'' (77 Ch, 79 Jth)}
+
+{\centering\resizebox{0.92\textwidth}{!}{\figMRWordCount}\par}
+{\color{sub}\footnotesize\centering MapReduce word count on two input splits \added.\par}
+
+\sbs{%
+\lead{MapReduce}
+\begin{itemize}
+  \item Software framework (Google, 2004) to process \textbf{massive data in parallel} across a cluster of commodity computers.
+  \item Developed to index the web; the heart of Hadoop.
+  \item Programmer writes only two functions; the framework handles splitting, scheduling, moving data, failures.
+\end{itemize}
+\lead{The two functions}
+\begin{itemize}
+  \item \textbf{Map}: parcels work to nodes; turns each input record into (key, value) pairs; a user-defined ``index''.
+  \item \textbf{Reduce}: collates the work; for each key, combines all its values into a result (grouped aggregate).
+\end{itemize}
+\lead{Fault tolerance}
+\begin{itemize}
+  \item Each node reports back periodically; if it stays silent too long, the master re-assigns its work to another node.
+\end{itemize}}{%
+\lead{Working mechanism (steps)}
+\begin{enumerate}
+  \item \textbf{Split}: input file divided into blocks (splits) stored on many nodes.
+  \item \textbf{Map}: a map task runs on each split, on the node that holds it (data locality); emits (key, value).
+  \item \textbf{Shuffle and sort}: pairs grouped by key and sent to reducers.
+  \item \textbf{Reduce}: each reducer combines the values of its keys.
+  \item \textbf{Output}: results written back to the distributed file system.
+\end{enumerate}
+\lead{Example: word count \added}
+\begin{itemize}
+  \item Map: for each word in a line emit (word, 1).
+  \item Shuffle: bank $\rightarrow$ [1,1,1], loan $\rightarrow$ [1,1], rate $\rightarrow$ [1].
+  \item Reduce: sum $\rightarrow$ (bank, 3), (loan, 2), (rate, 1).
+  \item Same pattern: count clicks per page, sales per product, log errors per server.
+\end{itemize}}
+
+\Q{Hadoop system; what is a distributed system; how Hadoop handles voluminous data}{\m{4}\m{2+2+4}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{82 Ch}, 79 Jth, \bo{75 Bh}, \bo{72 Ash}} \gap$\cdot$\gap variant: short note ``big-data processing using Hadoop'' (75 Bh)}
+
+\sbs{%
+\lead{Distributed system}
+\begin{itemize}
+  \item Many independent computers, linked by a network, that work together and appear to the user as \textbf{one system}; share load, survive the failure of a node. \added
+\end{itemize}
+\lead{Hadoop}
+\begin{itemize}
+  \item \textbf{Apache open-source} framework, based on Google's MapReduce, written in Java, for storing and processing large data sets on clusters of commodity machines.
+  \item Distributes work over many nodes, so large data is processed quickly.
+  \item Used by Yahoo (25,000+ computers), Amazon (product indexing), New York Times (image conversion), Facebook; anyone with medical, tax or network-traffic data.
+\end{itemize}}{%
+\lead{Core components \added}
+\begin{itemize}
+  \item \textbf{HDFS}: distributed storage.
+  \item \textbf{YARN}: resource manager; schedules jobs over the cluster (ResourceManager, NodeManagers).
+  \item \textbf{MapReduce}: batch processing engine.
+  \item \textbf{Hadoop Common}: shared libraries.
+  \item Ecosystem: Hive (SQL), Pig, HBase (NoSQL), Spark, Sqoop, Flume, ZooKeeper.
+\end{itemize}}
+
+\sbs{%
+\figHDFS\par
+{\color{sub}\footnotesize HDFS: one NameNode, many DataNodes holding replicated blocks \added.}
+\lead{HDFS \added}
+\begin{itemize}
+  \item Files split into large \textbf{blocks} (128 MB by default) spread over \textbf{DataNodes}.
+  \item Each block \textbf{replicated} (3 copies by default) on different nodes and racks.
+  \item \textbf{NameNode} keeps metadata: file names, block list, locations. The slides call it the main server; DataNodes are the secondary servers.
+  \item Client asks the NameNode where blocks are, then reads or writes DataNodes directly.
+  \item Write once, read many; DataNodes send heartbeats; lost replicas re-created.
+\end{itemize}}{%
+\lead{How voluminous data is handled}
+\begin{itemize}
+  \item Store: split and replicate over cheap nodes; add nodes to grow.
+  \item Process: send code to the data; thousands of map tasks in parallel.
+  \item Survive failure: replicas and task re-execution.
+\end{itemize}}
+
+\Q{MapReduce Vs Hadoop system}{\m{3}\m{4}\m{5}\m{6}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{78 Ka, \bo{77 Ch}, \bo{76 Bh}, \bo{74 Bh}, \bo{70 Bh}}}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{MapReduce} & \thead{Hadoop} \\
+What & a \textbf{programming model} and processing engine & a complete \textbf{framework} (platform) \\
+Origin & Google, 2004 (in-house) & Apache, open source (from Yahoo) \\
+Scope & processing only & storage (HDFS) $+$ resources (YARN) $+$ processing (MapReduce) $+$ ecosystem \\
+Storage & reads and writes a distributed file system & has its own: HDFS \\
+Relation & the heart of Hadoop; one component & contains MapReduce; can also run Spark \\
+Language & any (model) & Java framework \\
+Eg & word-count job & a cluster storing and processing petabytes \\
+\end{tabularx}
+\normalsize}{%
+\lead{One-line answer}
+\begin{itemize}
+  \item MapReduce is \textbf{how} data is processed in parallel; Hadoop is the open-source \textbf{system} that stores the data and runs such jobs.
+\end{itemize}
+\lead{Answer skeleton, [5]}
+\begin{itemize}
+  \item 1 line each: MapReduce, Hadoop.
+  \item 5 rows of the table.
+  \item One example of each.
+\end{itemize}}
+
+\Q{What makes MapReduce the de facto standard for scalable processing; how closely it is tied to GFS and HDFS; GFS Vs HDFS}{\m{4}\m{5+5}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{73 Bh}, 73 Ma} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Why MapReduce became the standard}
+\begin{itemize}
+  \item \textbf{Simple model}: write map and reduce; parallelism, distribution and failures are hidden.
+  \item \textbf{Scales out} on cheap commodity hardware to thousands of nodes.
+  \item \textbf{Fault tolerant}: failed tasks re-run elsewhere.
+  \item \textbf{Data locality}: code moves to data, not data to code.
+  \item Free, open implementation (Hadoop) and a large ecosystem.
+  \item (MapReduce is a processing model; the scalable file systems are GFS and HDFS.)
+\end{itemize}
+\lead{Tie to GFS and HDFS}
+\begin{itemize}
+  \item Built together: Google's MapReduce runs on GFS; Hadoop MapReduce runs on HDFS.
+  \item Input splits $=$ file-system blocks; the scheduler places map tasks on the nodes holding those blocks.
+  \item Intermediate results and final output go back into the file system; replication protects them.
+\end{itemize}}{%
+\lead{GFS Vs HDFS}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{GFS} & \thead{HDFS} \\
+Owner & Google, proprietary & Apache, open source \\
+Language & C++ & Java \\
+Master & master & NameNode \\
+Storage nodes & chunkservers & DataNodes \\
+Unit & 64 MB chunk & block, 128 MB default (64 MB in Hadoop 1) \\
+Writes & many clients may append concurrently & single writer; append only \\
+Replication & 3 copies by default & 3 copies by default \\
+Used with & Google MapReduce, Bigtable & Hadoop MapReduce, HBase, Spark \\
+\end{tabularx}
+\normalsize
+\lead{Shared architecture}
+\begin{itemize}
+  \item One master holds metadata; many storage nodes hold replicated large blocks; clients fetch data from storage nodes directly; built for large sequential reads on failure-prone hardware.
+\end{itemize}}
+
+% ====================================================================
+\T{8.4 Data management in the cloud}
+
+\Q{Data management in the cloud: what, why important, how it is done, best practices}{\m{2}\m{4}\m{6}\m{10}\m{4+2+4}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{82 Ch}, \bo{81 Ch}, \bo{80 Ch}, \bo{78 Ch}, 74 Ma} \gap$\cdot$\gap variants: ``how data management and information retrieval are done in the cloud'' [10] (81 Ch, see 8.5); ``best practices, explain any two'' (78 Ch)}
+
+\sbs{%
+\lead{What}
+\begin{itemize}
+  \item Managing data across cloud platforms, with or instead of on-premises storage.
+  \item Data management = theories, principles and techniques for properly managing an organization's data resource to meet its information needs.
+  \item Cloud tier used for backup, disaster recovery, long-term archive, analytics; resources bought as needed.
+\end{itemize}
+\lead{Characteristics of the cloud environment}
+\begin{itemize}
+  \item \textbf{Compute is elastic}: scales up and down, but only if the workload can be parallelized.
+  \item \textbf{Data sits on an untrusted host}: subject to the provider and local laws.
+  \item \textbf{Data is replicated}, often across large distances.
+\end{itemize}}{%
+\lead{Why it is important}
+\begin{itemize}
+  \item Data is the asset; in the cloud it lives on other people's machines.
+  \item Cost grows with volume unless managed.
+  \item Laws on privacy and where data may be stored.
+  \item Availability and recovery depend on the design.
+\end{itemize}
+\lead{How it is done \added}
+\begin{itemize}
+  \item \textbf{Storage choice}: object storage (eg Amazon S3), managed relational database (DBaaS, eg Amazon RDS), NoSQL, cloud data warehouse (BigQuery, Redshift).
+  \item Data partitioned and replicated across zones; MapReduce or SQL engines process it in place.
+\end{itemize}
+\lead{Challenges}
+\begin{itemize}
+  \item Security; availability of the service; confidentiality; lock-in; unpredictable performance.
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Backup, disaster recovery, archiving, analytics; ransomware protection.
+  \item Availability, scalability, elasticity, performance, fault tolerance; runs on heterogeneous systems.
+\end{itemize}}
+
+\sbs{%
+\lead{Two kinds of data management}
+\begin{itemize}
+  \item \textbf{Transactional} (banks, airline reservation, e-commerce): needs \textbf{ACID}; harder in the cloud because ACID across far replicas is hard and transactional data on an untrusted host is risky.
+  \item \textbf{Analytical} (planning, decision support): \textbf{well suited} to the cloud; ACID rarely needed; sensitive data can stay out.
+\end{itemize}
+\lead{ACID}
+\begin{itemize}
+  \item \textbf{Atomicity}: all or nothing; roll back on failure.
+  \item \textbf{Consistency}: one valid state to another.
+  \item \textbf{Isolation}: concurrent transactions do not interfere.
+  \item \textbf{Durability}: committed results survive failures.
+\end{itemize}}{%
+\lead{Best practices (explain any two) \added}
+\begin{itemize}
+  \item \textbf{Classify data} by sensitivity; keep the most sensitive in private storage.
+  \item \textbf{Encrypt} at rest and in transit; manage keys yourself where possible.
+  \item \textbf{Access control}: least privilege, MFA, audit logs.
+  \item \textbf{Backup and replicate} across regions; test restores.
+  \item \textbf{Lifecycle and tiering}: move old data to cheap archive storage.
+  \item \textbf{Monitor cost and usage}; tag resources.
+  \item \textbf{Avoid lock-in}: open formats, export plan.
+\end{itemize}}
+
+% ====================================================================
+\T{8.5 Information retrieval in the cloud}
+
+\Q{Information retrieval in the cloud: process in detail; why IR matters more in the cloud than in standalone IS}{\m{4}\m{8}\m{10}\m{5+5}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{82 Shr, \bo{81 Ch}, 79 Shr, \bo{74 Bh}, 73 Ma} \gap$\cdot$\gap variants: ``+Fig'' (82 Shr); ``IR scopes and significance in the two settings'' (73 Ma)}
+
+\sbs{%
+\lead{Information retrieval}
+\begin{itemize}
+  \item Obtaining information resources \textbf{relevant to an information need} from a large collection.
+  \item Searches use metadata or full-text indexing; automated IR reduces \textbf{information overload}.
+  \item Goal in the cloud: find documents relevant to a need from data spread over the cloud.
+\end{itemize}
+\lead{Stages of IR}
+\begin{itemize}
+  \item Information \textbf{creation} $\rightarrow$ \textbf{indexing and organizing} $\rightarrow$ indexed, structured information $\rightarrow$ \textbf{retrieval} by searching or browsing.
+\end{itemize}
+\lead{Components}
+\begin{itemize}
+  \item \textbf{Document subsystem}: acquisition, representation, file organization.
+  \item \textbf{User subsystem}: problem, representation, query.
+  \item \textbf{Searching subsystem}: matching, retrieved objects.
+\end{itemize}
+\lead{Main problems}
+\begin{itemize}
+  \item Indexing documents and queries; evaluating a query (how well a document matches); evaluating the system: \textbf{precision} (are the retrieved ones relevant?) and \textbf{recall} (are all relevant ones retrieved?).
+\end{itemize}}{%
+\figCloudIR\par
+{\color{sub}\footnotesize Indexing-based IR (redrawn from Joshi, Ch8 slides).}
+\lead{Process in a cloud (slides' architecture)}
+\begin{enumerate}
+  \item The client's search request reaches the \textbf{main server} (master, NameNode), which holds metadata: file size, location, block locations.
+  \item Files are replicated on \textbf{secondary servers} (DataNodes) backed by database servers.
+  \item The main server runs \textbf{MapReduce}: many map tasks search and index the data in parallel on the DataNodes; reduce tasks merge the matches.
+  \item The result for the search key returns to the main server and to the client.
+  \item Tag querying: the user enters tags, gets a ranked list, and the system suggests related tags for browsing.
+\end{enumerate}
+\lead{Why IR matters more in the cloud (73 Ma) \added}
+\begin{itemize}
+  \item \textbf{Standalone / local IS}: small data on one machine; the user knows where files are; a simple search or folder browse is enough.
+  \item \textbf{Cloud}: huge, growing data spread over many nodes and tenants; users do not know where it lives; many simultaneous users. Without distributed indexing and ranking, the data is effectively lost.
+\end{itemize}}
+
+% ====================================================================
+\T{8.6 Link analysis in a cloud set-up}
+
+\Q{Link analysis in the web Vs link analysis in the cloud}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{73 Bh}} \gap$\cdot$\gap \added{} (the slides refer to Ch7)}
+
+\sbsr{0.36}{%
+\lead{Link analysis}
+\begin{itemize}
+  \item The web is not just documents: its \textbf{hyperlinks} matter. A link from A to B says A is related to B, or recommends, cites or votes for B.
+  \item Links are \textbf{referential} (go back home) or \textbf{informational} (more detail).
+  \item Links affect page ranking, so they have commercial value. Algorithms: PageRank, HITS (Ch7).
+\end{itemize}}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{In the web} & \thead{In the cloud} \\
+Focus & the link graph of web pages & running link analysis at scale, on cloud resources \\
+Computation & one search engine's view & distributed: PageRank as repeated MapReduce jobs over HDFS \\
+Graph size & the algorithm idea & billions of nodes; partitioned over many machines \\
+Links & hyperlinks between pages & also links among cloud documents, services, users \\
+Use & ranking search results & ranking, recommendation, fraud rings, at elastic cost \\
+\end{tabularx}
+\normalsize}
+
+% ====================================================================
+\T{8.7 Emerging techniques and case studies}
+
+\Q{Blockchain}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{78 Ch}} \gap$\cdot$\gap off-syllabus in CT 751, asked once \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{What}
+\begin{itemize}
+  \item A \textbf{distributed, append-only ledger}: records grouped in \textbf{blocks}, each holding the \textbf{hash of the previous block}, so the blocks form a chain.
+  \item A copy is kept by every node (peer to peer); no central owner.
+  \item New blocks are added by \textbf{consensus} (proof of work, proof of stake).
+  \item Changing an old record breaks every later hash: practically \textbf{tamper-proof}.
+\end{itemize}
+\lead{Features}
+\begin{itemize}
+  \item Decentralized, immutable, transparent, traceable.
+  \item \textbf{Smart contracts}: code on the chain that runs automatically when conditions are met.
+  \item Types: public (Bitcoin, Ethereum), private, consortium.
+\end{itemize}}{%
+\lead{Uses in IS}
+\begin{itemize}
+  \item Cryptocurrency and cross-border payments.
+  \item Supply-chain traceability (origin of food, medicine).
+  \item Land and certificate records; shared KYC among banks; voting.
+\end{itemize}
+\lead{Limits}
+\begin{itemize}
+  \item Slow and costly per transaction; energy use (proof of work).
+  \item Data on a public chain cannot be deleted (privacy).
+  \item Regulatory uncertainty.
+\end{itemize}}
+
+\Q{Case studies of voluminous data environments}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet}
+
+\sbs{%
+\lead{From the slides}
+\begin{itemize}
+  \item \textbf{Facebook}: 500+ TB of new data a day (photos, videos, messages, comments); uses Hadoop.
+  \item \textbf{Aviation}: one jet engine generates 10+ TB in 30 minutes of flight; thousands of flights a day reach petabytes.
+  \item \textbf{Yahoo}: over 25,000 computers running Hadoop.
+  \item \textbf{Amazon}: Hadoop indexes product data and user content to make it searchable.
+  \item \textbf{New York Times}: Hadoop for large-scale image conversion of public-domain articles.
+\end{itemize}}{%
+\lead{Pattern to write for any case \added}
+\begin{itemize}
+  \item \textbf{Data}: sources, volume, velocity, variety.
+  \item \textbf{Problem}: what traditional systems could not do.
+  \item \textbf{Solution}: storage (HDFS, cloud), processing (MapReduce, Spark), analysis.
+  \item \textbf{Result}: speed, cost, new insight.
+  \item Other examples: web search indexing (Google), recommendations (Netflix), telecom call records, banks' fraud detection.
+\end{itemize}}

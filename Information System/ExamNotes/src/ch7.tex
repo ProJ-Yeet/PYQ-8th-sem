@@ -1,0 +1,631 @@
+\section{Web Based Information System and Navigation}
+\input{ch7-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Recommender systems}: what, how they work, an organization using one, cold start: in \textbf{10 of 25} papers, often [8].
+  \item \textbf{Web mining} (content, structure, usage): 9 papers.
+  \item \textbf{Collaborative filtering}, cold start, one-class Vs multi-class: 9 papers.
+  \item \textbf{Link analysis and PageRank}: 8 papers; with the \textbf{bow-tie} web structure (4 more asks).
+  \item \textbf{Collective intelligence}, often ``through social network'': 8 papers.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item The web is a \textbf{graph} of pages and links plus a \textbf{log} of what users do.
+  \item Mine the \textbf{links} $\rightarrow$ structure mining, PageRank, search ranking.
+  \item Mine the \textbf{behaviour} $\rightarrow$ usage mining, collaborative filtering, recommenders.
+  \item Many users' combined actions $\rightarrow$ \textbf{collective intelligence}.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Bow-tie $+$ PageRank \m{4+3}\m{6+8}.
+  \item Recommender system $+$ cold start \m{4+4}\m{6+2}.
+  \item Collaborative filtering $+$ content-based filtering $+$ limitations \m{3+3}.
+  \item Web mining types $+$ challenges \m{4+2+4}.
+\end{itemize}}
+
+% ====================================================================
+\T{7.1 Web-based IS and the structure of the web}
+
+\Q{What the web is and how it is organized; bow-tie structure of the web (+Fig)}{\m{3}\m{5}\m{6}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{81 Ch}, \bo{80 Ch}, \bo{78 Ch}, \bo{71 Bh}} \gap$\cdot$\gap always paired with PageRank or search engines}
+
+\sbs{%
+\lead{Web-based information system}
+\begin{itemize}
+  \item An IS that uses \textbf{web technologies} to deliver information and services to users or to other systems.
+  \item Cross-platform: any OS, through a browser.
+  \item More manageable: maintained and updated on the server.
+  \item Many concurrent users; lower support cost on the user side.
+\end{itemize}
+\lead{The web}
+\begin{itemize}
+  \item A huge \textbf{directed graph}: pages are nodes, hyperlinks are edges.
+  \item No engineered architecture: a virtual network of content and links that grew on its own.
+\end{itemize}}{%
+\figBowTie\par
+{\color{sub}\footnotesize Bow-tie model of the web (redrawn from the Ch7 deck).}
+\lead{Why it matters}
+\begin{itemize}
+  \item Crawlers starting in the core miss IN pages unless they are submitted or linked.
+  \item Pages in OUT are found but pass no link value back.
+  \item Link-based ranking (PageRank) works on this graph.
+\end{itemize}}
+
+\sbs{%
+\lead{Bow-tie structure (Broder et al., 1999)}
+\begin{itemize}
+  \item Mapped the web by \textbf{strongly connected components} (SCC).
+  \item \textbf{SCC (core)}: giant core; every page reaches every other by links.
+  \item \textbf{IN}: pages that can reach the core but cannot be reached from it (upstream; eg new pages not yet linked to).
+  \item \textbf{OUT}: reachable from the core but do not link back (downstream; eg corporate sites with only internal links).
+  \item \textbf{Tendrils}: reachable from IN, or reaching OUT, without touching the core.
+  \item \textbf{Tubes}: paths from IN to OUT that bypass the core.
+  \item \textbf{Disconnected}: no path to the core even ignoring link direction.
+\end{itemize}}{%
+\lead{How a search engine uses the structure (71 Bh)}
+\begin{itemize}
+  \item Crawlers follow links outward from seed pages, so link structure decides what gets found.
+  \item Links in are votes: link analysis ranks the pages it found (7.2, 7.3).
+\end{itemize}}
+
+\Q{Stand-alone IS Vs web-based IS; are link analysis and session (usage) analysis complementary or distinct?}{\m{2+4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{78 Ka} \gap$\cdot$\gap \added}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Stand-alone IS} & \thead{Web-based IS} \\
+Runs on & one machine or LAN, installed client & server, used through a browser \\
+Users & few, inside the office & many, anywhere, at once \\
+Update & on every machine & once, on the server \\
+Data & local & central, shared, online \\
+Extra data & none & links and clickstream logs to mine \\
+Eg & desktop accounting package & online banking, Daraz \\
+\end{tabularx}
+\normalsize}{%
+\lead{Complementary, not distinct}
+\begin{itemize}
+  \item \textbf{Link analysis} (structure): what authors think is important; static, about pages.
+  \item \textbf{Session (usage) analysis}: what visitors actually do; dynamic, about people.
+  \item Together they give a fuller picture: a page heavily linked but rarely visited is badly placed; one rarely linked but often visited deserves more links.
+  \item Eg: a news site ranks stories by inbound links and by click-through in sessions; an e-shop restructures menus using both.
+\end{itemize}}
+
+% ====================================================================
+\T{7.2 Link analysis and PageRank}
+
+\Q{Link analysis for the web environment (web structure mining); basic concept and working of Google's PageRank}{\m{3}\m{4}\m{6}\m{4+3}\m{6+8}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\bo{81 Ch}, \bo{80 Ch}, \bo{78 Ch}, \bo{75 Bh}, \bo{74 Bh}, 73 Ma, 72 Ma, \bo{70 Bh}} \gap$\cdot$\gap variants: ``link analysis as web structure mining'' (75 Bh); ``working of PageRank with a real-world example'' [8] (81 Ch)}
+
+\sbs{%
+\lead{Link analysis}
+\begin{itemize}
+  \item Data-analysis technique from network theory that evaluates the \textbf{relationships (links) between nodes}.
+  \item On the web: a link from A to B means A's author thinks B is worth reading, a \textbf{vote} for B.
+  \item Finds authoritative, relevant pages $\rightarrow$ better search ranking.
+  \item Finds \textbf{hubs and authorities}, and \textbf{communities} of pages on one topic.
+  \item Also used in SEO, security and intelligence, market and medical research.
+\end{itemize}}{%
+\lead{PageRank: the idea}
+\begin{itemize}
+  \item A page is important if \textbf{important pages link to it}.
+  \item Each page shares its rank equally among its outgoing links.
+  \item \textbf{Random surfer}: clicks links at random; with probability $1-d$ jumps to a random page. PageRank = share of time spent on each page.
+  \item Damping factor $d \approx 0.85$.
+\end{itemize}}
+
+\sbs{%
+\lead{HITS: hubs and authorities \added}
+\begin{itemize}
+  \item \textbf{Authority}: a page many good hubs point to (the content).
+  \item \textbf{Hub}: a page that points to many good authorities (a good list of links).
+  \item Scores reinforce each other; computed per query.
+\end{itemize}}{%
+\lead{Formula}
+\[
+PR(p) = \frac{1-d}{N} + d \sum_{q \rightarrow p} \frac{PR(q)}{L(q)}
+\]
+\begin{itemize}
+  \item $N$ = number of pages; $L(q)$ = number of outgoing links of $q$; sum over pages $q$ linking to $p$.
+  \item Start all pages at $1/N$; repeat until values stop changing.
+\end{itemize}
+\lead{Real-world use (81 Ch)}
+\begin{itemize}
+  \item Google combines PageRank with text relevance and hundreds of other signals to order results.
+  \item A page linked from many news and university sites outranks a page linked from link farms.
+\end{itemize}}
+
+\begin{asked}[PROBLEM]{not a PYQ, worked example}
+Three pages: A links to B and C, B links to C, C links to A. Find the PageRank of each page with $d = 0.85$.
+\end{asked}
+
+\sbsr{0.3}{%
+\vspace{2pt}{\centering\figPRGraph\par}
+\lead{Given}
+\begin{itemize}
+  \item $N = 3$, $d = 0.85$, $(1-d)/N = 0.05$.
+  \item $L(A) = 2$, $L(B) = 1$, $L(C) = 1$.
+  \item Start: $PR = 1/3 = 0.3333$ each.
+\end{itemize}}{%
+\lead{Equations}
+\begin{itemize}
+  \item $PR(A) = 0.05 + 0.85\,PR(C)$
+  \item $PR(B) = 0.05 + 0.85\,PR(A)/2$
+  \item $PR(C) = 0.05 + 0.85\,\bigl(PR(A)/2 + PR(B)\bigr)$
+\end{itemize}
+\lead{Iterations (each row uses the row above)}
+\par\small
+\begin{tabular}{@{}llll@{}}
+\hrow \thead{Iteration} & \thead{A} & \thead{B} & \thead{C} \\
+0 & 0.3333 & 0.3333 & 0.3333 \\
+1 & 0.3333 & 0.1917 & 0.4750 \\
+2 & 0.4537 & 0.1917 & 0.3546 \\
+converged & 0.3878 & 0.2148 & 0.3974 \\
+\end{tabular}
+\normalsize
+\begin{itemize}
+  \item Iteration 1, C: $0.05 + 0.85(0.3333/2 + 0.3333) = 0.05 + 0.85(0.5) = 0.475$.
+  \item Sum stays 1.
+\end{itemize}
+\ans{C ranks highest (0.397), then A (0.388), then B (0.215): C has two in-links, and A gets all of C's rank.}}
+
+% ====================================================================
+\T{7.3 Searching the web}
+
+\Q{How a search engine works; its architecture; types of search engine}{\m{4}\m{5}}
+{\color{sub}\footnotesize \yr{72 Ma, \bo{71 Bh}}}
+
+\sbs{%
+\figSearch\par
+{\color{sub}\footnotesize Functional blocks of a search engine (redrawn from Joshi, Ch7 slides).}
+\lead{Search engine}
+\begin{itemize}
+  \item Software that finds web pages matching the words a user enters.
+  \item Two parts: a \textbf{database} (index) of web resources, and \textbf{algorithms} that choose and rank results for a query.
+\end{itemize}
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Crawler-based}: spiders find and index pages automatically (Google, Bing).
+  \item \textbf{Human-powered directories}: owners submit descriptions, editors list them by category (Yahoo! Directory, DMOZ).
+  \item \textbf{Hybrid}: crawler first, directory second.
+  \item \textbf{Meta search}: combine results of other engines (Metacrawler, Dogpile).
+\end{itemize}}{%
+\lead{Working}
+\begin{enumerate}
+  \item \textbf{Scheduling}: decide when to crawl new URLs and re-crawl known ones.
+  \item \textbf{Crawling}: the crawler (spider, bot) downloads pages; robots.txt can exclude pages.
+  \item \textbf{Parsing}: extract links (sent back to the scheduler) and content.
+  \item \textbf{Indexing}: store parsed content in the search index, an inverted index of words to pages.
+  \item \textbf{Ranking}: for a query, order matching pages from most to least relevant (text match, PageRank, freshness, location).
+  \item Results page, with ads alongside (how most engines earn).
+\end{enumerate}
+\lead{Why a site may not appear}
+\begin{itemize}
+  \item Brand new, not yet crawled; no external links (IN of the bow-tie); navigation robots cannot follow; blocked by crawler directives; penalized for spam.
+\end{itemize}}
+
+% ====================================================================
+\T{7.4 Navigating the web}
+
+\Q{Web navigation: role, types, golden rules}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet}
+
+\sbs{%
+\lead{Navigation}
+\begin{itemize}
+  \item Getting the user from A to B through a network of hypertext pages; a central theme of web design is a navigation interface that maximizes usability.
+  \item If visitors cannot find what they want, they leave.
+  \item Affects \textbf{traffic} (search ranking) and \textbf{conversions} (leads, sales).
+\end{itemize}
+\lead{Role}
+\begin{itemize}
+  \item For users: find things, see an overview, see where they are and where they can go.
+  \item For owners: drive people to action points, cross-sell, show what is available, be found on Google.
+\end{itemize}}{%
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Global}: same menu on every page; top-level sections in the header.
+  \item \textbf{Hierarchical}: menu changes with context, general to specific (News $\rightarrow$ Science $\rightarrow$ Space).
+  \item \textbf{Local}: links inside the content to pages at the same level or one deeper (magazine articles).
+\end{itemize}}
+
+\sbs{%
+\lead{Layouts}
+\begin{itemize}
+  \item \textbf{Horizontal}: saves screen space, familiar, drop-downs for sub-levels; limited length.
+  \item \textbf{Vertical}: suits many main items and several kinds of sub-navigation; takes more space.
+  \item \textbf{Secondary}: B-level pages, hides when not active.
+\end{itemize}}{%
+\lead{Aids \added}
+\begin{itemize}
+  \item Breadcrumbs, site search, site map, footer links, ``related items''.
+\end{itemize}
+\lead{Golden rules}
+\begin{itemize}
+  \item Don't make the user think; don't test their patience.
+  \item Focus attention; organize content.
+  \item Natural labels; don't assume; avoid drop-down menus where possible.
+\end{itemize}}
+
+% ====================================================================
+\T{7.5 Web mining}
+
+\Q{Web mining: importance, types (content, structure, usage), challenges; web content mining}{\m{4}\m{5}\m{2+4}\m{4+2+4}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{82 Shr, \bo{80 Ch}, \bo{79 Ch}, 79 Shr, \bo{77 Ch}, \bo{74 Bh}, \bo{73 Bh}, \bo{72 Ash}, \bo{71 Bh}} \gap$\cdot$\gap the 9 include the two comparisons below}
+
+{\centering\resizebox{0.85\textwidth}{!}{\figWebMining}\par}
+{\color{sub}\footnotesize\centering Three kinds of web mining (from Joshi, Ch7 slides).\par}
+
+\sbs{%
+\lead{Web mining}
+\begin{itemize}
+  \item Data mining applied to the \textbf{World Wide Web} to discover useful patterns and knowledge.
+\end{itemize}
+\lead{Importance}
+\begin{itemize}
+  \item Better search and ranking; personalization and recommendations.
+  \item Site improvement: restructure pages, prefetch, cache.
+  \item Business intelligence: customer behaviour, campaign results, market trends.
+  \item Fraud and crime detection from usage patterns.
+\end{itemize}
+\lead{1 Web content mining}
+\begin{itemize}
+  \item Mines \textbf{contents} of pages: text, images, audio, video; NLP and text-mining techniques.
+  \item Tasks: structured data extraction (product prices), opinion mining, page segmentation (drop ads and menus), knowledge synthesis (topic hierarchies), clustering and classifying pages.
+  \item Eg: comparing prices across shopping sites; sentiment in reviews.
+\end{itemize}}{%
+\lead{2 Web structure mining}
+\begin{itemize}
+  \item Uses \textbf{graph theory} on the hyperlink structure (between pages) and document structure (within a page).
+  \item Finds important pages, similar sites, web communities; basis of PageRank (7.2).
+\end{itemize}
+\lead{3 Web usage mining}
+\begin{itemize}
+  \item Mines \textbf{server logs} and clickstreams: who came from where, what they clicked, how long.
+  \item Goal: behaviour patterns and profiles of users.
+  \item Sources: access, referrer, agent and error logs; cookies; user profiles; search and database logs.
+\end{itemize}
+\lead{Challenges (79 Shr) \added}
+\begin{itemize}
+  \item Huge, fast-growing, changing data.
+  \item Unstructured and semi-structured, noisy, duplicated content.
+  \item Users hard to identify (proxies, caching, shared IPs); privacy of logs.
+  \item Spam and link farms distort structure mining.
+\end{itemize}}
+
+\Q{Web usage mining process}{}
+{\color{sub}\footnotesize part of the web mining answers above; Joshi's slides give the full process}
+
+{\centering\resizebox{0.9\textwidth}{!}{\figWUM}\par}
+{\color{sub}\footnotesize\centering Web usage mining: preprocessing, pattern discovery, pattern analysis (from Joshi, Ch7 slides).\par}
+
+\sbs{%
+\lead{Preprocessing}
+\begin{itemize}
+  \item \textbf{Data cleaning}: remove image requests, robots, errors.
+  \item \textbf{User identification}: link requests to users.
+  \item \textbf{Session identification}: split each user's requests into visits (eg 30 min gap).
+  \item \textbf{Path completion}: add pages missing from logs because of caching.
+  \item \textbf{Formatting} for the mining method.
+\end{itemize}}{%
+\lead{Pattern discovery}
+\begin{itemize}
+  \item \textbf{Statistics}: most visited pages, average time: improve performance, marketing, site changes.
+  \item \textbf{Clustering}: users with similar navigation (personalize); pages with related content.
+  \item \textbf{Classification}: profile users into classes.
+  \item \textbf{Association rules}: pages visited together $\rightarrow$ restructure site, prefetch, cross-sell.
+\end{itemize}
+\lead{Pattern analysis}
+\begin{itemize}
+  \item Validate (drop uninteresting rules), interpret (turn mathematical output into human terms).
+\end{itemize}}
+
+\Q{Text mining Vs web usage mining; web content mining Vs web usage mining}{\m{4}\m{5}}
+{\color{sub}\footnotesize \yr{\bo{77 Ch}, \bo{73 Bh}} \gap$\cdot$\gap counted in the 9 above}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Web content mining} & \thead{Web usage mining} \\
+Mines & what is on the pages & what users do on the site \\
+Data & text, images, video in pages & server logs, cookies, clickstreams \\
+Nature & semi-structured documents & structured log records \\
+Techniques & NLP, text mining, classification & sessions, clustering, association rules \\
+Output & topics, extracted facts, sentiment & navigation patterns, user profiles \\
+Use & search, price comparison, opinion mining & personalization, site design, marketing \\
+\end{tabularx}
+\normalsize}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Text mining} & \thead{Web usage mining} \\
+Data & any unstructured text: email, reports, documents & web access logs \\
+Source & inside or outside the web & web servers only \\
+Goal & topics, entities, sentiment in text & user behaviour \\
+Eg & classify complaints by topic & find pages visited before checkout \\
+\end{tabularx}
+\normalsize
+\begin{itemize}
+  \item Web content mining differs from text mining too: web pages are \textbf{semi-structured} (HTML, links), plain text mining handles unstructured text.
+\end{itemize}}
+
+% ====================================================================
+\T{7.6 Collaborative filtering}
+
+\Q{Collaborative filtering: what, how it works, applications, limitations; Vs content-based filtering; the cold start problem}{\m{2}\m{3}\m{4}\m{5}\m{3+3}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\bo{81 Ch}, \bo{79 Ch}, 79 Jth, \bo{74 Bh}, \bo{73 Bh}, 73 Ma, \bo{72 Ash}, \bo{71 Bh}, \bo{70 Bh}} \gap$\cdot$\gap cold start alone: 81 Ch, 74 Bh, 79 Jth, 70 Bh (and with recommenders, 82 Ch, 80 Ch)}
+
+\sbs{%
+\lead{Collaborative filtering (CF)}
+\begin{itemize}
+  \item Recommends using only \textbf{past interactions between users and items}, stored in a \textbf{user-item matrix} (ratings, purchases, views).
+  \item Needs no knowledge of the item's content.
+  \item Assumption: people who agreed in the past will agree in the future.
+  \item Data collected \textbf{explicitly} (ratings, rankings) or \textbf{implicitly} (views, viewing time, purchases, social network).
+\end{itemize}
+\lead{User-based CF}
+\begin{itemize}
+  \item Find users most similar to the active user (correlation or cosine of their ratings).
+  \item Recommend items those neighbours liked that the user has not seen.
+  \item Eg: YouTube clusters you with others who played the same song.
+\end{itemize}
+\lead{Item-based CF}
+\begin{itemize}
+  \item Find items rated alike by the same users; recommend items most similar to what the user liked.
+  \item Eg: Amazon's ``customers who bought this also bought'' (Amazon, 1998).
+  \item Scales better (fewer items than users), less sparsity.
+\end{itemize}
+\lead{Applications}
+\begin{itemize}
+  \item Netflix, YouTube, Spotify, Amazon, Daraz, news feeds, Goodreads.
+\end{itemize}}{%
+\lead{Limitations}
+\begin{itemize}
+  \item \textbf{Cold start}: new users and new items have no ratings.
+  \item \textbf{Sparsity}: most users rate few items; hard to find overlaps.
+  \item \textbf{Popularity bias}: popular items recommended again and again.
+  \item \textbf{Scalability}: millions of users and items, heavy computation.
+  \item \textbf{Shilling}: fake ratings can push items. \added
+\end{itemize}
+\lead{The cold start problem}
+\begin{itemize}
+  \item The system cannot infer anything for users or items it has not gathered enough data about.
+  \item \textbf{New user}: no history, so no similar users. Eg: John's first visit to YouTube.
+  \item \textbf{New item}: nobody has rated it, so CF never recommends it.
+  \item \textbf{New system}: few users at all.
+\end{itemize}
+\lead{Solutions}
+\begin{itemize}
+  \item Ask preferences at sign-up; show popular or trending items first.
+  \item Use content and demographics (hybrid); cluster by attributes (Beyonce video $\rightarrow$ pop-song cluster).
+  \item Community or agent-based sharing; explore new items deliberately.
+\end{itemize}
+\lead{CF Vs content-based}
+\begin{itemize}
+  \item CF uses other users' behaviour; content-based uses item features and the user's own profile.
+  \item CF finds surprising items, has cold start; content-based handles new items, stays narrow.
+\end{itemize}}
+
+\Q{One-class Vs multi-class collaborative filtering}{\m{4}\m{5+5}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{73 Bh}, 73 Ma} \gap$\cdot$\gap counted in the 9 above \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Multi-class (general) CF}
+\begin{itemize}
+  \item Data are \textbf{explicit ratings} on a scale (1--5 stars): both likes and dislikes are known.
+  \item A missing cell means ``not rated'', and a low rating means ``disliked''.
+  \item Predict the rating value. Eg: Netflix stars, IMDb scores.
+\end{itemize}
+\lead{One-class CF}
+\begin{itemize}
+  \item Data are only \textbf{positive, implicit} signals: clicked, bought, bookmarked (1) or nothing.
+  \item A missing cell is ambiguous: disliked, or simply never seen.
+  \item Predict the likelihood of interest; rank items.
+  \item Eg: news clicks, purchases on Daraz, songs played.
+\end{itemize}}{%
+\lead{What is specific to one-class}
+\begin{itemize}
+  \item No negative examples: treating all blanks as dislikes biases the model; ignoring them leaves no contrast.
+  \item Fixes: weight the blanks low, or sample some blanks as negatives.
+  \item Evaluate by ranking quality, not by rating error.
+\end{itemize}
+\lead{Eg}
+\begin{itemize}
+  \item A bookshop knows only who bought which book. It cannot tell if a non-buyer disliked a book, so it ranks books by how often similar buyers bought them.
+\end{itemize}}
+
+\begin{asked}[PROBLEM]{not a PYQ, worked example of user-based CF}
+Ratings (1--5). Should the shop recommend item I4 to Ram?
+\par\smallskip
+\begin{tabular}{@{}lcccc@{}}
+\hrow \thead{User} & \thead{I1} & \thead{I2} & \thead{I3} & \thead{I4} \\
+Ram & 5 & 3 & 4 & ? \\
+Sita & 4 & 3 & 4 & 5 \\
+Hari & 1 & 5 & 2 & 1 \\
+Gita & 5 & 2 & 5 & 4 \\
+\end{tabular}
+\end{asked}
+
+\sbs{%
+\lead{Step 1: similarity (cosine on items both rated)}
+\[
+\text{sim}(u,v) = \frac{\sum r_{u,i}\, r_{v,i}}{\sqrt{\sum r_{u,i}^2}\,\sqrt{\sum r_{v,i}^2}}
+\]
+\begin{itemize}
+  \item Ram, Sita: $\dfrac{20+9+16}{\sqrt{50}\sqrt{41}} = \dfrac{45}{45.28} = 0.994$
+  \item Ram, Hari: $\dfrac{5+15+8}{\sqrt{50}\sqrt{30}} = \dfrac{28}{38.73} = 0.723$
+  \item Ram, Gita: $\dfrac{25+6+20}{\sqrt{50}\sqrt{54}} = \dfrac{51}{51.96} = 0.981$
+\end{itemize}}{%
+\lead{Step 2: predict from the 2 nearest neighbours}
+\[
+\hat r_{Ram,I4} = \frac{0.994(5) + 0.981(4)}{0.994 + 0.981} = \frac{8.894}{1.975} = 4.50
+\]
+\lead{Step 3: decide}
+\begin{itemize}
+  \item Predicted 4.5 out of 5 $\rightarrow$ recommend I4.
+  \item Hari, whose taste is opposite, is left out of the neighbourhood.
+\end{itemize}
+\ans{Ram is most like Sita and Gita; predicted rating for I4 = 4.5, so I4 is recommended.}}
+
+% ====================================================================
+\T{7.7 Recommender systems}
+
+\Q{Recommender system: what it is, how it works; an organization that uses one (YouTube, Netflix) and its mechanism; types; design characteristics}{\m{3}\m{5}\m{1+7}\m{2+4}\m{4+4}\m{6+2}}
+{\color{sub}\footnotesize \tS{10} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{80 Ch}, 79 Shr, \bo{78 Ch}, \bo{77 Ch}, \bo{76 Bh}, 74 Ma, 73 Ma, \bo{72 Ash}} \gap$\cdot$\gap the 10 include the three questions below}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item An \textbf{information filtering system} that \textbf{predicts the preference} a user would give an item and recommends items likely to interest them, from historical data.
+\end{itemize}
+\lead{Data used}
+\begin{itemize}
+  \item \textbf{Explicit}: ratings, feedback, demographics.
+  \item \textbf{Implicit}: purchase, click and browsing history.
+  \item \textbf{Product information}: taxonomy, descriptions, attributes.
+\end{itemize}}{%
+\lead{How it works (generic)}
+\begin{enumerate}
+  \item Collect data (explicit and implicit).
+  \item Build profiles of users and items.
+  \item Compute similarity or train a model.
+  \item Predict scores for unseen items; rank; show top-N.
+  \item Record the response; update.
+\end{enumerate}}
+
+\sbs{%
+\lead{Why needed}
+\begin{itemize}
+  \item Too many items to browse: speeds search, personal offers, more sales.
+  \item Reported: two-thirds of movies watched on Netflix are recommended; 35\% of Amazon sales come from recommendations; 38\% of Google News click-throughs.
+\end{itemize}}{%
+\lead{Organization: Netflix (82 Shr, 80 Ch, 82 Ch)}
+\begin{itemize}
+  \item Type: \textbf{hybrid}: collaborative filtering on viewing history of similar members $+$ content features (genre, cast, tags) $+$ context (time, device).
+  \item Mechanism: every play, pause, rating, search is logged $\rightarrow$ models score each title for each member $\rightarrow$ personalized rows (``Because you watched X'') and even personalized artwork.
+  \item Cold start: new members pick a few titles they like at sign-up; new titles shown using their content features.
+  \item YouTube similarly ranks candidate videos by watch history, watch time and similar users.
+\end{itemize}}
+
+\sbs{%
+\figRecTypes\par
+{\color{sub}\footnotesize Types of recommender system (from Joshi, Ch7 slides; hybrid \added).}
+\lead{Content-based filtering}
+\begin{itemize}
+  \item Uses \textbf{item features} (keywords, genre, director, actors) and a \textbf{user profile} of weighted features.
+  \item Recommends items similar to those the user liked; classifiers (Bayesian, decision tree, ANN) estimate the chance of liking.
+  \item (+) No other users needed; handles new items; unique tastes; explainable.
+  \item ($-$) Needs structured features; too narrow (dresses $\rightarrow$ more dresses); ignores others' quality judgements.
+\end{itemize}}{%
+\lead{Design characteristics (74 Ma) \added}
+\begin{itemize}
+  \item Accuracy (relevant), \textbf{diversity} and \textbf{novelty} (not only the obvious), serendipity.
+  \item Coverage of the catalogue; handles cold start.
+  \item Scalable, fast (real time); adapts to new data.
+  \item Explainable (``because you watched''); privacy-respecting; robust to fake ratings.
+\end{itemize}}
+
+\Q{Recommender system Vs information retrieval (search) system}{\m{5}}
+{\color{sub}\footnotesize \yr{\bo{76 Bh}} \gap$\cdot$\gap \added}
+
+\par\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}XX@{}}
+\hrow \thead{Point} & \thead{Recommender system} & \thead{IR (search) system} \\
+Trigger & proactive: pushes items without a query & reactive: user types a query \\
+Input & user profile, history, similar users & query keywords \\
+Goal & what this user will \textbf{like} & what \textbf{matches} the query \\
+Personalization & core; different list per user & same query, mostly same results \\
+Knowledge of need & user may not know what they want & user knows what to look for \\
+Output & ranked suggestions (top-N) & ranked documents \\
+Eg & Netflix rows, Amazon ``also bought'' & Google search, library catalogue \\
+\end{tabularx}
+\normalsize
+
+\Q{Turning a generic recommender into a personalized one; AI-based recommendation: the major problems and solutions}{\m{5+5}\m{2+6}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{79 Shr, 73 Ma} \gap$\cdot$\gap counted in the 10 above \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Generic $\rightarrow$ personalized (73 Ma)}
+\begin{itemize}
+  \item Generic: same list for all (top sellers, trending).
+  \item Needed for personalization:
+  \begin{itemize}
+    \item \textbf{User identification}: login, cookies.
+    \item \textbf{User profile}: explicit preferences $+$ implicit behaviour, kept up to date.
+    \item \textbf{Per-user model}: CF neighbours or a learned model scoring items for this user.
+    \item \textbf{Context}: time, location, device.
+    \item \textbf{Feedback loop}: clicks and ratings refine the profile.
+  \end{itemize}
+  \item Eg: Daraz home page shows phone accessories to someone who just bought a phone, instead of the same deals for everyone.
+\end{itemize}}{%
+\lead{AI-based recommender (79 Shr)}
+\begin{itemize}
+  \item Uses machine learning (matrix factorization, deep neural networks) to learn hidden tastes from large interaction data.
+\end{itemize}
+\lead{Major problems and solutions}
+\begin{itemize}
+  \item \textbf{Cold start} $\rightarrow$ onboarding questions, content features, popularity, hybrids.
+  \item \textbf{Sparsity} $\rightarrow$ matrix factorization, implicit data, item-based CF.
+  \item \textbf{Scalability} $\rightarrow$ offline training, approximate nearest neighbours, distributed computing (Ch8).
+  \item \textbf{Filter bubble, popularity bias} $\rightarrow$ add diversity and exploration.
+  \item \textbf{Privacy} $\rightarrow$ consent, anonymization, data minimization.
+  \item \textbf{Shilling, fake reviews} $\rightarrow$ anomaly detection (Ch4).
+  \item \textbf{Explainability} $\rightarrow$ ``because you watched'' reasons.
+\end{itemize}}
+
+% ====================================================================
+\T{7.8 Collective intelligence}
+
+\Q{Collective intelligence: what it is; building it; through social networks; pros and cons; how it refines a KMS; is CF a manifestation of it?}{\m{2+3}\m{2+4}\m{3}\m{4}\m{5+3}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{79 Jth, 78 Ka, \bo{77 Ch}, \bo{76 Bh}, \bo{75 Bh}, 74 Ma, \bo{72 Ash}, \bo{70 Bh}} \gap$\cdot$\gap variants: ``through social network'' (79 Jth, 77 Ch, 75 Bh); ``refine the KMS'' (72 Ash)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Shared or group intelligence that \textbf{emerges from the collaboration, collective effort and competition of many individuals}; appears in consensus decisions.
+  \item ``Universally distributed intelligence, constantly enhanced, coordinated in real time, mobilizing skills''.
+  \item In IS: the capacity of networked systems to enlarge the pool of social knowledge by expanding human interaction; shifts knowledge from individual to group.
+  \item \textbf{c factor}: a group's general ability across many tasks.
+\end{itemize}}{%
+\lead{Through social networks}
+\begin{itemize}
+  \item Polls and surveys on Facebook, LinkedIn: trends in opinion.
+  \item Likes, shares, comments: which view is most popular.
+  \item Eg: a shoe company posts designs; the most-liked one predicts the best seller, more reliably than a few managers' guess.
+\end{itemize}}
+
+\sbs{%
+\lead{Principles (mass collaboration)}
+\begin{itemize}
+  \item \textbf{Openness}: share ideas and IP.
+  \item \textbf{Peering}: users free to modify and improve, if they share back.
+  \item \textbf{Sharing}: share some ideas, control others.
+  \item \textbf{Acting globally}: no geographic boundary.
+\end{itemize}}{%
+\lead{Pros and cons (74 Ma)}
+\begin{itemize}
+  \item (+) More ideas and knowledge than any expert; fast, cheap; self-correcting (Wikipedia); engages customers; better forecasts.
+  \item ($-$) Groupthink and herd behaviour; manipulation (fake likes, bots); noise and low-quality input; privacy; who owns the ideas.
+\end{itemize}}
+
+\sbs{%
+\lead{Building it \added}
+\begin{itemize}
+  \item Platform for contributions (wiki, forum, Q\&A, reviews); easy participation; aggregate (votes, ratings, averages); feedback and reputation; moderation.
+  \item Eg: Wikipedia, Stack Overflow, Google search ranking, Waze traffic, product reviews.
+\end{itemize}}{%
+\lead{Refining an organization's KMS (72 Ash)}
+\begin{itemize}
+  \item Employees rate, comment and edit knowledge articles $\rightarrow$ the best rise, outdated ones are flagged.
+  \item Q\&A forums capture tacit knowledge; tags from many users organize content.
+  \item Eg: an IT help desk whose staff vote on solutions; the top-voted fix becomes the standard answer.
+\end{itemize}
+\lead{Is CF a manifestation of collective intelligence? (78 Ka)}
+\begin{itemize}
+  \item Yes: no single user knows what Ram will like, but the \textbf{combined ratings of many} reveal it.
+  \item Derivation, step by step: collect many users' ratings $\rightarrow$ compute similarity $\rightarrow$ pick neighbours $\rightarrow$ weighted average $\rightarrow$ recommendation (the worked example in 7.6).
+\end{itemize}}
+

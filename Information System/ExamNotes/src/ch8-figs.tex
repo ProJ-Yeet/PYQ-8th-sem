@@ -1,0 +1,93 @@
+% Ch8 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Cloud service models: who manages each layer (added)
+\newcommand{\figCloudStack}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[you/.style={draw=white, fill=accL, minimum width=2.0cm, minimum height=0.42cm, font=\scriptsize},
+                    pro/.style={draw=white, fill=acc, text=white, minimum width=2.0cm, minimum height=0.42cm, font=\scriptsize}]
+  \foreach \c/\h/\k in {0/On-premises/9, 1/IaaS/5, 2/PaaS/2, 3/SaaS/0}{%
+    \node[font=\footnotesize\bfseries, text=acc] at (\c*2.15,0.45) {\h};
+    \foreach \r/\t in {1/Applications, 2/Data, 3/Runtime, 4/Middleware, 5/OS,
+                       6/Virtualization, 7/Servers, 8/Storage, 9/Networking}{%
+      \ifnum\r>\k \node[pro] at (\c*2.15,-\r*0.45) {\t};
+      \else \node[you] at (\c*2.15,-\r*0.45) {\t};\fi}}
+  \node[you, minimum width=0.6cm] at (1.0,-4.75) {};
+  \node[isnote, anchor=west, font=\scriptsize] at (1.35,-4.75) {you manage};
+  \node[pro, minimum width=0.6cm] at (3.6,-4.75) {};
+  \node[isnote, anchor=west, font=\scriptsize] at (3.95,-4.75) {provider manages};
+\end{tikzpicture}}}
+
+% Cloud deployment models (added)
+\newcommand{\figCloudDeploy}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.3cm, minimum height=1.2cm] (pub) at (0,0) {Public cloud\\{\scriptsize\mdseries shared, provider-owned}};
+  \node[isbox, text width=2.3cm, minimum height=1.2cm] (pri) at (5.2,0) {\textbf{Private cloud}\\{\scriptsize one organization only}};
+  \node[isbox, fill=white, text width=1.6cm] (hyb) at (2.6,0) {\textbf{Hybrid}\\{\scriptsize both, linked}};
+  \draw[isarr, latex-latex] (pub) -- (hyb);
+  \draw[isarr, latex-latex] (hyb) -- (pri);
+  \node[isbox, text width=3.4cm] (com) at (2.6,-1.55) {\textbf{Community cloud}\\{\scriptsize shared by orgs with common needs (eg banks, hospitals)}};
+  \node[isnote] at (0,0.95) {Gmail, AWS, Azure};
+  \node[isnote] at (5.2,0.95) {own data centre};
+\end{tikzpicture}}}
+
+% MapReduce word count (added)
+\newcommand{\figMRWordCount}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[st/.style={isbox, fill=white, text width=2.05cm, align=left, font=\scriptsize, minimum height=0.95cm}]
+  \node[isgrp, minimum width=2.05cm] at (0,1.2) {Input splits};
+  \node[isgrp, minimum width=2.05cm] at (2.6,1.2) {Map};
+  \node[isgrp, minimum width=2.05cm] at (5.2,1.2) {Shuffle, sort};
+  \node[isgrp, minimum width=2.05cm] at (7.8,1.2) {Reduce};
+  \node[isgrp, minimum width=2.05cm] at (10.4,1.2) {Output};
+  \node[st] (i1) at (0,0) {bank loan bank};
+  \node[st] (i2) at (0,-1.3) {loan rate bank};
+  \node[st] (m1) at (2.6,0) {(bank,1) (loan,1)\\(bank,1)};
+  \node[st] (m2) at (2.6,-1.3) {(loan,1) (rate,1)\\(bank,1)};
+  \node[st] (s1) at (5.2,0) {bank: [1,1,1]};
+  \node[st] (s2) at (5.2,-1.3) {loan: [1,1]\\rate: [1]};
+  \node[st] (r1) at (7.8,0) {(bank, 3)};
+  \node[st] (r2) at (7.8,-1.3) {(loan, 2)\\(rate, 1)};
+  \node[st, minimum height=2.25cm] (o) at (10.4,-0.65) {bank 3\\loan 2\\rate 1};
+  \draw[isarr] (i1) -- (m1); \draw[isarr] (i2) -- (m2);
+  \draw[isarr] (m1) -- (s1); \draw[isarr] (m1) -- (s2);
+  \draw[isarr] (m2) -- (s1); \draw[isarr] (m2) -- (s2);
+  \draw[isarr] (s1) -- (r1); \draw[isarr] (s2) -- (r2);
+  \draw[isarr] (r1) -- (o); \draw[isarr] (r2) -- (o);
+\end{tikzpicture}}}
+
+% HDFS architecture (added; matches the main / secondary server description in the slides)
+\newcommand{\figHDFS}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, fill=white, minimum width=1.6cm] (c) at (0,0) {Client};
+  \node[isgrp, text width=2.4cm] (nn) at (3.4,1.1) {NameNode (master)\\{\scriptsize\mdseries metadata: files, blocks, locations}};
+  \node[isbox, text width=1.9cm] (snn) at (6.9,1.1) {Secondary NameNode\\{\scriptsize checkpoints}};
+  \foreach \x/\n/\b in {1.6/d1/{B1 B2}, 3.4/d2/{B1 B3}, 5.2/d3/{B2 B3}, 7.0/d4/{B1 B2 B3}}{%
+    \node[isbox, text width=1.4cm] (\n) at (\x,-1.1) {DataNode\\{\scriptsize\b}};}
+  \draw[isarr] (c.north) |- node[isnote, above, pos=0.75] {1 locate blocks} (nn.west);
+  \draw[isarr] (c.south) |- node[isnote, below, pos=0.75] {2 read / write} (d1.west);
+  \foreach \n in {d1,d2,d3,d4}{\draw[isline, dashed] (nn) -- (\n.north);}
+  \draw[isarr, latex-latex] (nn) -- (snn);
+  \draw[isarr] (d1.east) -- (d2.west); \draw[isarr] (d2.east) -- (d3.west); \draw[isarr] (d3.east) -- (d4.west);
+  \node[isnote] at (4.3,-2.05) {each block replicated (default 3 copies); DataNodes send heartbeats};
+\end{tikzpicture}}}
+
+% Information retrieval process (Joshi, Ch8 slides p13-14)
+\newcommand{\figCloudIR}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, minimum width=1.9cm] (doc) at (0,0.75) {Documents};
+  \node[isbox, minimum width=1.9cm] (q) at (0,-0.75) {User query};
+  \node[isgrp, text width=1.9cm] (ix) at (2.7,0.75) {Indexing};
+  \node[isgrp, text width=1.9cm] (qa) at (2.7,-0.75) {Query analysis};
+  \node[isbox, text width=1.8cm] (r1) at (5.4,0.75) {Document representation (keywords)};
+  \node[isbox, text width=1.8cm] (r2) at (5.4,-0.75) {Query representation (keywords)};
+  \node[isgrp, text width=1.6cm, minimum height=1.1cm] (m) at (8.0,0) {Matching, ranking};
+  \node[isbox, fill=white, text width=1.6cm] (a) at (10.4,0) {Ranked answer list};
+  \draw[isarr] (doc) -- (ix); \draw[isarr] (ix) -- (r1); \draw[isarr] (r1) -- (m);
+  \draw[isarr] (q) -- (qa); \draw[isarr] (qa) -- (r2); \draw[isarr] (r2) -- (m);
+  \draw[isarr] (m) -- (a);
+  \draw[isarr] (a.south) -- ++(0,-1.1) -| node[isnote, below, pos=0.25] {feedback: refine query, browse related tags} (q.south);
+\end{tikzpicture}}}

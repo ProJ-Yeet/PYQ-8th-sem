@@ -1,0 +1,47 @@
+% Ch6 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Lewin's three-stage change model (Ch6 deck, slide 33)
+\newcommand{\figChSixLewin}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.2cm, minimum height=0.8cm] (u) at (0,0) {Unfreeze};
+  \node[isgrp, minimum width=2.2cm, minimum height=0.8cm] (m) at (3.4,0) {Move (change)};
+  \node[isgrp, minimum width=2.2cm, minimum height=0.8cm] (r) at (6.8,0) {Refreeze};
+  \draw[isarr] (u) -- (m); \draw[isarr] (m) -- (r);
+  \node[isnote, text width=2.6cm] at (0,-0.95) {create awareness and a felt need; driving forces beat restraining ones};
+  \node[isnote, text width=2.6cm] at (3.4,-0.95) {involve users, train them, change agents help resisters};
+  \node[isnote, text width=2.6cm] at (6.8,-0.95) {make it the new normal: rewards, policies, support};
+\end{tikzpicture}}}
+
+% Change management process (Joshi, Ch6 slides p20)
+\newcommand{\figChSixProcess}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=2.4cm, minimum height=1.1cm] (a) at (0,0) {\textbf{1 Prepare for change}\\assessment, strategy};
+  \node[isbox, text width=2.4cm, minimum height=1.1cm] (b) at (3.3,0) {\textbf{2 Manage change}\\detailed plans, implement};
+  \node[isbox, text width=2.4cm, minimum height=1.1cm] (c) at (6.6,0) {\textbf{3 Reinforce change}\\feedback, correct, recognize};
+  \draw[isarr] (a) -- (b); \draw[isarr] (b) -- (c);
+  \draw[isarr] (c.south) -- ++(0,-0.35) -| node[isnote, pos=0.25, below] {next change builds on this one} (a.south);
+\end{tikzpicture}}}
+
+% System conversion methods (Joshi, Ch6 slides p15-16): old and new over time
+\newcommand{\figChSixConversion}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[old/.style={fill=sub!35, draw=sub}, new/.style={fill=acc!55, draw=acc}]
+  \foreach \y/\t in {0/Direct, -0.8/Parallel, -1.6/Pilot, -2.4/Phased}{%
+    \node[anchor=east, font=\footnotesize\bfseries] at (-0.15,\y) {\t};}
+  % direct
+  \draw[old] (0,-0.2) rectangle (3,0.2); \draw[new] (3,-0.2) rectangle (6,0.2);
+  % parallel
+  \draw[old] (0,-0.8) rectangle (4.2,-0.6); \draw[new] (2,-1.0) rectangle (6,-0.8);
+  % pilot
+  \draw[old] (0,-1.8) rectangle (4.5,-1.4); \draw[new] (1.5,-1.7) rectangle (3,-1.5); \draw[new] (4.5,-1.8) rectangle (6,-1.4);
+  \node[isnote, anchor=south] at (2.25,-1.4) {one site first};
+  % phased
+  \draw[old] (0,-2.6) rectangle (1.5,-2.2); \draw[old] (1.5,-2.6) rectangle (3,-2.4); \draw[old] (3,-2.6) rectangle (4.5,-2.5);
+  \draw[new] (1.5,-2.4) rectangle (3,-2.2); \draw[new] (3,-2.5) rectangle (4.5,-2.2); \draw[new] (4.5,-2.6) rectangle (6,-2.2);
+  \draw[isarr] (0,-3.0) -- (6.2,-3.0) node[isnote, anchor=west] {time};
+  \fill[sub!35, draw=sub] (0.2,-3.5) rectangle (0.5,-3.3); \node[isnote, anchor=west] at (0.55,-3.4) {old system};
+  \fill[acc!55, draw=acc] (2.4,-3.5) rectangle (2.7,-3.3); \node[isnote, anchor=west] at (2.75,-3.4) {new system};
+\end{tikzpicture}}}

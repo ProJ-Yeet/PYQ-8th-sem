@@ -1,0 +1,28 @@
+% Ch5 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Three levels of planning (Ch5 deck, slides 32-44)
+\newcommand{\figChFiveLevels}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[acc, draw=acc] (-1.3,2.2) -- (1.3,2.2) -- (0,3.3) -- cycle;
+  \fill[acc!40, draw=acc] (-2.6,1.1) -- (2.6,1.1) -- (1.3,2.2) -- (-1.3,2.2) -- cycle;
+  \fill[accL, draw=acc] (-3.9,0) -- (3.9,0) -- (2.6,1.1) -- (-2.6,1.1) -- cycle;
+  \node[font=\footnotesize\bfseries, text=white] at (0,2.55) {Strategic};
+  \node[font=\footnotesize\bfseries] at (0,1.6) {Tactical};
+  \node[font=\footnotesize\bfseries] at (0,0.5) {Operational};
+  \node[isnote, anchor=west, text width=4.2cm, align=left] at (1.6,2.75) {top management; whole firm; 3--10 years; WHAT to achieve};
+  \node[isnote, anchor=west, text width=4.2cm, align=left] at (2.9,1.65) {middle managers; one division; 1--2 years; HOW and by when};
+  \node[isnote, anchor=west, text width=4.2cm, align=left] at (4.2,0.55) {supervisors; one unit; a week to 6 months; who, what, where, when};
+\end{tikzpicture}}}
+
+% IS planning process (Ch5 deck, slide 23)
+\newcommand{\figChFiveProcess}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \x/\n/\t in {0/a/{Mission statement}, 2.35/b/{Assess the environment}, 4.7/c/{Goals and objectives},
+                        7.05/d/{Strategies and policies}, 9.4/e/{Long, medium, short-range plans}, 11.75/f/{Implement and monitor}}{%
+    \node[isbox, text width=1.75cm, minimum height=0.95cm] (\n) at (\x,0) {\t};}
+  \foreach \p/\q in {a/b, b/c, c/d, d/e, e/f}{\draw[isarr] (\p) -- (\q);}
+  \draw[isarr] (f.south) -- ++(0,-0.4) -| node[isnote, pos=0.25, below] {feedback: revise the plan} (b.south);
+\end{tikzpicture}}}

@@ -1,0 +1,327 @@
+\section{Implementation of Information Systems}
+\input{ch6-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Critical success factors}: what, why, sources, typical CSFs for IS, role in change management: in \textbf{11 of 25} papers, up to [8].
+  \item \textbf{Change management}: why it matters in IS implementation, key principles, tactics, success factors: 9 papers.
+  \item \textbf{Next-generation balanced scorecard}: 3 papers, a short note.
+  \item Lewin's model, negative reactions to change, CMMI and CMDB: 1--2 papers each, but [6]--[10].
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Most IS projects fail for \textbf{people and process} reasons, not technology.
+  \item \textbf{Change management} gets people from the old way to the new one (unfreeze $\rightarrow$ move $\rightarrow$ refreeze).
+  \item \textbf{CSFs} are the few things that must go right; watch them and the project succeeds.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Principles of change management $+$ CSFs and their role \m{4+4}.
+  \item CSFs $+$ their importance for change management \m{2+6}.
+  \item Negative reactions to unmanaged change $+$ define CSF \m{4+1}.
+\end{itemize}}
+
+% ====================================================================
+\T{6.1 IS implementation}
+
+\Q{IS implementation: process, conversion methods}{}
+{\color{sub}\footnotesize deck topic, no PYQ yet}
+
+\sbs{%
+\lead{Implementation}
+\begin{itemize}
+  \item Constructing the new system and \textbf{putting it into operation}, from the analysis and design documents.
+  \item All activities toward adoption, management and routine use of an innovation; turns a new IS into an operational one for end users.
+\end{itemize}
+\lead{Process}
+\begin{enumerate}
+  \item \textbf{Plan the implementation}: sequence activities, estimate time and cost; Gantt chart, network diagram.
+  \item \textbf{Facilities and space}: office, computer room, layout.
+  \item \textbf{Acquire hardware and software}: RFP or RFQ to vendors, purchase agreement.
+  \item \textbf{Code and test}: software, website performance, new hardware; review prototype displays and reports.
+  \item \textbf{Document}: system (technical) and user documentation.
+  \item \textbf{Train} management, users, customers: acceptance of the new system.
+  \item \textbf{Install / convert}; then \textbf{support}.
+\end{enumerate}}{%
+\figChSixConversion\par
+{\color{sub}\footnotesize Conversion methods: when the old system stops and the new one starts.}
+\lead{Conversion methods}
+\begin{itemize}
+  \item \textbf{Direct}: old switched off, new switched on. Cheapest; highest risk; only in extreme cases.
+  \item \textbf{Parallel}: both run together until users trust the new one. Costliest; least risk.
+  \item \textbf{Pilot}: new system at one site first (direct or parallel there), then the rest. Low risk.
+  \item \textbf{Phased}: module by module, each after the last succeeds. Very low risk; slow.
+\end{itemize}
+\lead{Potential areas of impact}
+\begin{itemize}
+  \item Organization structure, centralization of authority, job content, relationships, resistance to change $\rightarrow$ change management (6.2).
+\end{itemize}}
+
+\Q{Stages of design and development of an organization's information system}{\m{5}}
+{\color{sub}\footnotesize \yr{79 Jth} \gap$\cdot$\gap off-syllabus in CT 751 \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{System development life cycle}
+\begin{enumerate}
+  \item \textbf{Preliminary investigation}: define the problem; feasibility (technical, economic, operational, schedule).
+  \item \textbf{System analysis}: study the current system; gather requirements (interviews, questionnaires, observation); DFDs.
+  \item \textbf{System design}: logical (what: data, processes, outputs) and physical (how: database, screens, programs, network).
+  \item \textbf{Development}: coding, buying or configuring software.
+  \item \textbf{Testing}: unit, integration, system, user acceptance.
+  \item \textbf{Implementation}: training, data conversion, changeover (6.1).
+  \item \textbf{Maintenance and review}: fix, enhance, post-implementation review.
+\end{enumerate}}{%
+\lead{Example: a college's student-records IS}
+\begin{itemize}
+  \item Investigation: manual registers lose data; feasibility shows a web system pays back in 2 years.
+  \item Analysis: needs of admin, teachers, students.
+  \item Design: student, course, marks tables; result and fee screens.
+  \item Development and testing; pilot in one department.
+  \item Implementation with staff training; maintenance each semester.
+\end{itemize}
+\lead{Answer skeleton, [5]}
+\begin{itemize}
+  \item List the 6--7 stages, one line each; one example.
+\end{itemize}}
+
+% ====================================================================
+\T{6.2 Change management}
+
+\Q{Change management: why it matters during IS implementation; key principles; tactics and practices; factors for success}{\m{3}\m{4}\m{5}\m{3+3}\m{3+5}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\bo{82 Ch}, 79 Jth, 78 Ka, \bo{77 Ch}, \bo{76 Bh}, \bo{75 Bh}, \bo{74 Bh}, \bo{72 Ash}, \bo{70 Bh}} \gap$\cdot$\gap variants: ``why change management is crucial for any modern organization'' (79 Jth, 76 Bh); ``factors for successful change management'' (74 Bh)}
+
+\sbs{%
+\lead{Change management}
+\begin{itemize}
+  \item The implementation, control and guidelines to \textbf{introduce change} into an organization.
+  \item Analyses all changes facing the firm; programs to \textbf{reduce the risks and costs} and \textbf{maximize the benefits} of change.
+  \item A structured, disciplined approach that helps groups and individuals adopt new ways.
+  \item \textbf{Organization transformation}: a ``new face'' (eg move to e-business) with new processes, structure, strategy; needs change management.
+\end{itemize}
+\lead{Why it matters during IS implementation}
+\begin{itemize}
+  \item IS projects often fail; the cause is usually people, not code.
+  \item A new IS changes structure, authority, job content and relationships $\rightarrow$ \textbf{resistance}.
+  \item Change is a learning process: managed well, its pain is smaller.
+  \item Change keeps coming, faster; the skill is needed continuously.
+\end{itemize}}{%
+\lead{Key principles}
+\begin{itemize}
+  \item Steering committee has \textbf{product and process champions}.
+  \item \textbf{Multi-channel communication}: up valued as much as down.
+  \item Conflict resolution and knowledge sharing are \textbf{collaborative}.
+  \item Change team has a \textbf{defined structure and roles}.
+  \item Resistance is \textbf{always there}, often unseen until go-live: be proactive.
+\end{itemize}
+\lead{Goals}
+\begin{itemize}
+  \item User readiness meets system readiness; social and technical infrastructure optimized; learning organization; continuous improvement; customer focus; adaptability.
+\end{itemize}}
+
+\sbs{%
+\lead{Tactics and practices during execution}
+\begin{itemize}
+  \item Visible \textbf{top-management sponsorship}.
+  \item Explain \textbf{why} early; communication tailored to each group.
+  \item \textbf{Involve users} in design and testing; build change agents and in-house gurus.
+  \item \textbf{Training} after people accept the change.
+  \item Pilot or phased rollout; quick wins.
+  \item Find and handle resistance early; reward adoption.
+  \item Tools: flowcharting, \textbf{ADKAR} (awareness, desire, knowledge, ability, reinforcement), culture mapping, stakeholder analysis, Gantt charts.
+\end{itemize}}{%
+\lead{Challenges}
+\begin{itemize}
+  \item Must be planned; magnitude is always bigger than imagined; resistance takes many forms; culture matters in global firms; change comes in stages, each needs a strategy.
+\end{itemize}}
+
+\Q{Change management models: Lewin's three stages; the process; an organization that implemented change}{\m{2+8}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{79 Ch}}}
+
+{\centering\resizebox{0.75\textwidth}{!}{\figChSixLewin}\par}
+{\color{sub}\footnotesize\centering Lewin's unfreeze, move, refreeze (redrawn from the Ch6 deck).\par}
+
+\sbs{%
+\lead{Lewin's model}
+\begin{itemize}
+  \item \textbf{Unfreeze}: awareness of the need; users feel it themselves; driving forces outweigh restraining forces.
+  \item \textbf{Move}: involve users in the project (as-is $\rightarrow$ to-be processes); train; in-house gurus help resisters.
+  \item \textbf{Refreeze}: lock the new way in: new procedures, rewards, support, remove the old system. \added
+\end{itemize}
+\lead{BCG five-stage model}
+\begin{itemize}
+  \item Stagnation (build desire) $\rightarrow$ anticipation (acceptance highest) $\rightarrow$ implementation (most pain) $\rightarrow$ determination (part of daily routine) $\rightarrow$ fruition (acceptance climbs back).
+\end{itemize}
+\figChSixProcess\par
+{\color{sub}\footnotesize Change management process (redrawn from Joshi, Ch6 slides).}}{%
+\lead{Example: a bank moving to a new core banking system (illustrative) \added}
+\begin{itemize}
+  \item \textbf{Unfreeze}: management shows customers lost to faster banks; staff told why the old system must go.
+  \item \textbf{Move}: branch champions in the design team; training branch by branch; pilot at three branches; help desk.
+  \item \textbf{Refreeze}: old system switched off; targets and bonuses tied to the new workflows; manuals updated.
+\end{itemize}
+\lead{Did it help?}
+\begin{itemize}
+  \item Yes: account opening from days to minutes, fewer errors, 24/7 digital channels.
+  \item Cost: months of lower productivity during the move; some staff left. Managed change kept that dip short.
+\end{itemize}
+\lead{Answer skeleton, [2+8]}
+\begin{itemize}
+  \item Lewin: three stages, two lines each, with the diagram.
+  \item Organization: situation, what changed, how each stage was handled, result and verdict.
+\end{itemize}}
+
+\Q{Negative reactions (responses) an organization faces when change is not managed}{\m{4}\m{6}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{82 Shr, 79 Shr}}
+
+\sbs{%
+\lead{Negative responses}
+\begin{itemize}
+  \item Productivity falls as people get consumed by the change.
+  \item \textbf{Passive resistance} festers; \textbf{active resistance} sabotages the change.
+  \item Valued employees leave: costly to replace.
+  \item Disinterest; arguments about the change and the company's direction.
+  \item People do not know why it is happening.
+  \item More sick days and absence.
+  \item \textbf{Work-arounds}; reverting to the old way.
+  \item Changes half done, or scrapped for lack of support.
+  \item ``Us and them'' divides.
+  \item A history of failed, painful changes; risk to project, organization and people.
+\end{itemize}}{%
+\lead{Benefits when change is managed}
+\begin{itemize}
+  \item Employees understand why; engage in the solution.
+  \item Training lands after people decide to support it.
+  \item Resistance caught early; leaders show commitment.
+  \item Communication tailored; momentum across levels.
+  \item Less pain; better chance of meeting objectives.
+  \item A history of successful change for the next initiative.
+\end{itemize}}
+
+\Q{Change management in IS implementation, and its link with CMMI and with Configuration Management Database (CMDB) functions}{\m{8}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{73 Ma} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Change management in IT (IT service view)}
+\begin{itemize}
+  \item Every change to the IS (new release, patch, configuration) goes through a controlled process: \textbf{request for change} $\rightarrow$ impact and risk assessment $\rightarrow$ approval (change advisory board) $\rightarrow$ scheduled implementation $\rightarrow$ review.
+  \item Goal: changes made fast but without breaking service.
+\end{itemize}
+\lead{CMMI}
+\begin{itemize}
+  \item \textbf{Capability Maturity Model Integration}: rates how mature an organization's processes are, in five levels: 1 initial, 2 managed, 3 defined, 4 quantitatively managed, 5 optimizing.
+  \item Link: \textbf{configuration management} (control of baselines and changes) is a required process area from level 2; higher levels demand defined, measured, improving change processes.
+  \item So a mature (high CMMI) organization manages IS changes predictably.
+\end{itemize}}{%
+\lead{CMDB}
+\begin{itemize}
+  \item \textbf{Configuration Management Database} (ITIL): stores every \textbf{configuration item} (servers, software, licences, network devices, documents) and their \textbf{relationships}.
+  \item Link: before a change, the CMDB shows what it will affect (impact analysis); after it, the CMDB is updated so the record stays true.
+  \item Supports incident and problem management, audits, and rollback planning.
+\end{itemize}
+\lead{How closely associated}
+\begin{itemize}
+  \item Change management decides \textbf{whether and how} to change; CMMI sets \textbf{how mature} that process is; the CMDB holds the \textbf{facts} it needs. All three together give controlled, traceable change.
+\end{itemize}}
+
+% ====================================================================
+\T{6.3 Critical success factors}
+
+\Q{Critical success factors: what, why important, sources; typical CSFs for implementing and operating IS; role in IS and in change management}{\m{1}\m{2}\m{4}\m{6}\m{2+6}\m{8}}
+{\color{sub}\footnotesize \tS{11} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{79 Ch}, 79 Jth, \bo{78 Ch}, 78 Ka, \bo{76 Bh}, \bo{75 Bh}, \bo{74 Bh}, 74 Ma, \bo{73 Bh}} \gap$\cdot$\gap variants: ``relate to any IS you know or a lousy process you face'' (73 Bh); ``CSFs and their importance for change management'' (78 Ch)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item CSFs = the \textbf{few things that must go right} for the organization (or project) to survive and succeed.
+  \item Common across studies, but weight and priority change with structure, culture, region and project size.
+  \item Nearly 80\% of IS projects are reported to fail (over budget, late, or never finished): CSFs show where to focus.
+\end{itemize}
+\lead{Sources of CSFs}
+\begin{itemize}
+  \item The \textbf{industry}'s characteristics.
+  \item The firm's \textbf{competitive strategy}, industry position, location.
+  \item \textbf{Environmental} factors (economy, regulation).
+  \item \textbf{Temporal} factors (a crisis, a merger).
+  \item The \textbf{manager's position}.
+\end{itemize}}{%
+\lead{Why important}
+\begin{itemize}
+  \item Focus attention on what matters most.
+  \item Tell a manager what information he or she needs.
+  \item Aid business planning and IS planning; specify critical IS.
+  \item Link IS strategy to business strategy; justify projects.
+\end{itemize}
+\lead{CSF approach: questions}
+\begin{itemize}
+  \item What objectives are central? What factors are essential to them? Which decisions drive those factors? What variables measure them? Which IS can supply those measures?
+\end{itemize}}
+
+\sbs{%
+\lead{Typical CSFs for IS implementation}
+\begin{itemize}
+  \item \textbf{Organization}: alignment of IT with business structure; \textbf{top-management support}; \textbf{user participation}; IT capabilities matched to goals; enough managerial and technical skill.
+  \item \textbf{Project team}: experienced leader, feedback, monitoring and control, trained and committed members, peer review.
+  \item \textbf{Technology and method}: \textbf{clear objectives}, detailed plan, proper scope, sound methodology, appropriate technology.
+  \item \textbf{After go-live}: user and IT-staff training, software support, on-time help.
+  \item \textbf{Environment}: globalization, dynamism, competition.
+\end{itemize}}{%
+\lead{Role in change management (78 Ch, 82 Ch)}
+\begin{itemize}
+  \item CSFs name the conditions a change needs: sponsorship, communication, user involvement, training.
+  \item Tracking them shows early whether the change is on course.
+  \item They set the priorities for the change team's effort.
+\end{itemize}
+\lead{Relate to a real process (73 Bh)}
+\begin{itemize}
+  \item A slow online public service: CSFs missed were user participation (forms nobody understands), training of counter staff, and on-time help. Fixing those, not new hardware, would make it work. \added
+\end{itemize}}
+
+\Q{CSF Vs KPI}{\m{5}}
+{\color{sub}\footnotesize \yr{\bo{77 Ch}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{CSF} & \thead{KPI} \\
+Meaning & what must go right & how well it is going, as a number \\
+Nature & qualitative, a condition & quantitative, a metric \\
+Number & few (3--8) & many, several per CSF \\
+Level & strategic, set by management & operational and tactical, tracked by teams \\
+Time & stable for years & reported daily to monthly \\
+Eg & high customer satisfaction & complaints resolved within 24 h: 95\% \\
+\end{tabularx}
+\normalsize}{%
+\begin{itemize}
+  \item Order: \textbf{CSF first}, then KPIs to measure each one.
+  \item Eg for an e-commerce IS: CSF ``reliable site'' $\rightarrow$ KPIs uptime 99.9\%, page load under 2 s.
+  \item KPIs fill the balanced scorecard (Ch1); CSFs say which boxes matter.
+\end{itemize}}
+
+% ====================================================================
+\T{6.4 Next-generation balanced scorecard}
+
+\Q{Next-generation balanced scorecard}{\m{2}\m{4}\m{5}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{79 Ch}, \bo{73 Bh}, 72 Ma} \gap$\cdot$\gap \added{} (the decks do not cover it) \gap$\cdot$\gap basics of the BSC in Ch1}
+
+\sbs{%
+\lead{Generations of the balanced scorecard}
+\begin{itemize}
+  \item \textbf{First generation} (Kaplan and Norton, 1992): four perspectives, a measurement system.
+  \item \textbf{Second generation}: \textbf{strategy maps}; objectives in the four perspectives linked by cause and effect; a strategic management system.
+  \item \textbf{Third generation}: starts from a \textbf{destination statement} (where the firm will be in 3--5 years); a simpler \textbf{strategic linkage model} of activity and outcome objectives; fewer, sharper measures.
+\end{itemize}}{%
+\lead{What ``next generation'' adds}
+\begin{itemize}
+  \item \textbf{More perspectives}: sustainability and ESG, employees, partners, society.
+  \item \textbf{Real-time, automated} dashboards fed from ERP, CRM and the data warehouse.
+  \item \textbf{Leading indicators} and analytics (forecasts), not only past results.
+  \item Links to \textbf{risk} and to \textbf{CSFs and KPIs} (6.3).
+  \item Cascaded to every team and person; reviewed often, revised as strategy moves.
+\end{itemize}
+\lead{Why it matters in IS implementation}
+\begin{itemize}
+  \item Measures an IS project by business outcomes, not delivery alone; keeps implementation aligned with strategy after go-live.
+\end{itemize}}

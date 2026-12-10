@@ -487,6 +487,15 @@ class Conv(object):
             _, i = grab_opt(s, i)
             (f,), i = grab_args(s, i, 1)
             return self.figure(f.split("/")[-1]), i, None
+        if name == "resizebox":
+            # \resizebox{w}{h}{content}: only the content matters on a card
+            (_, _, c), i = grab_args(s, i, 3)
+            return self.conv(c), i, None
+        if re.fullmatch(r"fig[A-Z]\w*", name):
+            # Information System's TikZ diagrams are argument-less macros
+            # (\figISClass) defined in chN-figs.tex; figs_tikz.py renders each
+            # to figs/<macro>.png, so the card shows that image.
+            return self.figure(name), i, None
         if name == "color":
             (c,), i = grab_args(s, i, 1)
             cls = "sub" if c == "sub" else ("mk" if c in ("mkc", "acc") else "")
