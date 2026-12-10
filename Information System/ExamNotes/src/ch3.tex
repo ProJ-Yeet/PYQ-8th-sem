@@ -1,0 +1,520 @@
+\section{Enterprise Management Systems}
+\input{ch3-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{SCM}: importance, push-pull, business value, benefits, causes of failure: in \textbf{9 of 25} papers; 12 counting the SCM Vs CRM questions.
+  \item \textbf{CRM}: features, benefits, a plan to win and keep customers of an online shop: 7 papers, often [8].
+  \item \textbf{ERP}: features, business value, benefits, causes of failure: 6 papers.
+  \item \textbf{EMS / enterprise systems}: concept, architecture, justifying the cost, traditional IS Vs ES: 7 papers between them.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Enterprise systems replace \textbf{functional silos} with \textbf{one integrated system and one database}.
+  \item \textbf{ERP} integrates the inside (finance, HR, production, sales); \textbf{SCM} reaches back to suppliers; \textbf{CRM} reaches out to customers.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item ERP $+$ SCM as strategic objectives \m{3+3}.
+  \item SCM Vs CRM; how closely they are linked; why both matter more in e-commerce \m{1+2+3}.
+  \item Enterprise engineering $+$ SCM in detail \m{4+6}.
+  \item Managing customer relationships $+$ role of IS and IT \m{4+4}.
+\end{itemize}}
+
+% ====================================================================
+\T{3.1 Enterprise management systems}
+
+\Q{Enterprise management system: concept, digital firm, benefits; justifying the huge expenditure on an EMS}{\m{5}\m{6}\m{6+2}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{76 Bh}, \bo{74 Bh}, 74 Ma, 72 Ma} \gap$\cdot$\gap variants: ``electronic organization (digital firm); the concept of EMS'' (72 Ma); ``with a practical example'' (74 Bh, 74 Ma)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item EMS = large-scale application software packages that support \textbf{business processes, information flows, reporting and data analytics} in complex organizations.
+  \item Coordinates all the \textbf{resources, information and activities} needed to complete business processes.
+  \item \textbf{Enterprise}: the whole company. \textbf{Management}: monitoring and controlling. \textbf{Systems}: IT infrastructure, hardware, software, data, processes.
+  \item Built for large organizations; usually too costly and complex for small ones.
+\end{itemize}
+\lead{Functions and components}
+\begin{itemize}
+  \item Financial processing, HR management, CRM, SCM.
+  \item Components: ERP; CAD/CAM/CAE; attendance, document, communication and security management systems.
+\end{itemize}}{%
+\lead{Digital firm (electronic organization)}
+\begin{itemize}
+  \item Nearly all significant business relationships with customers, suppliers and employees are \textbf{digitally enabled}; key assets managed by digital means.
+  \item Platforms: ERP, SCM, CRM.
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item One database: a single, consistent version of the truth.
+  \item Standard, streamlined processes; less duplicate entry and error.
+  \item Real-time, firm-wide information for decisions.
+  \item Lower inventory and operating cost; faster order-to-cash.
+  \item Better customer service and supplier coordination.
+\end{itemize}}
+
+\sbs{%
+\lead{Justifying the huge expenditure \added}
+\begin{itemize}
+  \item Weigh \textbf{total cost of ownership} (licences, hardware, consultants, data migration, training, years of maintenance) against benefits over 5--10 years: ROI, payback, NPV.
+  \item \textbf{Tangible}: inventory cut, fewer staff hours on re-entry and reconciliation, faster month-end close, fewer billing errors.
+  \item \textbf{Intangible}: better decisions, customer satisfaction, transparency, compliance.
+  \item \textbf{Strategic}: a competitive necessity; growth to new branches or markets without new systems.
+  \item Reduce risk: phased rollout, pilot site, cloud subscription instead of up-front licences.
+\end{itemize}}{%
+\lead{Practical example (illustrative)}
+\begin{itemize}
+  \item A manufacturer with separate sales, store and accounts programs: orders re-typed three times, stock counts wrong, month-end takes two weeks.
+  \item After ERP: an order updates stock, production plan and ledger at once; stock falls, close takes days, managers see sales live. These savings repay the cost in a few years.
+\end{itemize}}
+
+\Q{Enterprise systems: architecture; why organizations establish them; traditional IS Vs enterprise systems}{\m{4}\m{2+3+3}\m{8}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{72 Ash}, \bo{71 Bh}, \bo{70 Bh}} \gap$\cdot$\gap \added{} (the decks list these only as practice questions)}
+
+\sbs{%
+\figEntArch\par
+{\color{sub}\footnotesize Enterprise application architecture: ERP inside, SCM toward suppliers, CRM toward customers, KMS across.}
+\lead{Architecture}
+\begin{itemize}
+  \item \textbf{Database layer}: one shared enterprise database.
+  \item \textbf{Application layer}: integrated modules (finance, HR, production, sales, SCM, CRM) holding the business rules and best-practice processes.
+  \item \textbf{Presentation layer}: web, desktop and mobile front ends; portals for staff, suppliers, customers.
+  \item \textbf{Integration layer} (middleware, APIs): links legacy systems, partners, e-commerce sites.
+\end{itemize}
+\lead{Why organizations establish them}
+\begin{itemize}
+  \item Fragmented systems, duplicate and inconsistent data.
+  \item Need firm-wide information and coordination; growth, many sites, globalization.
+  \item Efficiency, standard processes, regulatory reporting, customer responsiveness.
+\end{itemize}}{%
+\lead{Traditional IS Vs enterprise system}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{Traditional IS} & \thead{Enterprise system} \\
+Scope & one function or department & whole enterprise, across functions \\
+Data & separate files and databases; duplicated, inconsistent & one shared database \\
+View & functional silos & business processes end to end \\
+Update & batch, re-keyed between systems & real time, entered once \\
+Integration & little; manual or custom links & built in \\
+Processes & each department its own way & standard best practice \\
+Decisions & partial, delayed information & firm-wide, current information \\
+Cost & lower, built piecemeal & high, but replaces many systems \\
+Eg & separate payroll, sales and stock programs & SAP, Oracle, Odoo ERP \\
+\end{tabularx}
+\normalsize
+\lead{Example}
+\begin{itemize}
+  \item Traditional: sales records an order; store learns of it from a printout; accounts re-enters it for the invoice.
+  \item Enterprise system: one order entry updates stock, production schedule, invoice and ledger together.
+\end{itemize}}
+
+% ====================================================================
+\T{3.2 Enterprise software: ERP}
+
+\Q{ERP: definition; use in an enterprise; key features and functionality; business value, benefits and causes of ERP failure}{\m{2}\m{3}\m{4}\m{5}\m{6}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\bo{79 Ch}, 79 Jth, \bo{77 Ch}, \bo{75 Bh}, \bo{73 Bh}, 72 Ma} \gap$\cdot$\gap variants: short note ``ERP system in a large organization'' (77 Ch); ``ERP and SCM as a top strategic objective'' (79 Ch)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item ERP = business process management software: a system of \textbf{integrated applications} to manage the business and automate back-office functions.
+  \item Integrates every facet: product planning, development, manufacturing, sales and marketing.
+  \item Integrates resources (materials, workforce, machines, money) to maximize return on investment.
+  \item Data kept in a \textbf{unified database}; package designed on \textbf{best practices}.
+  \item Eg: SAP, Oracle, Microsoft Dynamics, Odoo.
+\end{itemize}
+\lead{Key features and functionality}
+\begin{itemize}
+  \item Modules: accounting and finance, HR and payroll, production planning, materials and inventory, procurement, sales and distribution.
+  \item Single database; enter once, used everywhere.
+  \item Configurable, not coded, processes; workflow and approvals.
+  \item Real-time reporting and dashboards.
+  \item Role-based security; audit trail.
+  \item Multi-site, multi-currency, multi-language.
+\end{itemize}}{%
+\figERP\par
+{\color{sub}\footnotesize ERP modules around one database (redrawn from Joshi, Ch3 slides).}}
+
+\sbs{%
+\lead{Business value and benefits}
+\begin{itemize}
+  \item Firm-wide information for faster, better decisions.
+  \item Standard processes; less re-keying and error.
+  \item Lower inventory and cost; faster order-to-cash and month-end.
+  \item Coordination across departments and sites; easier compliance.
+  \item A platform for SCM, CRM, e-commerce.
+\end{itemize}
+\lead{Answer skeleton, [6]}
+\begin{itemize}
+  \item 1 line definition; draw the modules around the database.
+  \item 3 points of business value, 3 benefits.
+  \item 3 causes of failure, with one real case.
+\end{itemize}}{%
+\lead{Causes of ERP failure \added}
+\begin{itemize}
+  \item Weak top-management support; unclear goals.
+  \item Poor requirement analysis; wrong package or vendor.
+  \item Heavy customization instead of adopting the best practice.
+  \item Dirty data migrated; too little training.
+  \item Resistance to change (Ch6); big-bang go-live with no testing.
+  \item Cost and time overruns, poor project management.
+  \item Eg: Hershey's 1999 ERP go-live just before Halloween could not ship orders worth over \$100 million.
+\end{itemize}}
+
+% ====================================================================
+\T{3.3 Supply chain management}
+
+\Q{SCM: definition; push-pull view; importance as a top strategic objective; business value, benefits and causes of SCM failure}{\m{2}\m{3}\m{4}\m{6}\m{3+3}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{79 Ch}, 79 Jth, \bo{78 Ch}, \bo{75 Bh}, 74 Ma, 73 Ma, 72 Ma} \gap$\cdot$\gap variants: ``SCM in detail'' (82 Shr, with enterprise engineering); ``push-pull view'' (74 Ma); short notes (82 Ch, 79 Ch, 73 Ma)}
+
+{\centering\resizebox{0.8\textwidth}{!}{\figSupplyChain}\par}
+{\color{sub}\footnotesize\centering Supply chain (redrawn from Joshi, Ch3 slides) with the push-pull boundary \added.\par}
+
+\sbs{%
+\lead{Supply chain}
+\begin{itemize}
+  \item System of organizations, people, activities, information and resources that moves a product or service \textbf{from supplier to customer}.
+  \item Turns raw materials and components into a finished product delivered to the end customer.
+\end{itemize}
+\lead{SCM}
+\begin{itemize}
+  \item Design and management of processes \textbf{across organizational boundaries} to \textbf{match supply and demand} in the most cost-effective way.
+  \item SCM software: demand forecasting, planning, sourcing, inventory, warehouse, transport, order tracking, supplier collaboration.
+\end{itemize}
+\lead{Push-pull view (74 Ma) \added}
+\begin{itemize}
+  \item \textbf{Push}: produce on a \textbf{forecast}, before orders (make-to-stock). Risk: excess stock or stock-outs.
+  \item \textbf{Pull}: produce on \textbf{actual customer orders} (make-to-order). Less stock, longer wait.
+  \item \textbf{Push-pull boundary}: the point where forecast-driven work stops and order-driven work starts.
+  \item Eg: a PC maker stocks components by forecast (push) and assembles each PC after the order (pull).
+\end{itemize}}{%
+\lead{Why SCM is a top strategic objective}
+\begin{itemize}
+  \item Inventory, transport and purchasing are a large share of cost.
+  \item Customers expect fast, reliable, trackable delivery.
+  \item Global sourcing: many partners to coordinate.
+  \item \textbf{Bullwhip effect}: small swings in customer demand grow larger at each upstream stage; shared real-time demand data damps it.
+  \item Competition is supply chain against supply chain.
+\end{itemize}
+\lead{Business value and benefits}
+\begin{itemize}
+  \item Match supply to demand: lower inventory, fewer stock-outs.
+  \item Lower purchasing, storage and transport cost.
+  \item Faster order fulfilment and delivery; better customer service.
+  \item Visibility of orders and shipments end to end.
+  \item Better planning with suppliers; shorter cycle times.
+\end{itemize}
+\lead{Causes of SCM failure \added}
+\begin{itemize}
+  \item Poor forecasts and inaccurate data.
+  \item Partners unwilling to share data; low trust.
+  \item Complex software, poor integration with ERP.
+  \item Inadequate training; process not changed to fit.
+  \item Eg: Nike's 2000 demand-planning rollout made too many of some shoes and too few of others, costing an estimated \$100 million in sales.
+\end{itemize}}
+
+% ====================================================================
+\T{3.4 Customer relationship management}
+
+\Q{CRM: definition; use, key features and functionality; benefits; managing customer relationships}{\m{1}\m{4}\m{5}}
+{\color{sub}\footnotesize \tS{7} \gap \yr{\bo{81 Ch}, \bo{80 Ch}, \bo{78 Ch}, \bo{77 Ch}, 73 Ma, 72 Ma, \bo{71 Bh}} \gap$\cdot$\gap 80 Ch and 73 Ma ask the online-shop plan below}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item CRM = a \textbf{strategy for managing all the company's interactions with current and prospective customers}, supported by software.
+  \item Forms bonds between company and customers; raises productivity, sales, satisfaction and retention.
+\end{itemize}
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Operational}: sales force automation, customer service, marketing campaigns.
+  \item \textbf{Analytical}: customer data warehouse; segmentation, customer lifetime value, churn prediction.
+  \item \textbf{Collaborative}: share customer data with partners and across channels.
+\end{itemize}
+\lead{Key features}
+\begin{itemize}
+  \item One customer record across every touchpoint (shop, web, phone, social).
+  \item Contact and lead management; sales pipeline.
+  \item Campaigns, email, loyalty programmes.
+  \item Service desk, tickets, FAQs, live chat, automated replies.
+  \item Reports and analytics.
+\end{itemize}}{%
+\lead{Benefits}
+\begin{itemize}
+  \item Centralized customer interaction.
+  \item Better support and satisfaction; higher retention.
+  \item More revenue and referrals from existing customers.
+  \item Product and service improvement from feedback.
+  \item Measured, optimized sales and marketing.
+  \item New business from targeted marketing.
+\end{itemize}
+\lead{Customer retention techniques}
+\begin{itemize}
+  \item \textbf{Customization}: change the product itself to user preferences.
+  \item \textbf{Customer co-production}: customer interactively designs the product.
+  \item Service tools: FAQs, real-time chat, automated response.
+\end{itemize}
+\lead{Managing customer relationships (81 Ch)}
+\begin{itemize}
+  \item Cycle: \textbf{acquire} (find, win) $\rightarrow$ \textbf{enhance} (cross-sell, up-sell, good service) $\rightarrow$ \textbf{retain} (loyalty, personalization, quick complaint handling).
+  \item Measure: retention and churn rate, customer lifetime value, satisfaction score. \added
+\end{itemize}}
+
+\Q{You run CRM for an online shop with no physical store: plans to convert and retain customers}{\m{8}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{80 Ch}, 73 Ma} \gap$\cdot$\gap counted in the 7 above \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Convert visitors into customers}
+\begin{itemize}
+  \item \textbf{Be found}: SEO, search and social media ads aimed at segments.
+  \item \textbf{Build trust} (no shop to visit): HTTPS, clear return policy, real reviews and ratings, cash on delivery option, local wallets (eSewa, Khalti).
+  \item \textbf{Easy buying}: fast mobile site, guest checkout, few steps, delivery date shown.
+  \item \textbf{Personalize}: recommendations from browsing history (Ch7).
+  \item \textbf{Nudge}: first-order discount, free delivery over a threshold, reminders for abandoned carts.
+  \item \textbf{Live help}: chat, phone, FAQ while they decide.
+\end{itemize}}{%
+\lead{Retain them}
+\begin{itemize}
+  \item \textbf{Loyalty points}, member prices, referral rewards.
+  \item \textbf{Personalized} email and app offers by segment (recency, frequency, value).
+  \item \textbf{Reliable delivery} with tracking; easy returns and refunds.
+  \item \textbf{After-sales service}: quick complaint handling, follow-up survey.
+  \item \textbf{Win back}: offers to customers who stopped buying (churn prediction).
+\end{itemize}
+\lead{CRM system behind it}
+\begin{itemize}
+  \item One customer profile across web, app, chat and social media.
+  \item Campaign automation; service desk; analytics on conversion rate, repeat-purchase rate, lifetime value.
+\end{itemize}
+\lead{Answer skeleton, [8]}
+\begin{itemize}
+  \item 1 line: what CRM is.
+  \item Convert: 4--5 actions. Retain: 4--5 actions.
+  \item The CRM tools and the measures you would track.
+\end{itemize}}
+
+% ====================================================================
+\T{3.5 ERP, SCM and CRM together}
+
+\Q{SCM Vs CRM; how closely CRM is linked to SCM; why both matter more in e-commerce than in brick-and-mortar}{\m{5}\m{1+2+3}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{78 Ka, \bo{77 Ch}, \bo{76 Bh}} \gap$\cdot$\gap 78 Ka asks it through Pathao / Foodmandu (below)}
+
+\sbs{%
+\lead{SCM Vs CRM}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.4cm}XX@{}}
+\hrow \thead{Point} & \thead{SCM} & \thead{CRM} \\
+Faces & suppliers, upstream & customers, downstream \\
+Goal & match supply to demand at least cost & win, grow and keep customers \\
+Manages & materials, inventory, logistics & sales, marketing, service \\
+Measures & inventory turns, lead time, fill rate & retention, satisfaction, lifetime value \\
+Focus & efficiency, cost & revenue, loyalty \\
+Eg & procurement, warehouse, transport & loyalty program, service desk \\
+\end{tabularx}
+\normalsize
+\lead{How closely linked}
+\begin{itemize}
+  \item CRM captures \textbf{demand} (orders, forecasts, preferences); SCM \textbf{fulfils} it.
+  \item Both share the ERP database: a promise made in CRM (delivery date) must be kept by SCM.
+\end{itemize}}{%
+\lead{Why both matter more in e-commerce}
+\begin{itemize}
+  \item No shop counter: every customer contact is digital, so CRM is the relationship.
+  \item Customers compare and switch with one click: retention is fragile.
+  \item Delivery is the only physical experience: SCM (fast, tracked, right item) is the product.
+  \item Demand is visible in real time online, so supply can follow it closely.
+  \item Small orders, many destinations, returns: logistics is complex.
+\end{itemize}}
+
+\Q{Business model of Pathao or Foodmandu; should SCM or CRM carry more weight; the ideal EMS for such a business}{\m{3+5}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{78 Ka} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Business model}
+\begin{itemize}
+  \item \textbf{Platform (aggregator)}: a mobile app joins customers with independent riders (Pathao) or restaurants and riders (Foodmandu); owns no cars or kitchens.
+  \item Two-sided: customers on one side, riders and merchants on the other.
+  \item Revenue: commission per order or ride, delivery fee, promoted listings.
+\end{itemize}
+\lead{SCM or CRM? (take a side, then balance it)}
+\begin{itemize}
+  \item \textbf{SCM is the foundation}: the ``product'' is a fast, correct delivery; riders, restaurants and routing are the supply chain.
+  \item \textbf{CRM decides who survives}: switching apps costs nothing, so loyalty, offers and complaint handling keep customers.
+  \item Verdict: SCM first for the service to work at all, CRM close behind for growth; both on one platform.
+\end{itemize}}{%
+\lead{Ideal enterprise management system}
+\begin{itemize}
+  \item \textbf{Three apps}: customer, rider, merchant.
+  \item \textbf{SCM / operations}: dispatch and route optimization, real-time GPS tracking, rider supply versus demand by area, merchant menus and preparation time.
+  \item \textbf{CRM}: customer profiles, ratings and reviews, promo codes, loyalty, push notifications, support tickets and chat.
+  \item \textbf{ERP back office}: payments (eSewa, Khalti, card, cash), payouts to riders and merchants, commission accounting, HR, tax reports.
+  \item \textbf{BI and analytics}: demand heat maps, delivery time, churn, surge pricing.
+  \item \textbf{Integration and security}: APIs to payment gateways and maps; one cloud database.
+\end{itemize}}
+
+\Q{Characteristics a systems designer looks for in any EMS, with reference to ERP, SCM and CRM}{\m{8}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{75 Bh}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{General characteristics}
+\begin{itemize}
+  \item \textbf{Integration}: one database; data entered once.
+  \item \textbf{Modularity}: add modules as the firm grows.
+  \item \textbf{Configurability}: adapt by settings, not code; built-in best practice.
+  \item \textbf{Scalability} and \textbf{performance}: more users, sites, transactions.
+  \item \textbf{Real-time} processing and reporting.
+  \item \textbf{Interoperability}: APIs to legacy systems and partners.
+  \item \textbf{Security}: role-based access, audit trail.
+  \item \textbf{Usability}, mobile access; \textbf{reliability}, backup.
+\end{itemize}}{%
+\lead{Specific to each}
+\begin{itemize}
+  \item \textbf{ERP}: complete functional coverage (finance, HR, production, inventory), multi-currency, standard processes, accurate ledgers.
+  \item \textbf{SCM}: demand forecasting, inventory optimization, partner collaboration portals, shipment tracking, push-pull planning.
+  \item \textbf{CRM}: single customer view across channels, campaign management, service desk, analytics on loyalty and lifetime value.
+\end{itemize}}
+
+% ====================================================================
+\T{3.6 Role of IS and IT; information management of enterprise software}
+
+\Q{Role of IS and IT in enterprise management; information management and technology of enterprise software}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{81 Ch}} \gap$\cdot$\gap ``information management and technology'' is a syllabus topic, no PYQ yet}
+
+\sbs{%
+\lead{Role of IS in enterprise management}
+\begin{itemize}
+  \item \textbf{Organization}: unifies structure into one organization.
+  \item \textbf{Management}: firm-wide, knowledge-based management processes.
+  \item \textbf{Technology}: one unified platform.
+  \item \textbf{Business}: more efficient operations, customer-driven processes.
+  \item Supports every function: sales and marketing, production, finance and accounting, HR.
+\end{itemize}
+\lead{Role of IS and IT together}
+\begin{itemize}
+  \item Reduce cost, improve productivity.
+  \item Improve customer satisfaction and loyalty.
+  \item Create competitive advantage; generate growth.
+  \item Streamline the supply chain; support global expansion.
+  \item IT as a strategic asset (``nervous system'') at the top, a tool or commodity at the operational level.
+\end{itemize}}{%
+\lead{Enterprise information management (EIM)}
+\begin{itemize}
+  \item Business processes, disciplines and practices to manage the information created from the organization's data.
+  \item Goal: information as a business asset that stays secure, accessible, meaningful, accurate, timely.
+  \item Components: data management, information services, information technology, business processes.
+  \item Benefits: business insight, information governance, information security, business impact.
+\end{itemize}
+\lead{Enterprise IT management (EITM)}
+\begin{itemize}
+  \item Strategy (from Computer Associates) for running IT as a \textbf{service business} that maximizes business value.
+  \item Prioritize IT investment by business strategy; integrate and automate IT processes to cut cost.
+  \item Capabilities to govern, manage and secure the IT services delivered.
+\end{itemize}
+\lead{Enterprise information system}
+\begin{itemize}
+  \item Serves the whole enterprise or at least two functions: BI, ERP, KM, BPM, CRM, partner management.
+\end{itemize}}
+
+% ====================================================================
+\T{3.7 Enterprise engineering and integration}
+
+\Q{Enterprise engineering: what it is, why an organization should use it}{\m{4}\m{2+4}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{82 Shr, 79 Jth}}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item An \textbf{integrated set of disciplines for building or changing an enterprise}, its processes and systems.
+  \item Integrates the most powerful change methods and makes them succeed.
+  \item Interdisciplinary: \textbf{systems engineering $+$ strategic management}, applied to products, processes and operations.
+  \item Goal: a human-technological partnership of maximum efficiency, with learning at every level.
+\end{itemize}
+\lead{What enterprise engineers do}
+\begin{itemize}
+  \item Identify and integrate the best ways to change an enterprise; make them a teachable discipline with measures of effectiveness.
+  \item Understand new ways of organizing work and new corporate architectures; understand methods that change an enterprise.
+  \item Always ask: \textbf{what should the enterprise be?} and \textbf{how do we get there from here?}
+\end{itemize}}{%
+\lead{Why use it (importance)}
+\begin{itemize}
+  \item Markets, technology and processes keep changing: continuous improvement and adaptation along their life cycles.
+  \item Change done piecemeal fails; EE combines process redesign, IT, organization and people in one plan.
+  \item Total systems view: R\&D, product design, operations, IS and strategy together.
+  \item Aligns IS investment with business strategy.
+  \item Builds a learning organization.
+\end{itemize}
+\lead{Electronic organism}
+\begin{itemize}
+  \item Mam's notes: a self-replicating program that mutates and evolves (artificial life; the 1961 Darwin game, Core War); lives and grows in networks like microbes in nature.
+  \item In enterprise engineering the term pictures the firm itself as an organism whose IS is its \textbf{nervous system}: sensing events and reacting in real time. \added
+\end{itemize}
+{\color{sub}\footnotesize Syllabus topic, no PYQ yet.}}
+
+\Q{Fully integrated Vs loosely integrated enterprises; horizontal Vs vertical integration}{\m{3}\m{5}}
+{\color{sub}\footnotesize \yr{\bo{78 Ch}, \bo{77 Ch}}}
+
+\sbs{%
+\lead{Enterprise integration}
+\begin{itemize}
+  \item Integrating applications developed independently, possibly on incompatible technology, and still managed separately.
+  \item Includes business process integration and enterprise information integration.
+  \item Eg: an e-commerce portal linked to the existing ERP (orders, inventory) and to a courier's tracking system.
+  \item Needed for: integrating markets, sites, suppliers and manufacturers, design and manufacturing, multi-vendor hardware and software.
+  \item Principles: vision and the right information, empowered people, good communication networks, freely shared information.
+\end{itemize}
+\lead{Types of integration}
+\begin{itemize}
+  \item Loose Vs full; horizontal Vs vertical; intra- Vs inter-enterprise.
+  \item \textbf{System} (communication), \textbf{application} (interoperability), \textbf{business} (process coordination).
+\end{itemize}}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Loose integration} & \thead{Full integration} \\
+Meaning & systems only exchange information & systems work as one on a common task \\
+Interpretation & no guarantee both read the data the same way & same definition of every concept exchanged \\
+Coupling & each knows little of the other & each keeps its internals private, shares meaning \\
+Typical & inter-enterprise (partners) & intra-enterprise \\
+Eg & emailing order files to a supplier & ERP modules on one database \\
+\end{tabularx}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{Horizontal} & \thead{Vertical} \\
+Integrates & business processes from demand to shipment, across departments & management levels \\
+Flow & technological (material) flow & decision flow \\
+How & one process end to end & upper level sets constraints, lower level sends feedback \\
+Eg & order $\rightarrow$ production $\rightarrow$ shipping & plan $\rightarrow$ budget $\rightarrow$ shop-floor schedule \\
+\end{tabularx}
+\normalsize}
+
+\Q{Process alignment; framework to manage integrated change; future trends}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet}
+
+\sbs{%
+\lead{Process alignment}
+\begin{itemize}
+  \item Building a \textbf{common understanding among key stakeholders} of the project's purpose, goals, and means and methods.
+  \item Done at initiation, through a start-up (kick-off) meeting: lunch for a small project, days of activity for a complex one.
+  \item Covers purpose, goals, participant roles, tracking progress and cost, managing change, building trust.
+  \item Without trust: delays from fact-checking and information not shared.
+  \item Used in mergers, audits, compliance projects.
+\end{itemize}}{%
+\lead{Framework to manage integrated change \added}
+\begin{enumerate}
+  \item Set the vision: what should the enterprise be?
+  \item Assess the current processes, organization and systems.
+  \item Design the target: processes, structure, IS together.
+  \item Plan the transition in phases with measures.
+  \item Implement with people: training, communication, change management (Ch6).
+  \item Measure, learn, adjust.
+\end{enumerate}
+\lead{Future trends \added}
+\begin{itemize}
+  \item Cloud and SaaS ERP / CRM; mobile access.
+  \item AI and analytics built in: forecasting, chatbots.
+  \item IoT data into SCM; real-time tracking.
+  \item Social CRM; two-tier ERP for subsidiaries; low-code extensions; blockchain for supply-chain traceability.
+\end{itemize}}

@@ -1,0 +1,49 @@
+% Ch3 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% ERP: modules around one central database (Joshi, Ch3 slides p7)
+\newcommand{\figERP}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.4cm, minimum height=1.1cm] (db) at (0,0) {Central\\database};
+  \foreach \a/\t in {90/Finance and accounting, 30/Sales and marketing, -30/{Supply chain, procurement},
+                     -90/{Manufacturing, production}, -150/Human resources, 150/{Customer service (CRM)}}{%
+    \node[isbox, text width=2.2cm, minimum height=0.8cm] (m) at (\a:2.55) {\t};
+    \draw[isarr, latex-latex] (db) -- (m);}
+\end{tikzpicture}}}
+
+% Supply chain with push-pull boundary (Joshi p10; push-pull added)
+\newcommand{\figSupplyChain}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \x/\n/\t in {0/s/Supplier, 2.4/m/Manufacturer, 4.8/d/Distributor, 7.2/r/Retailer, 9.6/c/Customer}{%
+    \node[isbox, minimum width=1.95cm, minimum height=0.75cm] (\n) at (\x,0) {\t};}
+  \foreach \a/\b in {s/m, m/d, d/r, r/c}{%
+    \draw[isarr] ([yshift=4pt]\a.east) -- ([yshift=4pt]\b.west);
+    \draw[isarr] ([yshift=-4pt]\b.west) -- ([yshift=-4pt]\a.east);}
+  \node[isnote, anchor=south] at (2.4,0.55) {goods flow downstream $\rightarrow$};
+  \node[isnote, anchor=north] at (2.4,-0.55) {$\leftarrow$ orders, information and money flow upstream};
+  \draw[mkc, line width=0.9pt, dashed] (6.0,-1.25) -- (6.0,1.25);
+  \node[isnote, text=mkc, anchor=east] at (5.9,-1.15) {PUSH: made to forecast};
+  \node[isnote, text=mkc, anchor=west] at (6.1,-1.15) {PULL: made to order};
+  \node[isnote, text=mkc] at (6.0,1.4) {push-pull boundary};
+\end{tikzpicture}}}
+
+% Enterprise application architecture: ERP inside, SCM to suppliers, CRM to customers
+\newcommand{\figEntArch}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, minimum width=1.7cm, minimum height=2.6cm, text width=1.5cm] (sup) at (0,0) {Suppliers,\\business\\partners};
+  \node[isbox, minimum width=1.7cm, minimum height=2.6cm, text width=1.5cm] (cus) at (9.0,0) {Customers,\\distributors};
+  \node[isgrp, minimum width=1.6cm, minimum height=2.6cm, text width=1.4cm] (scm) at (2.3,0) {SCM};
+  \node[isgrp, minimum width=1.6cm, minimum height=2.6cm, text width=1.4cm] (crm) at (6.7,0) {CRM};
+  \node[isgrp, minimum width=2.6cm, minimum height=1.15cm] (erp) at (4.5,0.72) {ERP\\internal processes};
+  \node[isbox, minimum width=2.6cm, minimum height=1.15cm, text width=2.4cm] (kms) at (4.5,-0.72) {KMS\\knowledge, BI};
+  \draw[isarr, latex-latex] (sup) -- (scm);
+  \draw[isarr, latex-latex] (crm) -- (cus);
+  \draw[isarr, latex-latex] (scm.east) -- (erp.west |- scm.east);
+  \draw[isarr, latex-latex] (crm.west) -- (erp.east |- crm.west);
+  \node[isnote] at (2.3,-1.65) {procurement, logistics};
+  \node[isnote] at (6.7,-1.65) {sales, marketing, service};
+  \node[isnote] at (4.5,1.65) {one shared database, all functional areas, all levels};
+\end{tikzpicture}}}
