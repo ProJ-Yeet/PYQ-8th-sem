@@ -254,7 +254,7 @@
 % ---------------------------------------------------------------- abbreviations
 % \abbr{SHORT}{long}  — one row of the closing abbreviation chart
 \newenvironment{abbrtable}
-  {\par\vspace{2pt}\tabularx{\textwidth}{@{}L{1.9cm}X@{}L{1.9cm}X@{}}}
+  {\par\vspace{2pt}\tabularx{\textwidth}{@{}L{1.9cm}X@{\hspace{10pt}}L{1.9cm}X@{}}}
   {\endtabularx\par}
 \newcommand{\abbr}[1]{\textbf{#1}}
 
@@ -299,6 +299,19 @@
   \fi
   \noindent\usebox{\sbsbox}\par}
 \newcommand{\sbs}[2]{\sbsr{0.485}{#1}{#2}}
+
+% ---------------------------------------------------------------- diagram styles
+% for the TikZ redraws in chN-figs.tex
+\tikzset{
+  isgrp/.style={draw=acc, fill=acc, text=white, rounded corners=2pt, align=center,
+                inner sep=3pt, font=\footnotesize\bfseries},
+  isbox/.style={draw=acc, fill=accL, rounded corners=2pt, align=center,
+                inner sep=2.5pt, font=\footnotesize},
+  isnote/.style={text=sub, font=\scriptsize, align=center},
+  isline/.style={draw=sub, line width=0.6pt},
+  isarr/.style={draw=sub, line width=0.7pt, -latex},
+}
+
 
 % ---------------------------------------------------------------- tables
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}

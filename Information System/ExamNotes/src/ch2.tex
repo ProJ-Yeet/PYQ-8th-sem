@@ -1,0 +1,619 @@
+\section{Control, Audit and Security of Information System}
+\input{ch2-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{SSL certificates and extended validation} (EV Vs OV Vs DV): in \textbf{8 of 25} papers, often [6]--[10].
+  \item \textbf{IS audit}: why, the steps of the audit process, CAATs: 7 papers, up to [10].
+  \item \textbf{Layered security} (defence in depth): why, the layers, DiD Vs layered: 7 papers.
+  \item \textbf{Threats to an IS and the controls against them} (physical and logical): 6 papers, [8]--[10].
+  \item \textbf{CIA triad}: 5 papers, a [2]--[4] short note.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item \textbf{Threats} exploit \textbf{vulnerabilities} to harm \textbf{assets}; \textbf{controls} reduce that \textbf{risk}.
+  \item Security protects \textbf{confidentiality, integrity, availability}.
+  \item No single control is enough $\rightarrow$ \textbf{layers}; \textbf{audit} checks that the controls really work.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item SSL for client-server $+$ EV \m{4+2}\m{6+4}.
+  \item CIA triad $+$ e-commerce security \m{3+5}.
+  \item Policy-based encryption $+$ DiD Vs layered $+$ OV/DV/EV \m{1+2+6}.
+  \item Why audit $+$ audit steps $+$ threats and controls \m{2+4+4}.
+\end{itemize}}
+
+% ====================================================================
+\T{2.1 Threats to an IS and the controls against them}
+
+\Q{Threats and vulnerabilities an IS must be protected against; physical and logical controls and security measures}{\m{4}\m{2+5}\m{4+4}\m{2+4+4}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\bo{82 Ch}, \bo{81 Ch}, 74 Ma, \bo{72 Ash}, 72 Ma, \bo{71 Bh}} \gap$\cdot$\gap variants: ``threats while deploying an IS over the extranet; technologies for mitigating them'' (72 Ash); ``technology and human based safeguards'' (74 Ma)}
+
+\sbs{%
+\lead{Risk, threat, vulnerability}
+\begin{itemize}
+  \item \textbf{Threat}: anything that can cause damage to the organization, its systems or network.
+  \item \textbf{Vulnerability}: a weakness a threat can exploit.
+  \item \textbf{Risk}: chance that a threat exploits a vulnerability and causes loss.
+  \item \textbf{Control}: practice, procedure or mechanism that reduces risk.
+\end{itemize}
+\vspace{2pt}\figRisk\par
+{\color{sub}\footnotesize Redrawn from Joshi, Ch2 slides.}}{%
+\lead{Physical security (controls)}
+\begin{itemize}
+  \item Locks, guards, ID cards, CCTV, restricted server rooms.
+  \item Fire, temperature and humidity protection; UPS, generator.
+  \item Backup copies kept off-site; disaster recovery site.
+\end{itemize}
+\lead{Logical security (controls)}
+\begin{itemize}
+  \item Passwords, biometrics, smart cards, OTP tokens.
+  \item Access control: need-to-know, user rights.
+  \item Encryption of sensitive data and programs.
+  \item Antivirus, firewall, IDS / IPS, patching.
+  \item Logs of who read or changed data (audit trail).
+\end{itemize}}
+
+\sbs{%
+\lead{Threats}
+\begin{itemize}
+  \item \textbf{Natural disasters}: fire, flood, earthquake.
+  \item \textbf{Accidents}: disk crash, file erased by an inexperienced operator.
+  \item \textbf{Insiders}: theft or erasure by disgruntled staff, fraud by changing programs or data.
+  \item \textbf{Malware}: virus (needs a host, copies itself), worm (no host, copies itself), Trojan (no host, does not copy), spyware, adware, rootkit.
+  \item \textbf{Hackers}, industrial espionage, phishing, SQL injection.
+  \item \textbf{Denial of service}: flooding a server until it stops.
+\end{itemize}
+\lead{Extra threats over an extranet (72 Ash)}
+\begin{itemize}
+  \item Partners' weaker security becomes yours; sniffing and spoofing on the link; unauthorized partner access.
+  \item Mitigate: VPN, SSL/TLS, firewall and DMZ, strong partner authentication, least-privilege access, logging. \added
+\end{itemize}}{%
+\lead{Technology Vs human safeguards (74 Ma)}
+\begin{itemize}
+  \item Technology: the logical controls above, backup, mirroring, clustering, load balancing.
+  \item Human: security policy, training and awareness, background checks, confidentiality agreements, separation of duties.
+\end{itemize}
+\lead{Protecting the digital firm (availability)}
+\begin{itemize}
+  \item \textbf{High-availability computing}: recover from a crash quickly.
+  \item \textbf{Load balancing}: spread requests over many servers.
+  \item \textbf{Mirroring}: duplicate every transaction on a backup server.
+  \item \textbf{Clustering}: a second computer acts as backup or shares the load.
+  \item \textbf{Disaster recovery plan}; regular, incremental and off-site backup.
+\end{itemize}}
+
+\Q{Control of IS: general controls and application controls}{}
+{\color{sub}\footnotesize syllabus topic; the papers ask it inside the question above}
+
+\sbs{%
+\lead{Control}
+\begin{itemize}
+  \item Methods, policies and procedures that ensure protection of the organization's assets, and accuracy and reliability of its records.
+  \item An IS is controlled by \textbf{general controls} $+$ \textbf{application controls}.
+\end{itemize}
+\lead{General controls (whole IT environment)}
+\begin{itemize}
+  \item \textbf{Software}: only authorized programs, no unauthorized changes.
+  \item \textbf{Hardware}: physically secure, checked for malfunction.
+  \item \textbf{Computer operations}: jobs set up and run correctly; backup and recovery.
+  \item \textbf{Data security}: files on disk or tape safe from unauthorized access, change, destruction.
+  \item \textbf{Implementation}: the systems development process audited at various points.
+  \item \textbf{Administrative}: standards, rules, procedures that make the other controls enforced.
+\end{itemize}}{%
+\lead{Application controls (one application each)}
+\begin{itemize}
+  \item Ensure only authorized data are completely and accurately processed.
+  \item \textbf{Input}: accurate, complete on entry; field validation, double entry, authorization, control totals.
+  \item \textbf{Processing}: accurate, complete during update; totals, compare to master records.
+  \item \textbf{Output}: accurate, complete, properly distributed; totals, review logs, track recipients.
+\end{itemize}
+\lead{Eg}
+\begin{itemize}
+  \item Payroll: input control rejects a salary field with letters; processing control checks the run total equals the sum of payslips; output control sends payslips only to the listed employees.
+\end{itemize}}
+
+% ====================================================================
+\T{2.2 Audit of information system}
+
+\Q{Information system audit: what, why (benefits), steps of the audit process, the IS auditor}{\m{1+3}\m{5}\m{2+6}\m{4+4}\m{2+4+4}}
+{\color{sub}\footnotesize \tS{7} \gap \yr{\bo{82 Ch}, \bo{81 Ch}, \bo{80 Ch}, 79 Jth, \bo{74 Bh}, \bo{73 Bh}, \bo{70 Bh}} \gap$\cdot$\gap variants: ``Information Audit; benefits'' (70 Bh); ``role of security audit'' (74 Bh)}
+
+\sbs{%
+\lead{What}
+\begin{itemize}
+  \item IS audit = independent \textbf{evaluation of an information system}, its controls and use, to suggest measures that improve its value to the business.
+  \item Also a tool to \textbf{control computer abuse}.
+  \item Done by professionals who know both complex IS issues and the business.
+\end{itemize}
+\lead{Why audit (motivation, benefits)}
+\begin{itemize}
+  \item Organizations depend entirely on computer-based IS holding financial and critical data.
+  \item Protect against \textbf{fraud}; ensure sound accounting practice.
+  \item \textbf{Trace the origin} and fix responsibility when fraud occurs.
+  \item Confirm controls work: CIA of data, backup, recovery.
+  \item Find weak spots before attackers do; compliance with law and regulators.
+  \item Better use of IT resources; management confidence.
+\end{itemize}
+}{%
+\figAuditCycle\par
+{\color{sub}\footnotesize Audit process (redrawn from Joshi, Ch2 slides).}
+\lead{Steps of the audit process}
+\begin{enumerate}
+  \item \textbf{Planning}: understand the business and industry; define scope; preliminary plan; staffing, timing; request information; understand risks and controls.
+  \item \textbf{Testing}: security (vulnerability scans, eg Nmap, Nessus), backup and recovery, resource management (hardware, software), website (privacy, server security, cookies), policies and procedures.
+  \item \textbf{Reporting}: observations $\rightarrow$ recommendations $\rightarrow$ management action plan $\rightarrow$ final report to the board.
+  \item \textbf{Follow-up}: monitor the action plan, re-test, update the board, close the audit.
+\end{enumerate}}
+
+\sbs{%
+\lead{Mam's notes: four steps for a computer-abuse audit}
+\begin{enumerate}
+  \item Measure the \textbf{vulnerability} of each application.
+  \item Identify the \textbf{sources of threat} (mostly people: analysts, programmers, operators, vendors).
+  \item Identify \textbf{high-risk points}: when a transaction is added, altered, deleted.
+  \item \textbf{Check for abuse} at those points in the most vulnerable applications.
+\end{enumerate}
+{\color{sub}\footnotesize Two decks, two step lists. For ``steps of the audit process'' write the four-phase cycle; add the abuse steps if threats are also asked.}}{%
+\lead{The IS auditor}
+\begin{itemize}
+  \item Link between the development team and management.
+  \item Involved from feasibility study to implementation; gives clearance to go live.
+  \item Unlike the system analyst, does not build; reviews on management's behalf.
+\end{itemize}}
+
+\Q{Purpose of Computer Assisted Audit Techniques and Tools (CAATs); auditing techniques}{\m{10}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{73 Bh}, 79 Jth} \gap$\cdot$\gap 79 Jth adds ``what is SQL injection attack'' (see 2.8) \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{CAATs}
+\begin{itemize}
+  \item Software the auditor uses to test the system and its data directly, instead of sampling paper.
+  \item Purpose: test \textbf{100\% of the data}, faster, repeatable, independent of the client's staff.
+\end{itemize}
+\lead{Techniques}
+\begin{itemize}
+  \item \textbf{Test data}: auditor prepares test transactions with known results, runs them through the application, compares output with the manually computed result.
+  \item \textbf{Integrated test facility (ITF)}: dummy entity inside the live system; test transactions processed with real ones.
+  \item \textbf{Parallel simulation}: auditor's own program reprocesses real data; compare with the system's output.
+  \item \textbf{Embedded audit modules} (SCARF): code inside the application logs transactions that meet audit criteria, continuously.
+  \item \textbf{Snapshot} and \textbf{tracing}: record the state of a transaction at each processing step.
+  \item \textbf{Generalized audit software} (eg ACL, IDEA): extract, sort, sample, find duplicates and gaps, recompute totals.
+\end{itemize}}{%
+\lead{Test data approach}
+\begin{itemize}
+  \item Auditor prepares test transactions and their expected results.
+  \item Computer operations run them through the application.
+  \item Auditor compares the computer-processed output with the manual results; a mismatch shows a faulty control.
+\end{itemize}
+\lead{Security testing tools}
+\begin{itemize}
+  \item Remote vulnerability scans (Nmap, Nessus) of servers, routers, workstations, printers.
+  \item On-site tests with CIS benchmarks, WinAudit.
+\end{itemize}
+\lead{Common audit findings}
+\begin{itemize}
+  \item Weak security settings; missing patches (OS, apps, databases).
+  \item Anti-malware out of date or scans not scheduled.
+  \item Weak passwords and file permissions; open ports.
+  \item Fix: harden settings, patch everything, enforce strong passwords, close or filter ports, test regularly.
+\end{itemize}}
+
+\Q{Overall security controlling Vs security auditing of an IS}{\m{5}}
+{\color{sub}\footnotesize \yr{78 Ka} \gap$\cdot$\gap \added}
+
+\par\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}XX@{}}
+\hrow \thead{Point} & \thead{Security controlling} & \thead{Security auditing} \\
+Meaning & putting and running safeguards that protect the IS & independent check that the safeguards exist and work \\
+Who & IS / security staff, system owners & internal or external auditor, independent of operations \\
+When & continuous, part of daily operation & periodic (planned audit) or continuous monitoring \\
+Nature & preventive, detective, corrective action & evaluation and assurance; reports, does not operate \\
+Output & a protected system & audit report, findings, recommendations \\
+Eg & firewall rules, passwords, backups & testing firewall rules, password policy, restore drills \\
+\end{tabularx}
+\normalsize
+
+% ====================================================================
+\T{2.3 Security of information system}
+
+\Q{CIA triad (security triad)}{\m{2}\m{3}\m{4}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{82 Ch}, \bo{80 Ch}, 79 Jth, \bo{78 Ch}, \bo{77 Ch}} \gap$\cdot$\gap 82 Ch and 80 Ch ask it inside e-commerce (2.8)}
+
+\sbsr{0.36}{%
+\figCIA\par
+{\color{sub}\footnotesize The information security triad.}}{%
+\lead{Security}
+\begin{itemize}
+  \item Protection of data from accidental or intentional \textbf{modification, destruction or disclosure} to unauthorized persons.
+  \item INFOSEC: keeping information confidential, available and assuring its integrity; covers physical and logical security.
+\end{itemize}
+\lead{The triad}
+\begin{itemize}
+  \item \textbf{Confidentiality}: only authorized people see the information. Tools: encryption, access control, authentication. Eg: only the account holder sees a bank balance.
+  \item \textbf{Integrity}: information not changed from the original without authority. Tools: hashing, digital signature, checksums, audit trail. Eg: an order amount cannot be altered in transit.
+  \item \textbf{Availability} (recoverability): information there when needed. Tools: backup, redundancy, DoS protection, disaster recovery. Eg: online banking up at 2 am.
+\end{itemize}
+\lead{Tools for information security}
+\begin{itemize}
+  \item Authentication, access control, encryption.
+\end{itemize}}
+
+\Q{Why IS must be secured; process of developing an IS security plan; technology and human safeguards}{\m{2+4}\m{4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{74 Ma} \gap$\cdot$\gap ``why secure'' is also asked with layered security (2.4)}
+
+\sbs{%
+\lead{Why secure an IS}
+\begin{itemize}
+  \item Holds sensitive data on the organization and its people: protect from spies, thieves, disgruntled staff.
+  \item Networked systems spread viruses; services can be stopped by DoS.
+  \item A breach costs: reputation, money, intellectual property, legal action (cyber law), customer confidence, business interruption, goodwill.
+\end{itemize}
+\lead{Information exists as}
+\begin{itemize}
+  \item Paper, stored electronically, transmitted, on video, on the web, spoken. Protect it in every form.
+\end{itemize}}{%
+\lead{Developing a security plan \added}
+\begin{enumerate}
+  \item Identify and value the \textbf{assets} (data, hardware, software, people).
+  \item \textbf{Risk assessment}: threats, vulnerabilities, likelihood, impact.
+  \item Write the \textbf{security policy}: what must be protected, who may do what.
+  \item Choose \textbf{controls} per risk: physical, logical, administrative.
+  \item \textbf{Implement}, with training and awareness.
+  \item \textbf{Monitor and audit}; incident response; disaster recovery and business continuity plan.
+  \item \textbf{Review and update} as threats change.
+\end{enumerate}
+\lead{Security components}
+\begin{itemize}
+  \item \textbf{People} (who we are), \textbf{process} (what we do), \textbf{technology} (what we use).
+\end{itemize}}
+
+\Q{Three levels of security for building an IS; is security policy the same as security method?}{\m{4+4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{77 Ch}} \gap$\cdot$\gap \added{} for policy Vs method}
+
+\sbs{%
+\lead{Levels of security (any three)}
+\begin{itemize}
+  \item \textbf{Physical}: locks, guards, server room, CCTV.
+  \item \textbf{Personnel}: background checks, training, separation of duties.
+  \item \textbf{Operations}: procedures, backups, change control.
+  \item \textbf{Communications}: encryption of messages, secure channels.
+  \item \textbf{Network}: firewall, IDS, VPN, segmentation.
+  \item \textbf{Application / data}: authentication, access rights, encryption at rest.
+\end{itemize}}{%
+\lead{Policy Vs method: not the same}
+\begin{itemize}
+  \item \textbf{Policy} = \textbf{what} must be protected and \textbf{why}; management's rules and goals; technology-independent.
+  \item \textbf{Method} (mechanism) = \textbf{how} the policy is enforced; the tools and procedures.
+  \item One policy can be met by several methods; a method without a policy has no purpose.
+\end{itemize}
+\lead{Eg: hospital IS}
+\begin{itemize}
+  \item Policy: ``only the treating doctor may read a patient's record''.
+  \item Methods: role-based access control, login with OTP, encrypted database, access log reviewed weekly.
+\end{itemize}}
+
+\Q{Cyber crime and theft of intellectual property; why an information security breach is a cyber crime}{\m{2}\m{4}}
+{\color{sub}\footnotesize \yr{78 Ka, \bo{71 Bh}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Cyber crime}
+\begin{itemize}
+  \item Crime that uses a computer or network as the tool or the target.
+  \item Eg: hacking, phishing, identity theft, card fraud, ransomware, DoS, cyber stalking.
+  \item A breach is cyber crime: it is \textbf{unauthorized access} to, or damage of, a computer system and its data, which the law forbids (Nepal: Electronic Transactions Act 2063).
+\end{itemize}}{%
+\lead{Theft of intellectual property}
+\begin{itemize}
+  \item IP = creations of the mind protected by copyright, patent, trademark, trade secret.
+  \item Theft: software piracy, copying source code or designs, stealing trade secrets, counterfeit brands, illegal downloads.
+  \item Cases: industrial espionage on product designs; pirated software and films sold or shared online.
+  \item Controls: licensing, DRM, access control on design files, NDAs, monitoring, legal action.
+\end{itemize}}
+
+\Q{Protocols to ensure stringent security for a modern IS}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{74 Bh}} \gap$\cdot$\gap asked with ``role of security audit'' (2.2) \gap$\cdot$\gap \added}
+
+\begin{itemize}
+  \item \textbf{TLS / SSL, HTTPS}: encrypted, authenticated web traffic (2.5).
+  \item \textbf{IPsec, VPN}: secure tunnels across the internet.
+  \item \textbf{SSH, SFTP}: secure remote login and file transfer.
+  \item \textbf{S/MIME, PGP}: signed and encrypted email.
+  \item \textbf{RADIUS, TACACS+, Kerberos}: central authentication, authorization, accounting (2.6).
+  \item \textbf{WPA3}: Wi-Fi security; \textbf{DNSSEC}: authentic DNS answers.
+\end{itemize}
+
+% ====================================================================
+\T{2.4 Layered security; consumer and enterprise strategies}
+
+\Q{Layered (multi-layer) security: why a layered approach, its types; defence in depth Vs layered security}{\m{2}\m{2+2+4}\m{4+2}\m{5}\m{6}}
+{\color{sub}\footnotesize \tS{7} \gap \yr{\bo{80 Ch}, \bo{79 Ch}, 79 Shr, 79 Jth, \bo{76 Bh}, 73 Ma, 72 Ma} \gap$\cdot$\gap variants: ``is it desirable to have a less secured system and still high throughput?'' (73 Ma); ``how it protects e-commerce'' (72 Ma); ``+Fig'' (79 Shr)}
+
+\sbsr{0.42}{%
+\figLayers\par
+{\color{sub}\footnotesize Layers around the data; an attacker must defeat every ring \added.}
+\lead{Defence in depth Vs layered security}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.3cm}XX@{}}
+\hrow \thead{Point} & \thead{Layered security} & \thead{Defence in depth} \\
+Idea & many different controls at different levels & many strategies to slow, delay, block a threat until neutralized \\
+Scope & technical controls against attacks & wider: also monitoring, response, recovery, people, policy \\
+Focus & stop the attack & buy time and contain damage \\
+\end{tabularx}
+\normalsize
+\begin{itemize}
+  \item Layered security is \textbf{one part} of defence in depth; the terms are often used loosely as the same.
+\end{itemize}}{%
+\lead{What and why}
+\begin{itemize}
+  \item Use of \textbf{many different security controls at different levels} to protect assets; also called layered defence.
+  \item Each layer covers a specific area an attack could come through.
+  \item Why: no single control stops every attack; \textbf{redundancy} if one fails, is bypassed or defeated; depth slows attackers and gives time to detect them.
+  \item Covers all three types: \textbf{proactive} (stop before they start), \textbf{detective} (catch as they appear), \textbf{reactive} (recover fast).
+\end{itemize}
+\lead{Layers (types)}
+\begin{itemize}
+  \item Email security and archiving (phishing, malicious attachments).
+  \item Network virtualization and segmentation.
+  \item Web application firewall.
+  \item Network access control: authenticate user / host, check posture (patches, antivirus), quarantine non-compliant hosts.
+  \item Patch management; antivirus; biometrics; firewall.
+  \item SIEM: aggregate and correlate logs, alert, compliance reports, forensics.
+  \item IDS / IPS (network and host based); digital certificates (PKI); encryption; spam filters.
+  \item Incident response, penetration tests, training, disaster recovery plan.
+\end{itemize}
+\lead{Less secure but faster? (73 Ma)}
+\begin{itemize}
+  \item Possible, since encryption, scanning and checks cost CPU and latency.
+  \item Not desirable for anything holding valuable data: one breach costs more than the speed gained.
+  \item Right answer: security proportional to risk, and efficient controls (hardware TLS offload, caching) to keep throughput. \added
+\end{itemize}}
+
+\Q{Consumer and enterprise layered security strategies}{\m{3+3}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{78 Ch}}}
+
+\sbs{%
+\lead{Consumer layered security strategy}
+\begin{itemize}
+  \item \textbf{Backup}: free utilities; plan for the day the other layers fail.
+  \item \textbf{Firewall}: block unauthorized access from the internet.
+  \item \textbf{Antivirus, anti-malware}; operating system updates.
+  \item \textbf{Web browser security}: add-ons such as Web of Trust flag phishing and unsafe sites.
+  \item \textbf{Good passwords}: long, mixed, never reused, changed.
+  \item Lock or log off idle workstations; install authorized software only.
+  \item Look for EV SSL; multifactor authentication; single sign-on; secure web and email.
+\end{itemize}}{%
+\lead{Enterprise layered security strategy}
+\begin{itemize}
+  \item Built on a \textbf{layered identity} approach: every system, application, facility and room is rated as an enterprise risk.
+  \item The higher the risk of what a user approaches, the \textbf{stronger the authentication}: ID and password $\rightarrow$ digital certificate, token, smart card, biometrics.
+  \item \textbf{Transactional security}: checks IP address, location, time of day, device, behaviour; anything unusual $\rightarrow$ extra questions or the action is stopped.
+  \item Layers: workstation application listing (whitelisting), workstation restore, workstation and network authentication, file, disk and removable-media encryption, remote access authentication, network folder encryption, content control and policy-based encryption.
+\end{itemize}}
+
+% ====================================================================
+\T{2.5 SSL certificates and extended validation}
+
+\Q{SSL certificates for client-server connection over the web}{\m{4}\m{6}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{82 Ch}, \bo{79 Ch}, \bo{70 Bh}} \gap$\cdot$\gap always paired with EV below}
+
+\sbsr{0.47}{%
+\lead{SSL and the certificate}
+\begin{itemize}
+  \item \textbf{SSL} (Secure Sockets Layer; today its successor \textbf{TLS}): standard technology for an \textbf{encrypted link between web server and browser}; data stays private and integral.
+  \item \textbf{SSL certificate}: small data file that digitally binds a \textbf{cryptographic key} to an organization's details.
+  \item Binds: domain or host name $+$ organization identity and location.
+  \item Issued by a \textbf{Certificate Authority} (CA) that browsers trust.
+  \item Installed on the server $\rightarrow$ padlock, \textbf{https} on port 443.
+  \item Used for card payments, logins, data transfer, and now all browsing.
+\end{itemize}
+\lead{Getting one}
+\begin{itemize}
+  \item Server generates a key pair; sends a certificate signing request (CSR) with the public key and identity.
+  \item CA validates (DV, OV or EV level) and signs the certificate; it is installed on the server.
+\end{itemize}
+\lead{Why not HTTPS everywhere (older argument)}
+\begin{itemize}
+  \item Slows servers, breaks ISP caching, older browsers could not do virtual hosting, cost. Free CAs and fast TLS have removed most of this.
+\end{itemize}}{%
+\figSSL\par
+{\color{sub}\footnotesize How the secure session is set up (redrawn from Joshi, Ch2 slides).}
+\lead{Key point}
+\begin{itemize}
+  \item Public-key (asymmetric) encryption only to send the \textbf{session key}; the bulk data then uses fast \textbf{symmetric} encryption with that key.
+  \item Usually only the server is authenticated.
+\end{itemize}}
+
+\Q{Extended validation; EV Vs OV Vs DV certificates; recognizing EV sites; which validation suits a data-sensitive organization}{\m{2}\m{3}\m{4}\m{5}\m{6}\m{3+5}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{80 Ch}, \bo{79 Ch}, 79 Shr, 78 Ka, \bo{75 Bh}, \bo{70 Bh}} \gap$\cdot$\gap variants: ``EV-SSL in eCommerce'' (78 Ka); ``an organization which contains highly [sensitive] data: which validation?'' (79 Shr)}
+
+\sbs{%
+\lead{Types of certificate by validation}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.25cm}XXX@{}}
+\hrow \thead{Point} & \thead{DV} & \thead{OV} & \thead{EV} \\
+CA checks & control of the domain only (WHOIS, email or DNS) & domain $+$ that the applicant is a legitimate business & domain $+$ legal, physical, operational existence; strict standard \\
+Time & minutes & 1--3 days & days to weeks \\
+Cost & low or free & medium & highest \\
+Shows & padlock & padlock; organization in certificate & padlock; verified organization name in certificate \\
+For & blogs, small sites & business sites & banks, e-commerce, government \\
+Phishing & a phisher can get one & harder & hardest \\
+\end{tabularx}
+\normalsize
+\lead{Why EV was needed}
+\begin{itemize}
+  \item Cheap ``domain-only'' certificates let phishers (eg \textit{paypa1.com}) show a padlock too.
+  \item The browser could not tell a fully validated certificate from a domain-only one.
+  \item EV, a standards-based high-assurance certificate, lets users tell legitimate sites from phishing ones.
+\end{itemize}}{%
+\lead{Extended validation}
+\begin{itemize}
+  \item Highest level of identity assurance; rigorous evaluation and documentation checks before issue.
+  \item Follows the \textbf{EV guidelines} (CA/Browser Forum). The CA:
+  \begin{itemize}
+    \item establishes the \textbf{legal, physical and operational existence} of the entity;
+    \item verifies its \textbf{identity matches official records} (incorporation, business licence);
+    \item confirms it \textbf{owns or has exclusive right} to the domain;
+    \item confirms the request was \textbf{authorized} by the entity.
+  \end{itemize}
+  \item Same encryption strength as DV and OV: the difference is \textbf{who is on the other end}.
+\end{itemize}
+\lead{Recognizing an EV site}
+\begin{itemize}
+  \item Older browsers: green address bar showing the organization name and the issuing CA.
+  \item Since 2019 Chrome and Firefox show only the padlock; the verified organization name is in the certificate details (click the padlock). \added
+\end{itemize}
+\lead{Highly sensitive data? Choose EV (79 Shr)}
+\begin{itemize}
+  \item Strongest identity proof, so customers trust it and phishers cannot copy it.
+  \item Shows a legally verified organization; fits regulators' expectations for banks and payments.
+\end{itemize}}
+
+\Q{Any one SSL certificate provider in detail}{\m{6}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{82 Shr} \gap$\cdot$\gap case study 2 of the course \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Eg: Let's Encrypt}
+\begin{itemize}
+  \item Free, automated, open CA run by the non-profit Internet Security Research Group (ISRG), issuing since 2015.
+  \item Issues \textbf{DV certificates only} (no OV or EV).
+  \item Automated via the \textbf{ACME} protocol (eg the Certbot client): prove domain control, get and renew the certificate with no manual step.
+  \item Short-lived certificates (90 days), renewed automatically.
+  \item Trusted by all major browsers; the largest CA by certificates issued.
+  \item Suits: blogs, small business and school sites. Not for: sites that need proven organization identity (use OV / EV).
+\end{itemize}}{%
+\lead{Eg: DigiCert (commercial)}
+\begin{itemize}
+  \item Large commercial CA; sells DV, OV and EV, wildcard and multi-domain certificates.
+  \item Also owns the GeoTrust, Thawte and RapidSSL brands.
+  \item Manual identity checks for OV and EV; warranty; site seal; management console.
+\end{itemize}
+\lead{Answer skeleton, [6]}
+\begin{itemize}
+  \item Name the provider, who runs it.
+  \item Types of certificate it issues.
+  \item How a certificate is obtained (validation steps).
+  \item Features: validity, price, trust, automation.
+  \item One real use (school, travel, health portal, new e-commerce site).
+\end{itemize}}
+
+% ====================================================================
+\T{2.6 Remote access authentication}
+
+\Q{Remote access authentication}{\m{3}}
+{\color{sub}\footnotesize \yr{\bo{76 Bh}}}
+
+\sbs{%
+\lead{Remote access}
+\begin{itemize}
+  \item Access to a computer or network from a distance, wired or wireless; employees log in to the corporate network with their normal account and use office resources.
+  \item \textbf{Dial-up}: client $\rightarrow$ phone line $\rightarrow$ remote access server (RAS); long-distance charges, poor scalability.
+  \item \textbf{VPN}: client $\rightarrow$ local ISP $\rightarrow$ internet $\rightarrow$ encrypted tunnel to the VPN server; no long-distance dialling.
+\end{itemize}
+\lead{Why it matters today}
+\begin{itemize}
+  \item e-banking, e-commerce, e-governance, branches worldwide, staff on handheld devices, data centralized on servers.
+  \item Threats: channel attacks on data in transit, direct attacks, brute force.
+\end{itemize}}{%
+\lead{AAA}
+\begin{itemize}
+  \item \textbf{Authentication}: who are you? One, two or three factors.
+  \item \textbf{Authorization}: what may you do? Commands and resources allowed.
+  \item \textbf{Accounting}: what did you do, and when? Logged, time-stamped; for breaches, statistics, billing.
+  \item Central server holds the user database: scalable, one place to update.
+\end{itemize}
+\lead{Protocols}
+\begin{itemize}
+  \item \textbf{RADIUS}: client/server, central authentication and access information.
+  \item \textbf{TACACS+}: Cisco; central validation of users of routers and access servers.
+  \item \textbf{Kerberos}: secret-key, ticket-based network authentication.
+\end{itemize}
+\lead{Methods}
+\begin{itemize}
+  \item Passwords, cognitive passwords, biometrics, smart cards, OTP tokens (code changes every 30--60 s).
+\end{itemize}}
+
+% ====================================================================
+\T{2.7 Content control and policy-based encryption}
+
+\Q{Policy-based encryption; content control}{\m{1}\m{4}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{82 Shr, \bo{80 Ch}, \bo{78 Ch}}}
+
+\sbs{%
+\lead{Content control}
+\begin{itemize}
+  \item Services that check and secure the \textbf{content} of email and stored data.
+  \item A single email with card numbers, account details or customer data can cost an organization breach investigations, legal settlements, fines.
+  \item Content encryption: content in a storage area is encrypted, decrypted automatically when an authorized client retrieves it.
+\end{itemize}
+\lead{Policy-based encryption (PBE)}
+\begin{itemize}
+  \item Encrypts \textbf{specific emails automatically, based on a policy}: rules analyze every email and encrypt those that match.
+  \item Policy looks for: sender and recipient, words, phrases, number templates (card, account), priority, attachment name and type.
+  \item Also scans for viruses, spam, inappropriate images.
+\end{itemize}}{%
+\figPBE\par
+{\color{sub}\footnotesize PBE at the email gateway (redrawn from the Ch2 slides).}
+\lead{Features}
+\begin{itemize}
+  \item Account-wide: all mail passes the gateway.
+  \item Internal mail not encrypted (never leaves the server).
+  \item No software on the client; encryption on the servers.
+  \item Policies set centrally through an admin interface.
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Encryption applied automatically, not left to users.
+  \item Data loss prevention and email policies applied consistently.
+  \item No key management, backup or admin burden for users.
+\end{itemize}}
+
+% ====================================================================
+\T{2.8 Security in e-commerce transactions}
+
+\Q{Security issues in e-commerce transactions; CIA in e-commerce; why security is the topmost criterion in e- / m-commerce}{\m{4}\m{3+5}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{82 Ch}, \bo{80 Ch}, 78 Ka} \gap$\cdot$\gap see also ``multi-layer security for e-commerce'' (72 Ma, 2.4)}
+
+\sbs{%
+\lead{Why security comes first}
+\begin{itemize}
+  \item Buyer and seller never meet: the trade works only if both \textbf{trust} the channel.
+  \item Money and personal data cross a public network.
+  \item One breach loses customers' faith in the whole business; m-commerce adds lost phones and open Wi-Fi.
+\end{itemize}
+\lead{Requirements (dimensions)}
+\begin{itemize}
+  \item \textbf{Confidentiality}: not intercepted in transit.
+  \item \textbf{Integrity}: not altered in transit.
+  \item \textbf{Availability}: site and payment up when needed.
+  \item \textbf{Authenticity}: users and sites proven before access.
+  \item \textbf{Non-repudiation}: neither side can deny the order or the payment.
+  \item \textbf{Privacy}, \textbf{encryption}, \textbf{auditability} (records kept for checking).
+\end{itemize}
+\lead{Threats}
+\begin{itemize}
+  \item \textbf{Client}: Trojan, virus, worm, spyware, browser parasites.
+  \item \textbf{Channel}: sniffing, spoofing, man-in-the-middle, DoS / DDoS.
+  \item \textbf{Server}: SQL injection, XSS, brute force on the admin panel, weak privileges, spam, bots.
+  \item Phishing and identity theft; card fraud; insider jobs.
+  \item \textbf{SQL injection} (79 Jth): malicious SQL typed into a form field so the query reads, changes or deletes the database; stop it with parameterized queries and input validation.
+\end{itemize}}{%
+\lead{Solutions}
+\begin{itemize}
+  \item HTTPS with an SSL certificate (EV for payments).
+  \item Secure servers and admin panels: change default passwords, strong and changed credentials.
+  \item Third-party \textbf{payment gateway} (eg PayPal, Stripe; in Nepal eSewa, Khalti): card data never touches the shop.
+  \item Digital signatures (non-repudiation); encryption; firewall; antivirus and anti-fraud tools.
+  \item Multi-layer security; backup; staff training.
+\end{itemize}
+\lead{Example: one online purchase, secured step by step \added}
+\begin{enumerate}
+  \item Customer opens the shop over \textbf{https}; the certificate proves the site (authenticity) and TLS encrypts the session (confidentiality).
+  \item Login with password $+$ OTP (authentication).
+  \item Checkout redirects to the payment gateway; the bank asks for an OTP / 3-D Secure (authenticity, fraud control).
+  \item Gateway returns a signed confirmation; the order is logged (integrity, non-repudiation, auditability).
+  \item Servers behind a firewall and WAF, data backed up, site load-balanced (availability).
+\end{enumerate}}

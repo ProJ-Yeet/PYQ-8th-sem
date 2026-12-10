@@ -1,15 +1,6 @@
 % Ch1 diagrams redrawn in TikZ from the lecture slides (simple box diagrams;
 % the user allowed recreating these). Content matches the source slides.
-\tikzset{
-  isgrp/.style={draw=acc, fill=acc, text=white, rounded corners=2pt, align=center,
-                inner sep=3pt, font=\footnotesize\bfseries},
-  isbox/.style={draw=acc, fill=accL, rounded corners=2pt, align=center,
-                inner sep=2.5pt, font=\footnotesize},
-  isnote/.style={text=sub, font=\scriptsize, align=center},
-  isline/.style={draw=sub, line width=0.6pt},
-  isarr/.style={draw=sub, line width=0.7pt, -latex},
-}
-
+% Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
 % Classification of IS (Joshi, Ch1 slides p14)
 \newcommand{\figISClass}{%
 \begin{tikzpicture}
