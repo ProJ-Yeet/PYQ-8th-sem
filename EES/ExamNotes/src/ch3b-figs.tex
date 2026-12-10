@@ -1,0 +1,71 @@
+% Ch3 part B (3.2-3.6) diagrams redrawn in TikZ (simple box diagrams; the user
+% allowed recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Run-of-river hydropower scheme (Sir's hydropower notes, components of scheme)
+\newcommand{\figChThreeBHydro}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=1.35cm] (a) at (0,0) {Diversion weir + intake};
+  \node[isbox, text width=1.35cm] (b) at (2.05,0) {Headrace canal / tunnel};
+  \node[isbox, text width=1.35cm] (c) at (4.1,0) {Settling basin + forebay};
+  \node[isbox, text width=1.35cm] (d) at (6.15,-0.9) {Penstock (head $H$)};
+  \node[isgrp, text width=1.55cm] (e) at (8.3,-1.8) {Powerhouse: turbine $\rightarrow$ generator};
+  \node[isbox, text width=1.35cm] (f) at (10.45,-1.8) {Tailrace $\rightarrow$ river};
+  \node[isbox, text width=1.55cm] (g) at (8.3,-0.2) {Transformer $\rightarrow$ grid / load};
+  \draw[isarr] (a) -- (b); \draw[isarr] (b) -- (c); \draw[isarr] (c) -- (d);
+  \draw[isarr] (d) -- (e); \draw[isarr] (e) -- (f); \draw[isarr] (e) -- (g);
+  \node[isnote] at (2.05,-0.75) {gentle slope: little head lost};
+  \node[isnote] at (5.6,-1.75) {steep drop: head made here};
+\end{tikzpicture}}}
+
+% Classification of water turbines (Bikal sir Ch3 session 2; Sir's notes)
+\newcommand{\figChThreeBTurbines}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp] (t) at (3,1.3) {Water turbines};
+  \node[isgrp, text width=3.0cm] (i) at (0.6,0) {Impulse (pressure $\rightarrow$ jet KE in nozzle, runner at atmospheric pressure)};
+  \node[isgrp, text width=3.0cm] (r) at (5.4,0) {Reaction (pressure drop across runner, runner full of water)};
+  \foreach \x/\n in {-0.6/Pelton, 0.6/Turgo, 1.8/Cross-flow}{\node[isbox, text width=1.05cm] at (\x,-1.25) {\n};}
+  \foreach \x/\n in {4.2/Francis, 5.4/Propeller, 6.6/Kaplan}{\node[isbox, text width=1.05cm] at (\x,-1.25) {\n};}
+  \draw[isarr] (t) -- (i); \draw[isarr] (t) -- (r);
+  \node[isnote] at (0.6,-1.95) {high to medium head};
+  \node[isnote] at (5.4,-1.95) {medium to low head, large flow};
+\end{tikzpicture}}}
+
+% Biomass conversion routes (All Chapter Notes 3.5.2; Bikal sir syllabus line)
+\newcommand{\figChThreeBBiomass}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp] (b) at (4.5,1.2) {Biomass};
+  \node[isgrp, text width=2.0cm] (t) at (0,0) {Thermo-chemical};
+  \node[isgrp, text width=2.0cm] (c) at (3,0) {Bio-chemical};
+  \node[isgrp, text width=2.0cm] (p) at (6,0) {Physio-chemical};
+  \node[isgrp, text width=2.0cm] (m) at (9,0) {Physical};
+  \node[isbox, text width=2.4cm] at (0,-1.25) {combustion $\rightarrow$ heat; pyrolysis $\rightarrow$ char, bio-oil, gas; gasification $\rightarrow$ producer gas / syngas; liquefaction $\rightarrow$ fuel oil};
+  \node[isbox, text width=2.4cm] at (3,-1.25) {anaerobic digestion $\rightarrow$ biogas (CH$_4$); fermentation $\rightarrow$ ethanol};
+  \node[isbox, text width=2.4cm] at (6,-1.25) {oil extraction (pressing) + transesterification $\rightarrow$ biodiesel};
+  \node[isbox, text width=2.4cm] at (9,-1.25) {chipping, drying, densification $\rightarrow$ briquettes, pellets};
+  \foreach \n in {t,c,p,m}{\draw[isarr] (b) -- (\n);}
+\end{tikzpicture}}}
+
+% PEM fuel cell (Bikal sir Ch3 session 3, p11; redrawn: deck image renders unlabelled)
+\newcommand{\figChThreeBPem}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[accL, draw=acc] (0,0) rectangle (0.7,3);
+  \fill[acc!35, draw=acc] (0.7,0) rectangle (1.6,3);
+  \fill[accL, draw=acc] (1.6,0) rectangle (2.3,3);
+  \node[isnote, rotate=90] at (0.35,1.5) {anode (Pt catalyst)};
+  \node[isnote, rotate=90, text=ink] at (1.15,2.05) {membrane};
+  \node[isnote, rotate=90] at (1.95,1.5) {cathode (Pt catalyst)};
+  \draw[isarr] (-1.2,2.4) -- node[isnote, above] {H$_2$ in} (0,2.4);
+  \draw[isarr] (3.5,2.4) -- node[isnote, above] {O$_2$ / air in} (2.3,2.4);
+  \draw[isarr] (2.3,0.5) -- (3.1,0.5) node[isnote, right] {H$_2$O + heat out};
+  \draw[isarr] (0.75,0.7) -- node[isnote, above, text=ink] {H$^+$} (1.55,0.7);
+  \draw[isline] (0.35,3) -- (0.35,3.7) -- (0.85,3.7);
+  \draw[isline] (1.45,3.7) -- (1.95,3.7) -- (1.95,3);
+  \node[isbox, minimum width=0.55cm] at (1.15,3.7) {load};
+  \draw[isarr] (0.35,3.25) -- (0.35,3.55);
+  \node[isnote] at (1.15,4.15) {e$^-$ flow anode $\rightarrow$ cathode through the load};
+  \node[isnote, anchor=west, align=left] at (-1.3,-0.45) {anode: H$_2 \rightarrow$ 2H$^+$ + 2e$^-$ \quad cathode: $\tfrac12$O$_2$ + 2H$^+$ + 2e$^-$ $\rightarrow$ H$_2$O};
+\end{tikzpicture}}}

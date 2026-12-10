@@ -1,0 +1,502 @@
+\section{Energy Storage}
+\input{ch5-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Smart grid}: definition, components, use in Nepal: in \textbf{13 of 29} papers, usually [2]--[4], once [6]. The most asked short note of the whole subject.
+  \item \textbf{Forms of energy storage} and why storage is a 21st-century challenge: \textbf{9} papers, up to [8].
+  \item \textbf{Hybrid vehicles}: \textbf{9} papers, [2]--[4].
+  \item \textbf{Super-capacitors}: \textbf{7} papers, plus 4 more asking super-capacitor Vs battery, plus one numerical (82 Ch).
+  \item \textbf{V2G and G2V}: 4 papers, rising in the new course.
+\end{itemize}
+\lead{Marks}
+\begin{itemize}
+  \item 3 hours, 4 marks in the syllabus, but these are short notes: 82 Ba and 80 Bh asked four of them in one question.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Energy is made at one time and used at another: \textbf{storage} bridges the gap.
+  \item Two numbers rank every device: \textbf{energy density} (how much, Wh/kg) and \textbf{power density} (how fast, W/kg).
+  \item Battery: high energy, low power. Super-capacitor: low energy, very high power. Fuel: highest energy.
+  \item Smart grid, EVs and V2G are storage used as part of the grid.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Define (short notes): hybrid vehicles $+$ smart grid $+$ batteries $+$ super-capacitors \m{2 each}.
+  \item Smart grid $+$ super-capacitor \m{2+2}.
+  \item Smart grid $+$ Nepal $+$ V2G Vs G2V \m{6}.
+  \item Lead acid Vs Li-ion $+$ G2V and V2G \m{1+4}.
+  \item Forms of storage $+$ hybrid vehicle \m{4}.
+\end{itemize}}
+
+% ====================================================================
+\T{5.1 Energy storage and its forms}
+
+\Q{Define energy storage; forms of energy storage (storage technologies, latest technologies); why energy storage is necessary; why energy storage became a challenge in the 21st century (complications of storage)}{\m{1+1}\m{4}\m{2+2}\m{2+3}\m{8}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{80 Ch}}, \bo{81 Bh}, 79 Ba, \bo{76 Ch}, 76 Ash, \bo{75 Ch}, 74 Ash, 73 Shr, 72 Ka} \gap$\cdot$\gap variants: ``latest technologies, complications of the storage'' (74 Ash); ``why necessary'' (76 Ash); ``why challenging in this modern era too'' (79 Ba); [8] whole (73 Shr)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Energy storage}: capturing energy produced at one time for use at a later time.
+  \item A storing device is also called an \textbf{accumulator}.
+  \item Charged when it absorbs energy (from RE or the grid) $\rightarrow$ discharged when it gives it back; power converters change the form both ways.
+\end{itemize}}{%
+\lead{Why storage is necessary}
+\begin{itemize}
+  \item Supply and demand do not match in time: solar by day, demand at night.
+  \item \textbf{Solar and wind are intermittent} $\rightarrow$ storage smooths them and keeps supply firm.
+  \item Peak shaving and load levelling: store off-peak energy, release it at peak.
+  \item Backup for outages (UPS, telecom towers, hospitals).
+  \item Portable and mobile power: phones, laptops, vehicles.
+  \item Frequency and voltage support for grid stability.
+  \item Nepal: run-of-river hydro spills energy in the wet season and falls short in the dry season $\rightarrow$ seasonal storage (reservoir and pumped-storage hydro) needed.
+\end{itemize}}
+
+\sbs{%
+\lead{Why it became a challenge in the 21st century}
+\begin{itemize}
+  \item RE share is rising fast $\rightarrow$ far more intermittent energy to store than ever.
+  \item EVs and electronics need storage that is light, compact and fast to charge.
+  \item Electricity is hard to store directly at grid scale: it must be converted (chemical, mechanical, thermal) $\rightarrow$ conversion losses.
+  \item \textbf{Cost}: batteries are still costly per kWh; pumped hydro needs special sites.
+  \item \textbf{Limited energy density} compared with fossil fuel; self-discharge over time.
+  \item \textbf{Limited life}: batteries lose capacity over charge cycles.
+  \item \textbf{Materials}: lithium, cobalt, nickel are scarce and mined with environmental and social harm.
+  \item \textbf{Safety and disposal}: fire, toxic waste (see Ch4 battery hazard).
+\end{itemize}}{%
+\lead{Latest technologies (74 Ash)}
+\begin{itemize}
+  \item Li-ion (and LiFePO$_4$) grid batteries: Hornsdale, Australia, 100~MW / 129~MWh at a wind farm.
+  \item Flow batteries (vanadium redox), sodium-sulphur, solid-state batteries, super-capacitors, green hydrogen, compressed air, gravity storage.
+\end{itemize}}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}X@{}}
+\hrow \thead{Form} & \thead{Examples} \\
+Chemical & hydrogen, biofuels, liquid nitrogen, oxy-hydrogen, hydrogen peroxide \\
+Electrochemical & batteries (lead acid, Ni-Cd, Ni-MH, Li-ion, NaS, metal-air), flow batteries, fuel cells \\
+Electrical & capacitor, super-capacitor, superconducting magnetic energy storage (SMES: energy in the magnetic field of a current in a superconducting coil) \\
+Mechanical & pumped-storage hydro, flywheel, compressed air (CAES), hydraulic accumulator, gravitational (raised mass) \\
+Thermal & hot water tank, molten salt (with solar thermal plants), ice storage, solar pond, storage heater, steam accumulator \\
+Biological & starch (plants), glycogen (animals) \\
+\end{tabularx}
+\end{center}
+
+\Q{Properties (characteristics) of energy storage devices}{\m{2}\m{3}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{81 Ch}}, \bo{82 Bh}} \gap$\cdot$\gap both papers then ask super-capacitor Vs battery (5.5)}
+
+\sbs{%
+\lead{Characteristics (to compare devices)}
+\begin{itemize}
+  \item \textbf{Energy density}: energy stored per unit mass or volume (Wh/kg, Wh/L) $\rightarrow$ high = more energy in less space.
+  \item \textbf{Power density}: how fast it can deliver energy (W/kg).
+  \item \textbf{Discharge time}: how long it releases its stored energy (seconds for a super-capacitor, hours for a battery).
+  \item \textbf{Efficiency}: energy out $\div$ energy in (round trip).
+  \item \textbf{Cycle life}: number of charge and discharge cycles before it wears out.
+  \item \textbf{Self-discharge}: energy lost while idle.
+  \item \textbf{Cost} per kWh, safety, environmental impact.
+\end{itemize}}{%
+\lead{Desired properties (Ch6 deck)}
+\begin{itemize}
+  \item Portable and mobile; light in weight.
+  \item High energy density.
+  \item Long life; fast recharge.
+  \item Low self-discharge.
+  \item Easy to maintain; economic.
+  \item Safe and recyclable \added.
+\end{itemize}}
+
+% ====================================================================
+\T{5.2 Hybrid vehicles, electric vehicles, V2G and G2V}
+
+\Q{Hybrid vehicles (short note, define); working principle; their environmental impacts}{\m{2}\m{2.5}\m{3}\m{4}\m{2+2}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{82 Shr}, 82 Ba, \bo{80 Bh}, \bo{78 Bh}, \bo{76 Ch}, 76 Ash, 75 Ash, \bo{71 Ch}, \bo{70 Ch}} \gap$\cdot$\gap variants: ``briefly describe hybrid vehicle'' after forms of storage (76 Ch); ``describe hybrid vehicle; what is smart grid'' (78 Bh)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Hybrid vehicle}: a vehicle that uses \textbf{two or more distinct power sources} to move.
+  \item Usually a \textbf{hybrid electric vehicle (HEV)}: internal combustion engine (ICE) $+$ electric motor $+$ battery.
+  \item Eg: Toyota Prius, diesel-electric trains.
+  \item Plug-in hybrid (PHEV): bigger battery (5--15~kWh vs about 1~kWh) charged from the grid.
+\end{itemize}
+\lead{Working principle (key technologies)}
+\begin{itemize}
+  \item \textbf{Regenerative braking}: motor works as a generator while braking $\rightarrow$ kinetic energy stored in the battery instead of lost as heat.
+  \item \textbf{Motor assist}: motor adds power for acceleration and hills $\rightarrow$ a smaller, more efficient engine is enough; at low speed the motor alone drives.
+  \item \textbf{Automatic start and stop}: engine shuts off at a stop $\rightarrow$ no idling loss.
+\end{itemize}}{%
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Series}: only the motor drives the wheels; the ICE only turns a generator to charge the battery.
+  \item \textbf{Parallel}: ICE and motor both drive the wheels through a gearbox.
+  \item \textbf{Series-parallel}: a power-split device lets it run on the motor alone, the engine alone, or both.
+\end{itemize}
+\lead{Environmental impact}
+\begin{itemize}
+  \item Positive: less fuel burnt $\rightarrow$ less CO$_2$, CO, NO$_x$, PM; no idling emission; quieter in towns; less dependence on imported oil.
+  \item Negative: battery manufacture and disposal (mining, toxic waste, see Ch4); still burns fossil fuel.
+\end{itemize}
+\lead{Advantages and disadvantages}
+\begin{itemize}
+  \item (+) better mileage, lower emission, regenerative braking, greater range than pure EV, good acceleration, higher resale value.
+  \item (-) costlier to buy, heavier, complex and costly maintenance, high-voltage shock risk in accidents.
+\end{itemize}}
+
+{\centering\figChFiveHybrid\par}
+{\color{sub}\footnotesize\centering Hybrid vehicle configurations (redrawn from the All Chapter Notes, fig 5.1.2).\par}
+
+\Q{Ways to drive electric vehicles; advantages of electric vehicles, especially in the case of Nepal; how an electric vehicle can deliver energy to the grid}{\m{2+3+3}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{76 Ch}} \gap$\cdot$\gap the third part is V2G, below}
+
+\sbs{%
+\lead{Ways to drive an EV}
+\begin{itemize}
+  \item \textbf{Battery EV (BEV)}: battery $+$ motor only, charged from the grid.
+  \item \textbf{Hybrid (HEV)}: ICE $+$ motor; battery charged by the engine and braking.
+  \item \textbf{Plug-in hybrid (PHEV)}: hybrid with a larger battery charged from the grid.
+  \item \textbf{Extended-range EV (EREV)}: motor drives; small engine only runs a generator.
+  \item \textbf{Fuel cell EV}: hydrogen fuel cell makes the electricity.
+  \item \textbf{Grid-fed (collector)}: trolley bus, tram, electric train fed from overhead lines (Kathmandu trolley bus, 1975--2009).
+\end{itemize}}{%
+\lead{Advantages in Nepal}
+\begin{itemize}
+  \item Runs on \textbf{domestic hydroelectricity} $\rightarrow$ cuts petroleum imports, the largest import bill, and the trade deficit.
+  \item Uses \textbf{surplus wet-season and off-peak electricity} that would otherwise spill.
+  \item No tailpipe emission $\rightarrow$ cleaner air in the Kathmandu valley.
+  \item Low running cost per km; few moving parts $\rightarrow$ low maintenance.
+  \item Quiet; regenerative braking suits hilly roads.
+  \item Government support: lower customs and excise on EVs, charging stations by NEA and NOC.
+\end{itemize}
+\lead{Limits}
+\begin{itemize}
+  \item High initial cost, few chargers outside cities, battery disposal, weak distribution grid.
+\end{itemize}}
+
+\Q{V2G and G2V: principles; V2G Vs G2V}{\m{2}\m{1+4}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{81 Ch}}, 81 Ba, \bo{79 Bh}, \bo{76 Ch}} \gap$\cdot$\gap marked self-study in Bikal sir's Ch6 deck \gap$\cdot$\gap variants: ``how can an EV deliver energy to the grid'' (76 Ch); ``V2G Vs G2V'' with smart grid (79 Bh)}
+
+\sbs{%
+\lead{G2V (grid to vehicle)}
+\begin{itemize}
+  \item Power flows from the \textbf{grid into the EV battery}: ordinary charging.
+  \item \textbf{Smart charging}: the charger delays or slows charging to off-peak hours on a price or grid signal $\rightarrow$ no new peak.
+\end{itemize}
+\lead{V2G (vehicle to grid)}
+\begin{itemize}
+  \item A parked, plugged-in EV \textbf{sends energy from its battery back to the grid} when the grid needs it.
+  \item EVs are parked about 95\% of the time $\rightarrow$ a fleet is a large distributed battery.
+  \item Uses: peak shaving, frequency and voltage support, spinning reserve, storing surplus solar and hydro.
+  \item Owner is paid for the energy and service.
+\end{itemize}
+\lead{Three things each vehicle needs for V2G}
+\begin{enumerate}
+  \item A \textbf{power connection} to the grid (bidirectional charger).
+  \item A \textbf{control (logical) connection} to talk to the grid operator.
+  \item \textbf{Precise metering} on board.
+\end{enumerate}}{%
+{\centering\figChFiveVtoG\par}
+{\color{sub}\footnotesize\centering V2G and G2V power and control flow (redrawn from the DR slides).\par}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow & \thead{G2V} & \thead{V2G} \\
+Power & grid $\rightarrow$ EV & EV $\rightarrow$ grid \\
+Charger & one-way & bidirectional \\
+Role & EV is a load & EV is a source, storage \\
+Grid benefit & smart charging fills off-peak valleys & peak shaving, frequency support \\
+Concern & new peak if unmanaged & extra battery wear, needs smart grid \\
+\end{tabularx}
+\end{center}
+\lead{Answer skeleton, [4]}
+\begin{itemize}
+  \item Define G2V and V2G (1 line each), draw the flow.
+  \item Three requirements; 2 benefits; 1 concern.
+\end{itemize}}
+
+% ====================================================================
+\T{5.3 Smart grid systems}
+
+\Q{Smart grid system (short note, define); its components; smart power system; can it be applied in Nepal, and its impact on Nepal's socio-economic development}{\m{2}\m{2.5}\m{3}\m{4}\m{6}}
+{\color{sub}\footnotesize \tS{13} \gap \yr{\texttt{82 Shr}, \bo{83 Bh}, 82 Ba, \bo{81 Bh}, 81 Ba, \bo{80 Bh}, 80 Ba, \bo{79 Bh}, \bo{78 Bh}, \bo{74 Ch}, \bo{71 Ch}, 71 Shr, \bo{69 Ch}} \gap$\cdot$\gap variants: ``smart power system'' (81 Ba); ``and its components'' (83 Bh); ``impact on Nepal's socio-economic development'' (80 Ba); ``can it be applied in Nepal'' [6] (79 Bh); with super-capacitor (69 Ch), with types of batteries (71 Shr)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Smart grid}: an electricity network that uses \textbf{sensors, two-way communication, automation and computers} to monitor its own power flow and adjust to changing conditions.
+  \item It reconfigures the network itself and controls connected demand and generation.
+  \item Old grid: one-way power, one-way (or no) information, utility does not know when power is used.
+  \item Smart grid: two-way power (prosumers with rooftop solar, EVs) $+$ two-way information.
+\end{itemize}
+\lead{Components}
+\begin{itemize}
+  \item \textbf{Smart meters} (advanced metering infrastructure): real-time use and price data both ways.
+  \item \textbf{Sensors and PMUs} on lines and substations.
+  \item \textbf{Communication network} (fibre, RF, PLC, cellular).
+  \item \textbf{Control centre}: SCADA, distribution management, data analytics.
+  \item \textbf{Automated switches and feeders} for self-healing.
+  \item \textbf{Distributed generation} (solar, wind, micro hydro) and \textbf{storage} (batteries, EVs).
+  \item \textbf{Smart appliances} and demand response programmes.
+\end{itemize}}{%
+{\centering\figChFiveGrid\par}
+{\color{sub}\footnotesize\centering Smart grid: power and information both ways (redrawn from the All Chapter Notes and DR slides).\par}
+\lead{Characteristics (attributes)}
+\begin{itemize}
+  \item \textbf{Self-healing}: detects, isolates and restores faults automatically $\rightarrow$ shorter outages.
+  \item \textbf{Consumer participation}: real-time price information, demand response shifts the peak.
+  \item \textbf{Accommodates all generation and storage} options, including RE.
+  \item \textbf{Resists attack}: cyber and physical security.
+  \item \textbf{Power quality} for the digital economy.
+  \item \textbf{Optimises assets}: equipment works only as hard as needed.
+  \item Must be more reliable, secure, economic, efficient, environment-friendly and safe.
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Reliability, fewer and shorter blackouts.
+  \item Easy integration of renewables.
+  \item Lower losses and cost; accurate bills, no manual meter reading.
+  \item Lower carbon footprint.
+\end{itemize}}
+
+\sbs{%
+\lead{Can it be applied in Nepal? Yes, in stages \added}
+\begin{itemize}
+  \item NEA already uses smart meters (Kathmandu, from 2021), SCADA at the load dispatch centre and time-of-day tariffs.
+  \item Needs: smart meters everywhere, automation of distribution, communication backbone, trained staff, cyber security, investment.
+  \item Barriers: cost, old distribution network, high losses and electricity theft, low digital literacy, weak policy.
+\end{itemize}
+\lead{Impact on Nepal's socio-economic development}
+\begin{itemize}
+  \item Cuts technical and non-technical losses (theft) $\rightarrow$ more revenue for NEA.
+  \item Uses surplus hydro: shifts demand to off-peak, supports EV charging and electric cooking $\rightarrow$ fewer fuel imports.
+  \item Integrates rooftop solar and mini grids $\rightarrow$ rural access.
+  \item Reliable supply attracts industry $\rightarrow$ jobs.
+  \item Enables cross-border power trade with India and Bangladesh.
+\end{itemize}}{%
+\lead{Smart power system (81 Ba)}
+\begin{itemize}
+  \item Same idea across the whole chain: smart generation, transmission (wide-area monitoring), distribution (automation) and consumption (smart meters, smart homes).
+\end{itemize}
+\lead{Smart grid milestones (Ch6 deck)}
+\begin{itemize}
+  \item Consumer enablement.
+  \item Advanced distribution operations.
+  \item Advanced transmission operations.
+  \item Advanced asset management.
+\end{itemize}
+\lead{Answer skeleton, [6] (79 Bh)}
+\begin{itemize}
+  \item Define smart grid; draw the figure.
+  \item 4 components, 3 characteristics.
+  \item Nepal: what exists, what is needed, 2 barriers.
+  \item V2G Vs G2V in 3 rows (5.2).
+\end{itemize}}
+
+\Q{Load shedding Vs load shifting method (short note)}{\m{2}}
+{\color{sub}\footnotesize \yr{76 Ash}}
+
+\sbs{%
+\lead{Load shedding}
+\begin{itemize}
+  \item Utility \textbf{cuts supply} to some areas on a schedule when demand exceeds supply.
+  \item Demand is lost; customers suffer (Nepal had up to 18 hours a day until 2016--17).
+  \item Supply-side, forced, last resort.
+\end{itemize}}{%
+\lead{Load shifting}
+\begin{itemize}
+  \item Demand is \textbf{moved from peak to off-peak} hours, not cut: water pumping, EV charging, heating at night.
+  \item Encouraged by time-of-day tariffs, smart meters, storage.
+  \item Demand-side, voluntary; no energy lost; flattens the load curve.
+\end{itemize}}
+
+% ====================================================================
+\T{5.4 Batteries}
+
+\Q{Battery (define); working principle of any one type; types of batteries}{\m{2}\m{4}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{80 Bh}, 71 Shr, 70 Asa}}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Battery}: one or more \textbf{electrochemical cells} that convert stored chemical energy into electrical energy.
+  \item Each cell: \textbf{anode} (negative), \textbf{cathode} (positive), \textbf{electrolyte} that lets ions move, \textbf{separator} that stops the electrodes touching.
+\end{itemize}
+\lead{Principle of operation}
+\begin{itemize}
+  \item \textbf{Redox reactions}: oxidation at the anode releases electrons $\rightarrow$ they flow through the external load to the cathode, where reduction takes them in.
+  \item Ions move through the electrolyte inside to balance charge $\rightarrow$ EMF across the terminals.
+  \item Recharging pushes current the other way $\rightarrow$ reactions reverse.
+\end{itemize}}{%
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Primary} (single use): alkaline, carbon-zinc, button cells.
+  \item \textbf{Secondary} (rechargeable): lead acid, Ni-Cd, Ni-MH, Li-ion, Li-polymer.
+  \item Advanced: flow (vanadium redox), sodium-sulphur (NaS, molten, high temperature), metal-air (zinc-air).
+\end{itemize}}
+
+\sbs{%
+\lead{Working of a lead acid battery (worked type)}
+\begin{itemize}
+  \item Electrodes: lead (Pb) negative and lead dioxide (PbO$_2$) positive; electrolyte about 35\% sulphuric acid, 65\% water; about 2~V per cell (2.14~V), six cells for 12~V.
+  \item Discharge: Pb $+$ PbO$_2$ $+$ 2H$_2$SO$_4$ $\rightarrow$ 2PbSO$_4$ $+$ 2H$_2$O $\rightarrow$ acid gets weaker (specific gravity falls).
+  \item Charge: reaction reverses, PbSO$_4$ $\rightarrow$ Pb and PbO$_2$, acid restored.
+  \item Left discharged $\rightarrow$ PbSO$_4$ hardens into crystals (\textbf{sulphation}) $\rightarrow$ capacity lost.
+  \item Overcharge $\rightarrow$ water splits into H$_2$ and O$_2$ (\textbf{gassing}, explosive).
+  \item Types: flooded (wet, vented) and VRLA (sealed: gel, AGM).
+  \item Service: starting (SLI, high current, shallow), deep cycle (up to 80\% discharge; solar), marine (in between).
+\end{itemize}}{%
+\lead{Battery parameters}
+\begin{itemize}
+  \item Capacity (Ah); energy (Wh) $=$ Ah $\times$ V.
+  \item \textbf{DOD}: \% of capacity used; \textbf{SOC}: \% remaining.
+  \item \textbf{C-rate}: discharge current $\div$ capacity; 1C empties it in 1 hour (1.6~Ah at 1C = 1.6~A, at 2C = 3.2~A).
+\end{itemize}}
+
+\Q{Lead acid Vs lithium-ion battery (short note)}{\m{1}\m{3}}
+{\color{sub}\footnotesize \yr{\texttt{82 Shr}, 81 Ba}}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}XX@{}}
+\hrow \thead{Point} & \thead{Lead acid} & \thead{Lithium-ion} \\
+Chemistry & Pb, PbO$_2$, sulphuric acid & lithium metal oxide or LiFePO$_4$ cathode, graphite anode, lithium salt electrolyte \\
+Cell voltage & about 2~V & 3.2--3.7~V \\
+Energy density & low, 25--45~Wh/kg & high, 100--250~Wh/kg \\
+Efficiency & 60--90\% & 90--100\% \\
+Cycle life & 300--1,500 & 1,000--5,000 \\
+Depth of discharge & 50\% recommended & 80--100\% \\
+Self-discharge & 2--5\% per month & 1--3\% per month \\
+Maintenance & topping up (flooded) & none; needs a BMS \\
+Cost & cheapest per kWh & costlier, falling fast \\
+Hazard & toxic lead, corrosive acid, H$_2$ gas & fire and thermal runaway; less toxic \\
+Use & car starting, UPS, solar home systems & phones, laptops, EVs, grid storage \\
+\end{tabularx}
+\end{center}
+
+% ====================================================================
+\T{5.5 Super-capacitors}
+
+\Q{Super-capacitors (define, explain); how they can be used for energy storage and how they work +Fig; why super-capacitors are so important}{\m{2}\m{2.5}\m{3}\m{1+1+3}}
+{\color{sub}\footnotesize \tF{7} \gap \yr{82 Ba, 81 Ba, \bo{80 Bh}, 79 Ba, \bo{78 Bh}, \bo{75 Ch}, \bo{69 Ch}} \gap$\cdot$\gap variants: ``how a supercapacitor can be used as an energy storage device'' (75 Ch); ``why so important'' (78 Bh); with smart grid (69 Ch)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item \textbf{Super-capacitor} (ultracapacitor, electric double-layer capacitor, EDLC): a capacitor with very high capacitance, up to thousands of farads at 1.2--10~V.
+  \item Stores energy \textbf{electrostatically}, by separating charge at the electrode-electrolyte interface: \textbf{no chemical reaction}.
+  \item Stores 10--100 times more energy per mass than an electrolytic capacitor; charges and discharges far faster than a battery.
+\end{itemize}}{%
+{\centering\figChFiveSupercap\par}
+{\color{sub}\footnotesize\centering Super-capacitor: two double layers in series (redrawn from the DR slides).\par}}
+
+\sbs{%
+\lead{Construction}
+\begin{itemize}
+  \item Two \textbf{porous carbon} electrodes (activated carbon: huge surface area), on metal \textbf{current collectors}.
+  \item \textbf{Electrolyte} with free ions between them.
+  \item An ion-permeable \textbf{separator} keeps the electrodes apart.
+  \item Cells stacked in series for higher voltage.
+\end{itemize}
+\lead{Formulas}
+\begin{itemize}
+  \item $Q = CV$, \quad $C = \dfrac{\varepsilon A}{d}$, \quad $E = \tfrac{1}{2}CV^2$.
+  \item Huge $A$ (porous carbon) $+$ tiny $d$ (angstroms) $\rightarrow$ huge $C$.
+\end{itemize}}{%
+\lead{Working}
+\begin{itemize}
+  \item Voltage applied $\rightarrow$ positive electrode attracts negative ions; negative electrode attracts positive ions.
+  \item A layer of ions forms on each electrode surface, facing the opposite charge in the carbon: the \textbf{double layer}.
+  \item Charge separation of only a few angstroms over a huge area $\rightarrow$ very high capacitance.
+  \item Discharge: ions drift back into the electrolyte, electrons flow through the load.
+\end{itemize}
+\lead{Why important (uses)}
+\begin{itemize}
+  \item Charges and discharges in seconds; up to a million cycles; works below freezing; 85--98\% efficient.
+  \item Regenerative braking in EVs, buses and trams; burst power for acceleration.
+  \item Smoothing short fluctuations of solar and wind output; grid frequency support.
+  \item Backup for memory and short outages; camera flash; cranes and elevators.
+\end{itemize}}
+
+
+\Q{Can a super-capacitor replace (be an alternative to) a battery or a lead acid battery; justify; battery Vs super-capacitor; advantages and disadvantages of super-capacitors over normal batteries}{\m{2}\m{4}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{\bo{79 Ch}}, \bo{82 Bh}, 80 Ba}}
+
+\sbs{%
+\lead{Advantages over batteries (80 Ba)}
+\begin{itemize}
+  \item Very fast charge and discharge; high power density.
+  \item Almost unlimited cycle life $\rightarrow$ low maintenance.
+  \item High efficiency; works in extreme cold.
+  \item No toxic metals or acid; no thermal runaway.
+\end{itemize}
+\lead{Disadvantages}
+\begin{itemize}
+  \item Low energy density: about 10 times bigger than a battery for the same energy.
+  \item High self-discharge: cannot hold charge for days.
+  \item Linearly falling voltage; low voltage per cell $\rightarrow$ series stacks with balancing.
+  \item High cost per kWh stored.
+\end{itemize}}{%
+\lead{Can it replace a (lead acid) battery? Verdict}
+\begin{itemize}
+  \item \textbf{Not fully, today}: for long-duration storage (a night of solar, hours of backup) its energy density is far too low and it self-discharges.
+  \item \textbf{Yes, where power matters more than energy}: engine starting, regenerative braking, short backup, smoothing spikes; it outlasts lead acid by many times.
+  \item \textbf{Best together}: battery for energy $+$ super-capacitor for power peaks $\rightarrow$ the battery lives longer (hybrid storage in EVs and solar systems).
+  \item The 82 Ch numerical below shows the gap: an AA cell stores 450 times more energy than a 12~F super-capacitor.
+\end{itemize}
+\lead{Answer skeleton, [4]}
+\begin{itemize}
+  \item 3--4 rows of the table.
+  \item Verdict: replaces for power jobs, not for energy jobs; best as a hybrid.
+\end{itemize}}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}XX@{}}
+\hrow \thead{Point} & \thead{Battery} & \thead{Super-capacitor} \\
+Storage & chemical (redox reaction) & electrostatic (double layer), no reaction \\
+Energy density & high, 30--250~Wh/kg & low, about 1--10~Wh/kg \\
+Power density & low to medium & very high \\
+Charge time & hours & seconds \\
+Cycle life & hundreds to a few thousand & hundreds of thousands to a million \\
+Efficiency & 60--95\% & 85--98\% \\
+Voltage on discharge & nearly flat & falls linearly $\rightarrow$ needs a DC-DC converter; easy SOC reading \\
+Self-discharge & low & high \\
+Temperature & poor in cold & works well below 0~$^\circ$C \\
+Hazard & toxic metals, acid, fire & low toxicity, safer \\
+\end{tabularx}
+\end{center}
+
+\Q{Super-capacitor stored energy compared with an AA battery (numerical)}{\m{4}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{82 Ch}}}}
+
+\begin{asked}{2082 Chaitra \textperiodcentered{} Q6 \textperiodcentered{} [4]}
+A 12 F super capacitor charged to 2 V is used as an energy storage element. Determine its stored energy and compare it with the energy capacity of a typical alkaline AA battery of 1.5 V, 2000 mAh. (Given 1 Wh = 3600 J).
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item Super-capacitor: $C = 12$~F, $V = 2$~V.
+  \item AA battery: $V = 1.5$~V, capacity $= 2000$~mAh $= 2$~Ah.
+  \item $1$~Wh $= 3600$~J.
+\end{itemize}
+\lead{Step 1: energy in the super-capacitor}
+\begin{itemize}
+  \item Formula: $E_C = \tfrac{1}{2}CV^2$ (energy of a charged capacitor).
+  \item $E_C = \tfrac{1}{2} \times 12 \times 2^2 = \tfrac{1}{2} \times 12 \times 4 = 24$~J.
+  \item In Wh: $24 \div 3600 = 0.00667$~Wh $= 6.67$~mWh.
+\end{itemize}}{%
+\lead{Step 2: energy in the AA battery}
+\begin{itemize}
+  \item Formula: $E_B = V \times$ capacity (Wh $=$ V $\times$ Ah).
+  \item $E_B = 1.5 \times 2 = 3$~Wh.
+  \item In joules: $3 \times 3600 = 10{,}800$~J.
+\end{itemize}
+\lead{Step 3: compare}
+\begin{itemize}
+  \item Ratio $= E_B \div E_C = 10{,}800 \div 24 = 450$.
+  \item The AA battery stores \textbf{450 times} the energy of the super-capacitor.
+  \item But the super-capacitor can deliver its 24~J in a second or two and survive far more cycles: power, not energy, is its job.
+\end{itemize}}
+\ans{$E_C = 24$~J ($6.67$~mWh); $E_B = 3$~Wh $= 10{,}800$~J; the AA battery holds 450 times more energy.}

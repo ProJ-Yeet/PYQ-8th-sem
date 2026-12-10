@@ -1,0 +1,606 @@
+\section*{3. Renewable Energy Sources: Numerical Problems \& Solutions}
+\input{ch3-num-figs}
+
+{\color{sub}\footnotesize Three kinds of numerical are set, all from Ch3 (and the EX 757 Ch4 it absorbs): \textbf{solar PV system design} (\tF{6}: every EX 757 paper, plus 81 Ba), \textbf{hydropower output} (\tF{3}: 72 Ka, 80 Ba, \bo{82 Bh}) and \textbf{wind turbine power} (\tF{3}: \texttt{\bo{80 Ch}}, 82 Ba, \bo{83 Bh}). Thirteen problems, every one worked in full. Every value here is recomputed by \code{verify.py}.}
+
+\T{The formulas everything here is built on}
+
+\sbs{%
+\lead{Solar PV system (Bikal sir's Ch4 deck, slides 17--25)}
+\begin{itemize}
+  \item Load: $E = \sum (\text{W} \times \text{qty} \times \text{h})$ in Wh/day.
+  \item AC loads through an inverter: $E_{DC} = E_{AC}/\eta_{inv}$.
+  \item Daily Ah $= E_{DC} / V_{sys}$.
+  \item Array current: $I_{array} = \dfrac{\text{Daily Ah}}{\text{PSH} \times f_d \times \eta_c}$.
+  \item Modules in parallel: $N_P = I_{array}/I_{mp}$, rounded \textbf{up}.
+  \item Modules in series: $N_S = V_{sys}/V_{nom,module}$, rounded up.
+  \item Battery: $C_B = \dfrac{E_{DC} \times N_A}{V_{sys} \times \text{DOD} \times \eta_B}$ (Ah at $V_{sys}$).
+  \item Battery bank: series $= V_{sys}/V_{batt}$, parallel $= C_B/C_{unit}$ rounded up.
+  \item Controller: $I_{L,max} = P_T/V_{sys}$ ($P_T$ = total connected DC load). Rating $\ge 2 I_{L,max}$ on the load side and $\ge 2 \times N_P I_{sc}$ on the array side.
+  \item Inverter: $P_{inv} = \dfrac{P_{load}}{\text{pf} \times \eta_{inv}}$ (VA), next standard size up.
+\end{itemize}}{%
+\lead{Hydropower}
+\begin{itemize}
+  \item $P = \rho g Q H \eta$ (W), with $Q$ in m$^3$/s (1000 l/s $=$ 1 m$^3$/s) and $H$ in m.
+  \item Gross head = level difference intake to powerhouse; net head = gross head minus losses.
+  \item Energy $=$ $P \times$ hours run.
+\end{itemize}
+\lead{Wind}
+\begin{itemize}
+  \item Power in the wind: $P_w = \tfrac{1}{2}\rho A v^3$, $A = \pi r^2$, $r$ = blade length $= D/2$.
+  \item Turbine output: $P = C_p \times \tfrac{1}{2}\rho A v^3$; $C_p \le 16/27 = 0.593$ (Betz limit).
+  \item With a drivetrain efficiency $\eta$: $P = \eta \times \tfrac{1}{2}\rho A v^3$ when $\eta$ is given as overall.
+\end{itemize}
+\lead{Units}
+\begin{itemize}
+  \item 1 kWh $=$ 1000 Wh; 1 GWh $=$ $10^6$ kWh; a year $=$ 8760 h.
+\end{itemize}}
+
+\sbs{%
+\lead{Assumptions used in every PV problem (state them in the exam)}
+\begin{itemize}
+  \item Derating factor $f_d = 0.9$, coulombic efficiency $\eta_c = 0.95$ (Ch4 deck slide 19); so $\text{PSH} \times 0.855$.
+  \item Battery: DOD $= 0.8$, $\eta_B = 0.8$ unless the paper gives them (slide 20).
+  \item Inverter: $\eta_{inv} = 0.9$, pf $= 0.8$ unless given.
+  \item Days of autonomy $N_A = 2$ when the paper is silent (every paper that gives it says 2).
+  \item Battery unit: 12 V, 100 Ah for small banks; 12 V, 200 Ah when $C_B$ passes 500 Ah.
+\end{itemize}}{%
+\lead{Assumed modules}
+\begin{itemize}
+  \item \textbf{Module A}, 100 Wp, 12 V nominal: $V_{mp} = 17.8$ V, $I_{mp} = 5.62$ A, $V_{oc} = 21.3$ V, $I_{sc} = 6.07$ A (DR sizing sheet). Used for 12 V and 24 V systems and small 48 V ones.
+  \item \textbf{Module B}, 330 Wp, 24 V nominal: $V_{mp} = 37.6$ V, $I_{mp} = 8.78$ A, $V_{oc} = 46.0$ V, $I_{sc} = 9.33$ A (typical 72-cell datasheet) \added. Used for the large 48 V systems so the module count stays practical.
+\end{itemize}
+{\color{sub}\footnotesize Many texts (and the DR sizing sheet) size the controller with a 1.25 safety factor instead of 2. Either is accepted if you state it. Bikal sir's slide uses 2.}}
+
+\sbs{%
+\lead{DC system layout (draw this for every 12 V DC design)}
+\figNumDC}{%
+\lead{AC system layout (loads at 220 V AC, or 48 V systems with AC output)}
+\figNumAC}
+
+{\color{sub}\footnotesize \textbf{Slide correction.} The worked example on Ch4 slides 29--32 (950 W for 24 h, 48 V, 3 days autonomy) puts one 12 V battery in the denominator: $C_B = 22800 \times 3/(12 \times 0.8 \times 0.8) = 8906.25$ Ah, then divides by 300 Ah and prints 59.375; the quotient is 29.6875. Sized at the system voltage, as above: $C_B = 22800 \times 3/(48 \times 0.64) = 2226.56$ Ah at 48 V, which is the same energy as 8906.25 Ah at 12 V. The same example sets $N_S = 48/17.7 = 2.71 \rightarrow 3$ from $V_{mp}$; three 12 V-nominal modules cannot fully charge a 48 V bank, so use $N_S = 48/12 = 4$.\par}
+
+%=====================================================================
+\T{A. Solar PV system design}
+
+%---------------------------------------------------------------------
+\T{Problem 1: rooftop PV for telecom equipment, 48 V with AC output (82 Ch)}
+
+\begin{asked}{2082 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q4 \textperiodcentered{} [8]}
+Design a solar PV roof top system to supply a power to telecommunication equipment and other accessories as indicated in table below. The system voltage is 48V DC but needs AC as output since the system has a utility room. The peak sun hour is 4.5 hours, number of autonomy day required is 2 days, depth of discharge (DOD) is 70\%, battery and inverter efficiencies are 85\% and 93\% respectively.
+
+\vspace{2pt}
+{\footnotesize\begin{tabular}{@{}rllll@{}}
+\hrow SN & Appliances & Quantity & Operation Time (hours) & Power (W) \\
+1 & LED Bulb (Type 1) & 1 & 24 & 5 \\
+2 & LED Bulb (Type 2) & 2 & 5 AM to 8 AM, 6 PM to 10 PM & 11 \\
+3 & Router & 1 & 24 & 13 \\
+4 & Phone Charger & 1 & 6 PM to 8 PM & 33 \\
+5 & Telecommunication equipment & 1 & 24 & 1200 \\
+\end{tabular}}
+\vspace{2pt}
+
+Draw a simplified layout of the system and
+\begin{enumerate}[label=\alph*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item Calculate daily load in Wh and peak power demand in W.
+  \item Calculate sizing of PV array with module peak power 330Wp.
+  \item Calculate battery sizing.
+\end{enumerate}
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $V_{sys} = 48$ V DC, AC output through an inverter.
+  \item PSH $= 4.5$ h, $N_A = 2$, DOD $= 0.7$, $\eta_B = 0.85$, $\eta_{inv} = 0.93$.
+  \item Module: 330 Wp $\rightarrow$ Module B ($I_{mp} = 8.78$ A, 24 V nominal).
+\end{itemize}
+\lead{Step 1 (a): hours each load runs}
+\begin{itemize}
+  \item LED type 2: 5--8 AM $= 3$ h, 6--10 PM $= 4$ h $\rightarrow$ \textbf{7 h}.
+  \item Charger: 6--8 PM $\rightarrow$ \textbf{2 h}.
+\end{itemize}
+\lead{Step 2 (a): daily load}
+{\footnotesize\begin{tabular}{@{}lrrrr@{}}
+\hrow Load & W & Qty & h & Wh/day \\
+LED type 1 & 5 & 1 & 24 & 120 \\
+LED type 2 & 11 & 2 & 7 & 154 \\
+Router & 13 & 1 & 24 & 312 \\
+Phone charger & 33 & 1 & 2 & 66 \\
+Telecom equipment & 1200 & 1 & 24 & 28800 \\
+\hrow Total (AC side) & & & & \textbf{29452} \\
+\end{tabular}}
+\lead{Step 3 (a): peak demand}
+\begin{itemize}
+  \item Every load is on together only from 6 PM to 8 PM.
+  \item $5 + 2 \times 11 + 13 + 33 + 1200 = $ \textbf{1273 W}.
+\end{itemize}
+\ans{Daily load \mk{29452 Wh} (AC); peak demand \mk{1273 W}.}}{%
+\lead{Step 4 (b): energy the DC side must supply}
+\begin{itemize}
+  \item Every load goes through the inverter $\rightarrow$ $E_{DC} = 29452/0.93 = $ \textbf{31668.82 Wh}.
+  \item Daily Ah $= 31668.82/48 = $ \textbf{659.77 Ah}.
+\end{itemize}
+\lead{Step 5 (b): array}
+\begin{itemize}
+  \item $I_{array} = 659.77/(4.5 \times 0.9 \times 0.95) = 659.77/3.8475 = $ \textbf{171.48 A}.
+  \item $N_P = 171.48/8.78 = 19.53 \rightarrow$ \textbf{20}.
+  \item $N_S = 48/24 = $ \textbf{2}.
+  \item Modules $= 20 \times 2 = 40$; array $= 40 \times 330 = 13200$ Wp.
+\end{itemize}
+\ans{\mk{40 modules of 330 Wp} (2 in series $\times$ 20 strings) $=$ \mk{13.2 kWp}.}
+\lead{Step 6 (c): battery}
+\begin{itemize}
+  \item $C_B = \dfrac{31668.82 \times 2}{48 \times 0.7 \times 0.85} = \dfrac{63337.63}{28.56} = $ \textbf{2217.70 Ah} at 48 V.
+  \item 12 V, 200 Ah units: series $= 48/12 = 4$, parallel $= 2217.70/200 = 11.09 \rightarrow 12$.
+\end{itemize}
+\ans{\mk{2217.70 Ah at 48 V}: \mk{48 batteries} of 12 V, 200 Ah (4 series $\times$ 12 parallel).}
+\lead{Inverter (not asked, one line)}
+\begin{itemize}
+  \item $1273/(0.8 \times 0.93) = 1711.02$ VA $\rightarrow$ 2 kVA, 48 V input.
+\end{itemize}
+\lead{Layout}
+\begin{itemize}
+  \item Draw the AC system figure above: 2 $\times$ 20 array $\rightarrow$ controller $\rightarrow$ 48 V bank (4 $\times$ 12) $\rightarrow$ 2 kVA inverter $\rightarrow$ AC loads.
+\end{itemize}}
+
+{\color{sub}\footnotesize Check by energy (an MPPT controller uses the full 330 Wp): $31668.82/(4.5 \times 0.855 \times 330) = 24.94 \rightarrow 25$ modules. The current method above assumes a PWM controller that holds the array at battery voltage, so each module gives only $8.78 \times 24 \approx 211$ W; that is why it needs 40. The current method is the one taught, so write that one.\par}
+
+%---------------------------------------------------------------------
+\T{Problem 2: household loads on a 12 V system (81 Ch)}
+
+\begin{asked}{2081 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q5 \textperiodcentered{} [4$\times$2]}
+Design a solar PV system to run various devices with the quantity, power rating and operating hours as indicated in the following table:
+
+\vspace{2pt}
+{\footnotesize\begin{tabular}{@{}rllll@{}}
+\hrow S.N. & Description & Quantity & Power Rating (W) & Operating Hours (per day) \\
+1 & LED bulb & 2 & 7 & 10 \\
+2 & Television 35" & 1 & 40 & 4 \\
+3 & Laptop & 1 & 65 & 4 \\
+4 & Router & 1 & 12 & 24 \\
+5 & Cellphone Charger & 2 & 25 & 2 \\
+\end{tabular}}
+\vspace{2pt}
+
+Assuming Peak Sun of 4.5 hours, days of autonomy = 2, deep cycle battery with 90\% efficiency, system voltage to be 12 V, draw a simplified layout of the system and calculate
+\begin{enumerate}[label=\alph*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item Daily load in Ah
+  \item Sizing of PV array (assume suitable module)
+  \item Battery Sizing
+\end{enumerate}
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $V_{sys} = 12$ V, PSH $= 4.5$ h, $N_A = 2$, $\eta_B = 0.9$.
+  \item Assume DOD $= 0.8$ (deep cycle), Module A.
+  \item Assume every load runs on 12 V DC (DC TV, laptop on a 12 V adapter) $\rightarrow$ no inverter. If they were 220 V AC, divide the Wh by 0.9.
+\end{itemize}
+\lead{Step 1 (a): daily load}
+{\footnotesize\begin{tabular}{@{}lrrrr@{}}
+\hrow Load & W & Qty & h & Wh/day \\
+LED bulb & 7 & 2 & 10 & 140 \\
+TV 35" & 40 & 1 & 4 & 160 \\
+Laptop & 65 & 1 & 4 & 260 \\
+Router & 12 & 1 & 24 & 288 \\
+Phone charger & 25 & 2 & 2 & 100 \\
+\hrow Total & & & & \textbf{948} \\
+\end{tabular}}
+\begin{itemize}
+  \item Daily Ah $= 948/12 = $ \textbf{79 Ah}.
+\end{itemize}
+\ans{Daily load \mk{948 Wh = 79 Ah/day}.}}{%
+\lead{Step 2 (b): array}
+\begin{itemize}
+  \item $I_{array} = 79/(4.5 \times 0.9 \times 0.95) = 79/3.8475 = $ \textbf{20.53 A}.
+  \item $N_P = 20.53/5.62 = 3.65 \rightarrow$ \textbf{4}; $N_S = 12/12 = $ \textbf{1}.
+\end{itemize}
+\ans{\mk{4 modules of 100 Wp} in parallel $=$ \mk{400 Wp}.}
+\lead{Step 3 (c): battery}
+\begin{itemize}
+  \item $C_B = \dfrac{948 \times 2}{12 \times 0.8 \times 0.9} = \dfrac{1896}{8.64} = $ \textbf{219.44 Ah}.
+  \item 12 V, 100 Ah units: parallel $= 219.44/100 = 2.19 \rightarrow 3$; series $= 1$.
+\end{itemize}
+\ans{\mk{219.44 Ah at 12 V}: \mk{3 batteries} of 12 V, 100 Ah in parallel (300 Ah).}
+\lead{Layout}
+\begin{itemize}
+  \item DC system figure: 4 modules in parallel $\rightarrow$ 12 V controller $\rightarrow$ DC loads; 3 batteries in parallel on the controller.
+  \item Controller for the drawing: $I_{L,max} = 181/12 = 15.08$ A $\rightarrow$ load side $\ge 30.17$ A; array side $\ge 2 \times 4 \times 6.07 = 48.56$ A $\rightarrow$ a 12 V, 50 A controller.
+\end{itemize}}
+
+%---------------------------------------------------------------------
+\T{Problem 3: 1000 W telecom equipment, 48 V DC (80 Ch)}
+
+\begin{asked}{2080 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q5 \textperiodcentered{} [1+2+2+1+2]}
+Design a Solar PV system to supply a constant power for telecommunication equipment of 1000 Watt for 24 hours a day. The operating voltage of equipment is 48V DC. Given peak sun hour is 4 hours and DOA 2 days. Assume other suitable data whenever is necessary.
+While designing your system,
+\begin{enumerate}[label=\alph*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item Calculate daily load in Ah.
+  \item Calculate sizing of PV array.
+  \item Calculate battery sizing.
+  \item Calculate the size of charge controller.
+  \item Draw a simplified layout of the system.
+\end{enumerate}
+{\color{sub}\scriptsize ``DOA'' as printed: days of autonomy.}
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item 1000 W for 24 h, $V_{sys} = 48$ V DC, PSH $= 4$ h, $N_A = 2$.
+  \item Assume DOD $= 0.8$, $\eta_B = 0.8$, Module B.
+\end{itemize}
+\lead{Step 1 (a): daily load}
+\begin{itemize}
+  \item $E = 1000 \times 24 = $ \textbf{24000 Wh}.
+  \item Daily Ah $= 24000/48 = $ \textbf{500 Ah}.
+\end{itemize}
+\ans{\mk{500 Ah/day} (24000 Wh).}
+\lead{Step 2 (b): array}
+\begin{itemize}
+  \item $I_{array} = 500/(4 \times 0.9 \times 0.95) = 500/3.42 = $ \textbf{146.20 A}.
+  \item $N_P = 146.20/8.78 = 16.65 \rightarrow$ \textbf{17}; $N_S = 48/24 = $ \textbf{2}.
+\end{itemize}
+\ans{\mk{34 modules of 330 Wp} (2 series $\times$ 17 strings) $=$ \mk{11.22 kWp}.}
+{\color{sub}\footnotesize With Module A instead: $N_P = 146.20/5.62 = 26.01 \rightarrow 27$, $N_S = 4$, 108 modules (10.8 kWp).\par}}{%
+\lead{Step 3 (c): battery}
+\begin{itemize}
+  \item $C_B = \dfrac{24000 \times 2}{48 \times 0.8 \times 0.8} = \dfrac{48000}{30.72} = $ \textbf{1562.5 Ah} at 48 V.
+  \item 12 V, 200 Ah units: series 4, parallel $= 1562.5/200 = 7.81 \rightarrow 8$.
+\end{itemize}
+\ans{\mk{1562.5 Ah at 48 V}: \mk{32 batteries} of 12 V, 200 Ah (4 series $\times$ 8 parallel).}
+\lead{Step 4 (d): charge controller}
+\begin{itemize}
+  \item $I_{L,max} = 1000/48 = $ \textbf{20.83 A} $\rightarrow$ load side $\ge 2 \times 20.83 = 41.67$ A.
+  \item Array side $\ge 2 \times N_P I_{sc} = 2 \times 17 \times 9.33 = $ \textbf{317.22 A}.
+\end{itemize}
+\ans{48 V controller(s) rated \mk{$\ge$ 317.22 A} input, \mk{$\ge$ 41.67 A} load; in practice the array is split over several units (eg 4 $\times$ 100 A).}
+\lead{Step 5 (e): layout}
+\begin{itemize}
+  \item DC system figure: 2 $\times$ 17 array $\rightarrow$ 48 V controller $\rightarrow$ telecom equipment; 4 $\times$ 8 bank on the controller.
+\end{itemize}}
+
+%---------------------------------------------------------------------
+\T{Problem 4: router and four LEDs, 12 V DC (82 Shr)}
+
+\begin{asked}{2082 Shrawan \textperiodcentered{} EX 757, Back \textperiodcentered{} Q6 \textperiodcentered{} [1+2+2+1+2]}
+Design a solar PV system to run a router of 10 W and four LEDs of 5 W each. Router is operated 24 hrs daily and all LEDs are used for 9 hours daily. The voltage rating of Router and LED is 12 V DC. Assume peak sun of 4.5 hours and autonomy days of 2 days. Assume suitable data if necessary, while designing your system,
+\begin{enumerate}[label=\alph*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item Calculate daily load in Ah [1]
+  \item Calculate sizing of PV array [2]
+  \item Calculate battery sizing [2]
+  \item Calculate size of charge controller [1]
+  \item Draw a simplified layout of the system. [2]
+\end{enumerate}
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item Router 10 W $\times$ 24 h; LEDs 4 $\times$ 5 W $\times$ 9 h; all 12 V DC.
+  \item PSH $= 4.5$ h, $N_A = 2$; assume DOD $= 0.8$, $\eta_B = 0.8$, Module A.
+\end{itemize}
+\lead{Step 1 (a): daily load}
+\begin{itemize}
+  \item Router: $10 \times 24 = 240$ Wh; LEDs: $4 \times 5 \times 9 = 180$ Wh.
+  \item $E = 240 + 180 = $ \textbf{420 Wh}; daily Ah $= 420/12 = $ \textbf{35 Ah}.
+\end{itemize}
+\ans{\mk{35 Ah/day}.}
+\lead{Step 2 (b): array}
+\begin{itemize}
+  \item $I_{array} = 35/3.8475 = $ \textbf{9.10 A}.
+  \item $N_P = 9.10/5.62 = 1.62 \rightarrow$ \textbf{2}; $N_S = 1$.
+\end{itemize}
+\ans{\mk{2 modules of 100 Wp} in parallel $=$ \mk{200 Wp}.}}{%
+\lead{Step 3 (c): battery}
+\begin{itemize}
+  \item $C_B = \dfrac{420 \times 2}{12 \times 0.8 \times 0.8} = \dfrac{840}{7.68} = $ \textbf{109.38 Ah}.
+  \item 12 V, 100 Ah units: parallel $= 1.09 \rightarrow 2$.
+\end{itemize}
+\ans{\mk{109.38 Ah at 12 V}: \mk{2 batteries} of 12 V, 100 Ah in parallel.}
+\lead{Step 4 (d): charge controller}
+\begin{itemize}
+  \item Connected load $P_T = 10 + 4 \times 5 = 30$ W; $I_{L,max} = 30/12 = $ \textbf{2.5 A} $\rightarrow$ load side $\ge 5$ A.
+  \item Array side $\ge 2 \times 2 \times 6.07 = $ \textbf{24.28 A}.
+\end{itemize}
+\ans{A \mk{12 V, 30 A} controller (array side $\ge$ 24.28 A governs).}
+\lead{Step 5 (e): layout}
+\begin{itemize}
+  \item DC system figure: 2 modules in parallel $\rightarrow$ 30 A controller $\rightarrow$ router and LEDs; 2 batteries in parallel.
+\end{itemize}}
+
+%---------------------------------------------------------------------
+\T{Problem 5: 15 laptops at a school, no grid (79 Ch)}
+
+\begin{asked}{2079 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q5 \textperiodcentered{} [3+4]}
+Explain how can you power 15 laptops (50 watt, 220 V AC) at a school without National Grid for 6 hours per day. Mention basic steps needed.
+\end{asked}
+
+\sbs{%
+\lead{How (the [3])}
+\begin{itemize}
+  \item Standalone \textbf{solar PV system with battery and inverter}: Nepal gets about 300 sunny days a year, PSH 4.5--4.7 h.
+  \item Laptops need 220 V AC $\rightarrow$ inverter after the battery bank.
+  \item Daytime classes $\rightarrow$ much of the load is met straight from the array; the battery covers cloudy days.
+\end{itemize}
+\lead{Basic steps (the [4])}
+\begin{enumerate}
+  \item Load calculation (Wh, then Ah).
+  \item Choose system voltage: 750 W load $\rightarrow$ 24 V.
+  \item Size the array.
+  \item Size the battery bank.
+  \item Size charge controller and inverter.
+  \item Wire sizing, layout, installation (tilt about latitude, facing south).
+\end{enumerate}
+\lead{Step 1: load}
+\begin{itemize}
+  \item AC: $15 \times 50 \times 6 = $ \textbf{4500 Wh}; peak 750 W.
+  \item DC side: $4500/0.9 = $ \textbf{5000 Wh}; daily Ah $= 5000/24 = $ \textbf{208.33 Ah}.
+\end{itemize}}{%
+\lead{Step 2: array (Module A)}
+\begin{itemize}
+  \item $I_{array} = 208.33/3.8475 = $ \textbf{54.15 A}.
+  \item $N_P = 54.15/5.62 = 9.63 \rightarrow 10$; $N_S = 24/12 = 2$.
+  \item 20 modules $=$ \textbf{2 kWp}.
+\end{itemize}
+\lead{Step 3: battery ($N_A = 2$, DOD 0.8, $\eta_B$ 0.8)}
+\begin{itemize}
+  \item $C_B = \dfrac{5000 \times 2}{24 \times 0.64} = $ \textbf{651.04 Ah} at 24 V.
+  \item 12 V, 200 Ah: series 2, parallel $651.04/200 = 3.26 \rightarrow 4$ $\rightarrow$ 8 batteries.
+\end{itemize}
+\lead{Step 4: inverter and controller}
+\begin{itemize}
+  \item Inverter: $750/(0.8 \times 0.9) = $ \textbf{1041.67 VA} $\rightarrow$ 1.5 kVA, 24 V input.
+  \item Controller: $I_{L,max} = (750/0.9)/24 = 34.72$ A $\rightarrow$ load side $\ge 69.44$ A; array side $\ge 2 \times 10 \times 6.07 = $ \textbf{121.4 A}.
+\end{itemize}
+\ans{24 V system: \mk{2 kWp} (20 $\times$ 100 Wp), \mk{8 $\times$ 12 V 200 Ah} batteries (651.04 Ah), \mk{1.5 kVA} inverter, controller $\ge$ 121.4 A.}}
+
+%---------------------------------------------------------------------
+\T{Problem 6: 200 W BTS for 20 hours a day (79 Ch)}
+
+\begin{asked}{2079 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q6 \textperiodcentered{} [3+3]}
+Which type of renewable energy source would you use to power 200 watt Base Transmitting Station (BTS) for 20 hours per day? Mention the basic parameters required for the energy source you have suggested.
+\end{asked}
+
+\sbs{%
+\lead{Choice (the first [3])}
+\begin{itemize}
+  \item \textbf{Solar PV with battery bank}, 48 V DC (telecom equipment runs on $-48$ V DC $\rightarrow$ no inverter).
+  \item Sun is available at almost every remote BTS site; wind only where the mean speed is high enough, and small hydro only near a stream.
+  \item No fuel transport, little maintenance, modular. A PV-wind hybrid is the backup choice on windy ridges. \added
+\end{itemize}
+\lead{Basic parameters (the second [3])}
+\begin{itemize}
+  \item Load: power, hours, system voltage.
+  \item Site: peak sun hours, tilt and orientation, temperature.
+  \item Module: Wp, $V_{mp}$, $I_{mp}$, $V_{oc}$, $I_{sc}$; derating and coulombic efficiency.
+  \item Battery: days of autonomy, DOD, efficiency, unit voltage and Ah.
+  \item Controller current; wire size and allowed voltage drop.
+\end{itemize}}{%
+\lead{Sizing to back it up (PSH 4.5, $N_A$ 2, Module A)}
+\begin{itemize}
+  \item $E = 200 \times 20 = $ \textbf{4000 Wh}; daily Ah $= 4000/48 = $ \textbf{83.33 Ah}.
+  \item $I_{array} = 83.33/3.8475 = $ \textbf{21.66 A}.
+  \item $N_P = 21.66/5.62 = 3.85 \rightarrow 4$; $N_S = 48/12 = 4$ $\rightarrow$ 16 modules, 1.6 kWp.
+  \item $C_B = \dfrac{4000 \times 2}{48 \times 0.64} = $ \textbf{260.42 Ah} at 48 V $\rightarrow$ 12 V, 100 Ah: 4 series $\times$ 3 parallel $=$ 12 batteries.
+  \item Controller: $I_{L,max} = 200/48 = 4.17$ A $\rightarrow$ load side $\ge 8.33$ A; array side $\ge 2 \times 4 \times 6.07 = 48.56$ A.
+\end{itemize}
+\ans{Solar PV at 48 V: \mk{1.6 kWp} (16 $\times$ 100 Wp), \mk{260.42 Ah} bank (12 $\times$ 12 V 100 Ah), 48 V controller $\ge$ 48.56 A.}}
+
+%---------------------------------------------------------------------
+\T{Problem 7: school computer lab, 24 desktops (81 Ba)}
+
+\begin{asked}{2081 Baishakh \textperiodcentered{} EX 701, Back \textperiodcentered{} Q4 \textperiodcentered{} [4]}
+Calculate a solar panel system for a computer lab of a school in which 24 desktop computers of 200 watts which in class loads occupies 6 hour per day.
+\end{asked}
+
+\sbs{%
+\lead{Given and assumed}
+\begin{itemize}
+  \item 24 $\times$ 200 W, 6 h/day, 220 V AC $\rightarrow$ inverter ($\eta$ 0.9, pf 0.8).
+  \item Load 4800 W $\rightarrow$ $V_{sys} = 48$ V; PSH 4.5 h, $N_A = 2$, DOD 0.8, $\eta_B$ 0.8; Module B.
+\end{itemize}
+\lead{Step 1: load}
+\begin{itemize}
+  \item AC: $24 \times 200 \times 6 = $ \textbf{28800 Wh}.
+  \item DC side: $28800/0.9 = $ \textbf{32000 Wh}; daily Ah $= 32000/48 = $ \textbf{666.67 Ah}.
+\end{itemize}
+\lead{Step 2: array}
+\begin{itemize}
+  \item $I_{array} = 666.67/3.8475 = $ \textbf{173.27 A}.
+  \item $N_P = 173.27/8.78 = 19.73 \rightarrow 20$; $N_S = 2$ $\rightarrow$ 40 modules, 13.2 kWp.
+\end{itemize}}{%
+\lead{Step 3: battery}
+\begin{itemize}
+  \item $C_B = \dfrac{32000 \times 2}{48 \times 0.64} = \dfrac{64000}{30.72} = $ \textbf{2083.33 Ah} at 48 V.
+  \item 12 V, 200 Ah: 4 series, $2083.33/200 = 10.42 \rightarrow 11$ parallel $\rightarrow$ 44 batteries.
+\end{itemize}
+\lead{Step 4: inverter}
+\begin{itemize}
+  \item $4800/(0.8 \times 0.9) = $ \textbf{6666.67 VA} $\rightarrow$ 7.5 kVA, 48 V input.
+\end{itemize}
+\ans{\mk{13.2 kWp} array (40 $\times$ 330 Wp), \mk{2083.33 Ah} at 48 V (44 $\times$ 12 V 200 Ah), \mk{7.5 kVA} inverter.}
+{\color{sub}\footnotesize A [4] question: show load, array, battery and inverter in four short steps. The lab runs only in class hours, so a school might accept $N_A = 1$, which halves the bank to 1041.67 Ah; say which you assume.\par}}
+
+%=====================================================================
+\T{B. Hydropower}
+
+%---------------------------------------------------------------------
+\T{Problem 8: 100 m head, 200 l/s, 50\% efficiency (72 Ka)}
+
+\begin{asked}{2072 Kartik \textperiodcentered{} EX 701, Back \textperiodcentered{} Q3 \textperiodcentered{} [8]}
+A potential site has the net head of 100 m with 200 lit/sec of flow, what will be the power deliver from such site if the constructed power house overall efficiency is 50\%? Which types of turbines would be suitable for such plants / site and also write its features.
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $H = 100$ m (net), $Q = 200$ l/s $= 0.2$ m$^3$/s, $\eta = 0.5$.
+  \item Take $\rho = 1000$ kg/m$^3$, $g = 9.81$ m/s$^2$.
+\end{itemize}
+\lead{Step 1: power}
+\begin{itemize}
+  \item $P = \rho g Q H \eta = 1000 \times 9.81 \times 0.2 \times 100 \times 0.5$.
+  \item $P = $ \textbf{98100 W}.
+\end{itemize}
+\ans{$P =$ \mk{98.1 kW} (a mini hydro plant, 100 kW to 1 MW band edge).}
+\lead{Step 2: which turbine}
+\begin{itemize}
+  \item High head (100 m), small flow (0.2 m$^3$/s) $\rightarrow$ \textbf{impulse turbine}: \textbf{Pelton} first choice; Turgo or cross-flow also fit this range.
+  \item Francis needs more flow at medium head; Kaplan is for low head and large flow.
+\end{itemize}}{%
+\lead{Features of the Pelton wheel}
+\begin{itemize}
+  \item Impulse turbine: all the head is turned into jet velocity in the nozzle.
+  \item Runner works at atmospheric pressure, not full of water.
+  \item Double-cup (split) buckets on the rim; the splitter turns the jet nearly 165--170$^\circ$.
+  \item Flow is tangential to the runner.
+  \item Spear valve in the nozzle sets the flow $\rightarrow$ good efficiency even at part load.
+  \item Simple, robust, easy to repair locally $\rightarrow$ common in Nepal's micro and mini hydro.
+  \item Low specific speed; suits heads above about 50 m.
+\end{itemize}
+{\color{sub}\footnotesize Turbine features from the Ch3 hydropower deck; the head-flow ranges are standard turbine-selection charts. \added\par}}
+
+%---------------------------------------------------------------------
+\T{Problem 9: 75 m gross head, 600 l/s, yearly energy (82 Bh)}
+
+\begin{asked}{2082 Bhadra \textperiodcentered{} EX 701, Regular \textperiodcentered{} Q4 \textperiodcentered{} [3+2]}
+A small hydropower plant is proposed to be built on a river site with available gross head of 75 meters, and the design flow of 600 liters per second.
+\begin{enumerate}[label=\roman*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item The overall efficiency of the system (turbine + generator) is 75\%
+  \item Water density = 1000 kg/m3
+  \item Acceleration due to gravity = 9.81 m/s2
+\end{enumerate}
+Calculate the expected power output of the plant in kilowatts (kW) and the energy generation in a year (kWh) with 300 working days.
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $H = 75$ m, $Q = 600$ l/s $= 0.6$ m$^3$/s, $\eta = 0.75$.
+  \item $\rho = 1000$ kg/m$^3$, $g = 9.81$ m/s$^2$; 300 days at 24 h.
+  \item No head loss given $\rightarrow$ use the gross head (say so).
+\end{itemize}
+\lead{Step 1: power}
+\begin{itemize}
+  \item $P = 1000 \times 9.81 \times 0.6 \times 75 \times 0.75 = $ \textbf{331087.5 W}.
+\end{itemize}
+\ans{$P =$ \mk{331.09 kW}.}}{%
+\lead{Step 2: yearly energy}
+\begin{itemize}
+  \item Hours run $= 300 \times 24 = 7200$ h.
+  \item $E = 331.0875 \times 7200 = $ \textbf{2383830 kWh}.
+\end{itemize}
+\ans{$E =$ \mk{2383830 kWh $\approx$ 2.38 GWh} a year.}}
+
+%---------------------------------------------------------------------
+\T{Problem 10: net head and maximum power from levels (80 Ba)}
+
+\begin{asked}{2080 Baishakh \textperiodcentered{} EX 701, Back \textperiodcentered{} Q5 \textperiodcentered{} [8]}
+It is proposed to build a hydropower in a site that has a river with a minimum discharge of 100 liter per second. The height of the intake from sea level is measured to be 2500 m. A survey proposes to install powerhouse at 2525 m from sea level. Calculate the net head and maximum power that can be delivered.
+\end{asked}
+
+\sbs{%
+\lead{Paper defect (say it in one line)}
+\begin{itemize}
+  \item As printed the powerhouse (2525 m) is \textbf{above} the intake (2500 m): water cannot flow up.
+  \item The intended reading is intake 2525 m, powerhouse 2500 m $\rightarrow$ head $= 25$ m.
+\end{itemize}
+\lead{Step 1: head}
+\begin{itemize}
+  \item Gross head $= 2525 - 2500 = $ \textbf{25 m}.
+  \item No penstock loss given $\rightarrow$ net head $=$ gross head $=$ \textbf{25 m} (the maximum case).
+\end{itemize}}{%
+\lead{Step 2: maximum power}
+\begin{itemize}
+  \item $Q = 100$ l/s $= 0.1$ m$^3$/s (minimum discharge $\rightarrow$ firm power).
+  \item Maximum $\rightarrow$ $\eta = 1$: $P = 1000 \times 9.81 \times 0.1 \times 25 = $ \textbf{24525 W}.
+\end{itemize}
+\ans{Net head \mk{25 m}; maximum power \mk{24.53 kW} (theoretical, $\eta = 1$).}
+{\color{sub}\footnotesize With a typical 70\% overall efficiency the deliverable power is $0.7 \times 24.525 = 17.17$ kW.\par}}
+
+%=====================================================================
+\T{C. Wind power}
+
+%---------------------------------------------------------------------
+\T{Problem 11: blade 49 m, 10 m/s, $C_p$ 0.45 (80 Ch)}
+
+\begin{asked}{2080 Chaitra \textperiodcentered{} EX 757, Regular \textperiodcentered{} Q3 \textperiodcentered{} [3]}
+Calculate the power output from the wind turbine.
+Given data: Blade length = 49 m; Wind speed = 10 m/s; Air density = 1.23 Kg/m3; Power Coefficient = 0.45
+\end{asked}
+
+\sbs{%
+\lead{Step 1: swept area}
+\begin{itemize}
+  \item Blade length $=$ radius: $A = \pi r^2 = \pi \times 49^2 = $ \textbf{7542.96 m$^2$}.
+\end{itemize}
+\lead{Step 2: power}
+\begin{itemize}
+  \item $P = C_p \times \tfrac{1}{2}\rho A v^3 = 0.45 \times 0.5 \times 1.23 \times 7542.96 \times 10^3$.
+  \item $P = $ \textbf{2087515.28 W}.
+\end{itemize}}{%
+\ans{$P \approx$ \mk{2.09 MW}.}
+{\color{sub}\footnotesize Power in the wind before $C_p$: $0.5 \times 1.23 \times 7542.96 \times 1000 = 4638922.84$ W $= 4.64$ MW.\par}}
+
+%---------------------------------------------------------------------
+\T{Problem 12: blade 62 m, 24 m/s, $C_p$ 0.6 (82 Ba)}
+
+\begin{asked}{2082 Baishakh \textperiodcentered{} EX 701, Back \textperiodcentered{} Q3 \textperiodcentered{} [5]}
+Calculate the power output from the wind turbine. When blade length is 62 m, wind speed is 24 m/s, air density is 1.50 kg/m$^{3}$ and power coefficient is 0.6.
+\end{asked}
+
+\sbs{%
+\lead{Step 1: swept area}
+\begin{itemize}
+  \item $A = \pi \times 62^2 = $ \textbf{12076.28 m$^2$}.
+\end{itemize}
+\lead{Step 2: power}
+\begin{itemize}
+  \item $v^3 = 24^3 = 13824$.
+  \item $P = 0.6 \times 0.5 \times 1.50 \times 12076.28 \times 13824 = $ \textbf{75124136.06 W}.
+\end{itemize}
+\ans{$P \approx$ \mk{75.12 MW} (as the data are printed).}}{%
+\lead{Comment on the data (worth a line for the [5])}
+\begin{itemize}
+  \item $C_p = 0.6$ exceeds the \textbf{Betz limit} $16/27 = 0.593$: no real turbine reaches it.
+  \item 24 m/s is near the usual cut-out speed (about 25 m/s); a real turbine would be at rated power, far below this figure.
+  \item Air density 1.50 kg/m$^3$ is high (sea level is 1.225).
+\end{itemize}}
+
+%---------------------------------------------------------------------
+\T{Problem 13: wind farm of 200 turbines, annual energy (83 Bh)}
+
+\begin{asked}{2083 Bhadra \textperiodcentered{} EX 701, Regular \textperiodcentered{} Q5 \textperiodcentered{} [2+2]}
+A wind farm is being designed at a site where the mean wind speed at hub height is 9 m/s. Each turbine has a tower (hub) height of 100 m and a rotor diameter of 7 m. The overall system efficiency (rotor + gearbox + generator + transmission) is 85\%, and the farm has 200 such turbines. Take the density of air as 1.225 kg/m$^{3}$ and assume the turbines run at this wind speed throughout the year.
+\begin{enumerate}[label=\alph*), leftmargin=1.6em, topsep=0pt, itemsep=0pt]
+  \item Calculate the wind power generated at the site.
+  \item Estimate the annual energy generation of the farm in GWh.
+\end{enumerate}
+\end{asked}
+
+\sbs{%
+\lead{Given}
+\begin{itemize}
+  \item $v = 9$ m/s (already at hub height, so the 100 m tower needs no height correction).
+  \item $D = 7$ m $\rightarrow$ $r = 3.5$ m; $\eta = 0.85$ overall (rotor included); 200 turbines; $\rho = 1.225$.
+\end{itemize}
+\lead{Step 1 (a): one turbine}
+\begin{itemize}
+  \item $A = \pi \times 3.5^2 = $ \textbf{38.48 m$^2$}.
+  \item Power in the wind: $0.5 \times 1.225 \times 38.48 \times 9^3 = $ \textbf{17183.81 W}.
+  \item Generated: $0.85 \times 17183.81 = $ \textbf{14606.24 W}.
+\end{itemize}}{%
+\lead{Step 2 (a): the farm}
+\begin{itemize}
+  \item $200 \times 14606.24 = $ \textbf{2921248.51 W}.
+\end{itemize}
+\ans{\mk{2.92 MW} generated (wind power available at the site: $200 \times 17183.81 = 3.44$ MW).}
+\lead{Step 3 (b): annual energy}
+\begin{itemize}
+  \item Running all year $= 8760$ h.
+  \item $E = 2.9212 \text{ MW} \times 8760 \text{ h} = 25590.14$ MWh.
+\end{itemize}
+\ans{$E \approx$ \mk{25.59 GWh} a year.}}

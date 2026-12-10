@@ -1,0 +1,100 @@
+% Ch5 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Hybrid vehicle configurations (All Chapter Notes fig 5.1.2)
+\newcommand{\figChFiveHybrid}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  % series
+  \node[isgrp, text width=2.4cm] at (1.6,2.05) {Series};
+  \node[isbox, text width=1.1cm] (t1) at (0,1.2) {Fuel tank};
+  \node[isbox, text width=1.1cm] (e1) at (1.6,1.2) {ICE};
+  \node[isbox, text width=1.1cm] (g1) at (3.2,1.2) {Generator};
+  \node[isbox, text width=1.1cm] (b1) at (3.2,0) {Battery};
+  \node[isbox, text width=1.1cm] (m1) at (1.6,0) {Motor};
+  \node[isbox, text width=1.1cm] (w1) at (0,0) {Wheels};
+  \draw[isarr] (t1)--(e1); \draw[isarr] (e1)--(g1); \draw[isarr] (g1)--(b1);
+  \draw[isarr] (b1)--(m1); \draw[isarr] (m1)--(w1);
+  \node[isnote] at (1.6,-0.65) {only the motor drives the wheels};
+  % parallel
+  \begin{scope}[xshift=5cm]
+  \node[isgrp, text width=2.4cm] at (1.6,2.05) {Parallel};
+  \node[isbox, text width=1.1cm] (t2) at (0,1.2) {Fuel tank};
+  \node[isbox, text width=1.1cm] (e2) at (1.6,1.2) {ICE};
+  \node[isbox, text width=1.1cm] (b2) at (0,0) {Battery};
+  \node[isbox, text width=1.1cm] (m2) at (1.6,0) {Motor};
+  \node[isbox, text width=1.1cm, minimum height=1.6cm] (x2) at (3.2,0.6) {Gear $\rightarrow$ wheels};
+  \draw[isarr] (t2)--(e2); \draw[isarr] (e2)--(x2.west |- e2); \draw[isarr] (b2)--(m2); \draw[isarr] (m2)--(x2.west |- m2);
+  \node[isnote] at (1.6,-0.65) {engine and motor both drive};
+  \end{scope}
+  % series-parallel
+  \begin{scope}[xshift=10cm]
+  \node[isgrp, text width=2.4cm] at (1.6,2.05) {Series-parallel};
+  \node[isbox, text width=1.1cm] (e3) at (0,1.2) {ICE};
+  \node[isbox, text width=1.1cm] (p3) at (1.6,1.2) {Power split};
+  \node[isbox, text width=1.1cm] (g3) at (1.6,0) {Generator};
+  \node[isbox, text width=1.1cm] (b3) at (0,0) {Battery};
+  \node[isbox, text width=1.1cm, minimum height=1.6cm] (w3) at (3.2,0.6) {Motor $+$ wheels};
+  \draw[isarr] (e3)--(p3); \draw[isarr] (p3)--(w3.west |- p3); \draw[isarr] (p3)--(g3);
+  \draw[isarr] (g3)--(b3); \draw[isarr] (b3.east) ++(0,-0.15) -- ++(0,-0.3) -| (w3.south);
+  \node[isnote] at (1.6,-0.65) {either path, or both};
+  \end{scope}
+\end{tikzpicture}}}
+
+% Smart grid: two-way power and two-way information (All Chapter Notes fig 5.2.1, DR slides 7-11)
+\newcommand{\figChFiveGrid}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=1.6cm] (gen) at (0,0) {Power plants (hydro)};
+  \node[isbox, text width=1.6cm] (tx) at (2.4,0) {Transmission};
+  \node[isbox, text width=1.6cm] (dx) at (4.8,0) {Distribution};
+  \node[isbox, text width=1.6cm] (home) at (7.2,0) {Homes, EVs, smart meters};
+  \node[isbox, text width=1.6cm] (re) at (4.8,-1.25) {Rooftop solar, wind, storage};
+  \node[isgrp, text width=4.8cm] (cc) at (3.6,1.45) {Control centre: sensors, data, automation};
+  \foreach \a/\b in {gen/tx, tx/dx, dx/home}{\draw[isarr, latex-latex] (\a) -- (\b);}
+  \draw[isarr, latex-latex] (re) -- (dx);
+  \foreach \n in {gen, tx, dx, home}{\draw[isline, dashed, latex-latex] (\n.north) -- (\n.north |- cc.south);}
+  \node[isnote, anchor=west] at (6.2,-1.25) {solid: power flows both ways};
+  \node[isnote, anchor=west] at (6.2,-1.6) {dashed: two-way communication};
+\end{tikzpicture}}}
+
+% Super capacitor double layer (DR slides 51-55)
+\newcommand{\figChFiveSupercap}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[sub!35] (0,0) rectangle (0.25,2.4); \fill[sub!35] (5.75,0) rectangle (6,2.4);
+  \fill[acc!25] (0.25,0) rectangle (1.15,2.4); \fill[acc!25] (4.85,0) rectangle (5.75,2.4);
+  \draw[sub, dashed] (3,0) -- (3,2.4);
+  \node[isnote] at (3,2.6) {separator};
+  \node[isnote] at (0.7,2.6) {porous carbon};
+  \node[isnote] at (5.3,2.6) {porous carbon};
+  \node[isnote] at (0.12,-0.25) {collector};
+  \node[isnote] at (5.88,-0.25) {collector};
+  \foreach \y in {0.3,0.75,1.2,1.65,2.1}{%
+    \node[font=\footnotesize\bfseries, text=acc] at (1.0,\y) {$+$};
+    \node[font=\footnotesize\bfseries, text=mkc] at (1.45,\y) {$-$};
+    \node[font=\footnotesize\bfseries, text=mkc] at (5.0,\y) {$-$};
+    \node[font=\footnotesize\bfseries, text=acc] at (4.55,\y) {$+$};}
+  \foreach \x/\y/\s in {2.2/0.5/+, 2.5/1.5/-, 3.5/0.9/+, 3.8/1.9/-, 2.3/2.0/+, 3.6/0.3/-}{%
+    \node[font=\scriptsize, text=sub] at (\x,\y) {$\s$};}
+  \node[isnote] at (3,-0.25) {electrolyte (free ions)};
+  \draw[isline] (1.25,-0.05) -- (1.25,-0.45) node[below, isnote] {double layer 1};
+  \draw[isline] (4.75,-0.05) -- (4.75,-0.45) node[below, isnote] {double layer 2};
+  \node[font=\footnotesize\bfseries] at (-0.35,1.2) {$+$};
+  \node[font=\footnotesize\bfseries] at (6.35,1.2) {$-$};
+\end{tikzpicture}}}
+
+% V2G and G2V (DR slides 17-19)
+\newcommand{\figChFiveVtoG}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=1.7cm, minimum height=1.0cm] (g) at (0,0) {Grid (utility)};
+  \node[isbox, text width=1.9cm, minimum height=1.0cm] (c) at (3.2,0) {Bidirectional charger $+$ meter};
+  \node[isbox, text width=1.7cm, minimum height=1.0cm] (v) at (6.4,0) {EV battery (BMS, ECU)};
+  \draw[isarr] ([yshift=4pt]g.east) -- node[above, isnote] {G2V: charge} ([yshift=4pt]c.west);
+  \draw[isarr] ([yshift=4pt]c.east) -- node[above, isnote] {charge} ([yshift=4pt]v.west);
+  \draw[isarr] ([yshift=-4pt]v.west) -- node[below, isnote] {V2G: discharge} ([yshift=-4pt]c.east);
+  \draw[isarr] ([yshift=-4pt]c.west) -- node[below, isnote] {to grid} ([yshift=-4pt]g.east);
+  \node[isgrp, text width=4.5cm] (a) at (3.2,1.35) {Aggregator / grid operator: price, demand signals};
+  \draw[isline, dashed, latex-latex] (a.south) -- (c.north);
+\end{tikzpicture}}}

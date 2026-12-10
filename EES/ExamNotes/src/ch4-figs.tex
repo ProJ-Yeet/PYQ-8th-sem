@@ -1,0 +1,48 @@
+% Ch4 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Emission hazard: sources -> pollutants -> scale of effect (Ch7 deck slides 7-12,
+% emission-hazards deck slides 7-13)
+\newcommand{\figChFourEmission}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.3cm] (s) at (0,2.2) {Sources};
+  \node[isbox, text width=2.3cm] (s1) at (0,1.3) {Vehicles (ICE exhaust)};
+  \node[isbox, text width=2.3cm] (s2) at (0,0.45) {Industry, brick kilns, thermal plants};
+  \node[isbox, text width=2.3cm] (s3) at (0,-0.45) {Households: firewood, dung, kerosene};
+  \node[isgrp, text width=2.6cm] (p) at (3.6,2.2) {Pollutants};
+  \node[isbox, text width=2.6cm, minimum height=2.5cm] (p1) at (3.6,0.42) {CO, CO$_2$, NO$_x$, SO$_2$\\ unburnt HC, VOCs\\ PM$_{2.5}$, PM$_{10}$\\ ground-level O$_3$\\ CH$_4$, CFCs, Pb, Hg};
+  \node[isgrp, text width=3.1cm] (e) at (7.3,2.2) {Effects};
+  \node[isbox, text width=3.1cm] (e1) at (7.3,1.3) {\textbf{Local}: direct toxins, respiratory and heart disease};
+  \node[isbox, text width=3.1cm] (e2) at (7.3,0.45) {\textbf{Regional}: smog, haze, acid rain};
+  \node[isbox, text width=3.1cm] (e3) at (7.3,-0.45) {\textbf{Global}: global warming, ozone depletion};
+  \foreach \a in {s1,s2,s3}{\draw[isarr] (\a.east) -- (p1.west |- \a.east);}
+  \foreach \b in {e1,e2,e3}{\draw[isarr] (p1.east |- \b.west) -- (\b.west);}
+\end{tikzpicture}}}
+
+% Lead acid battery recycling (All Chapter Notes 4.2.6)
+\newcommand{\figChFourRecycle}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \x/\n/\t in {0/a/{Collect used battery}, 2.2/b/{Separate plastic case}, 4.4/c/{Drain and neutralise acid},
+                        6.6/d/{Separate plastic, metallic lead, paste}, 8.8/e/{Reduce, refine, cast lead}}{%
+    \node[isbox, text width=1.75cm, minimum height=0.95cm] (\n) at (\x,0) {\t};}
+  \foreach \p/\q in {a/b, b/c, c/d, d/e}{\draw[isarr] (\p) -- (\q);}
+  \node[isnote] at (4.4,-0.85) {plastic $\rightarrow$ new cases \quad acid $\rightarrow$ neutralised or reused \quad lead $\rightarrow$ new plates (lead is about 99\% recyclable)};
+\end{tikzpicture}}}
+
+% Nuclear radiation: sources -> effects (Ch7 deck slides 21-24)
+\newcommand{\figChFourNuclear}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.6cm] (r) at (0,0) {Ionising radiation\\ ($\alpha$, $\beta$, $\gamma$, neutrons)};
+  \node[isbox, text width=3.2cm] (som) at (4,0.7) {\textbf{Somatic}: body cells of the exposed person (burns, sickness, cancer, cataract)};
+  \node[isbox, text width=3.2cm] (gen) at (4,-0.7) {\textbf{Genetic}: sex cells $\rightarrow$ mutations passed to offspring};
+  \node[isbox, text width=2.4cm] (sh) at (7.6,0.7) {\textbf{Short term}: radiation sickness, WBC drop, death at high dose};
+  \node[isbox, text width=2.4cm] (lo) at (7.6,-0.7) {\textbf{Long term}: leukaemia, tumours, birth defects};
+  \draw[isarr] (r.east) -- (som.west);
+  \draw[isarr] (r.east) -- (gen.west);
+  \draw[isarr] (som.east) -- (sh.west);
+  \draw[isarr] (som.east) -- (lo.west);
+  \draw[isarr] (gen.east) -- (lo.west);
+\end{tikzpicture}}}

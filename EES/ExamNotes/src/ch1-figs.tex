@@ -1,0 +1,29 @@
+% Ch1 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Technology transfer: invention -> innovation -> design -> diffusion, with
+% feedback (DR slides Ch1, p6-8, after Prof. Crawford)
+\newcommand{\figChOneTransfer}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=2.1cm, minimum height=1cm] (a) at (0,0) {\textbf{Invention}\\original concept};
+  \node[isbox, text width=2.1cm, minimum height=1cm] (b) at (3,0) {\textbf{Innovation}\\develop, refine};
+  \node[isbox, text width=2.1cm, minimum height=1cm] (c) at (6,0) {\textbf{Design}\\model, prototype};
+  \node[isbox, text width=2.1cm, minimum height=1cm] (d) at (9,0) {\textbf{Diffusion}\\market, spread};
+  \foreach \p/\q in {a/b, b/c, c/d}{\draw[isarr] (\p) -- (\q);}
+  \draw[isarr] (d.north) -- ++(0,0.45) -| node[isnote, pos=0.25, above] {user feedback improves the product} (b.north);
+  \node[isgrp, text width=10.6cm] (t) at (4.5,-1.35) {Technology transfer: the means that carries an idea through every stage to the user};
+  \node[isnote] at (4.5,-2.0) {critical events: IDEA $\rightarrow$ PROTOTYPE $\rightarrow$ PRODUCT \quad (supply pushes, demand pulls)};
+\end{tikzpicture}}}
+
+% Six criteria for judging appropriateness (Bikal sir's slides p8-10, DR slides p16-20)
+\newcommand{\figChOneCriteria}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.2cm, minimum height=0.9cm] (c) at (0,0) {Is it\\appropriate?};
+  \foreach \ang/\n/\t in {90/te/{Technical\\mature, local materials}, 30/ec/{Economic\\low cost, local benefit},
+                          -30/so/{Social\\local labour, jobs}, -90/cu/{Cultural\\culturally sensitive},
+                          -150/en/{Environmental\\low damage, RE}, 150/po/{Political\\local support, poor benefit}}{%
+    \node[isbox, text width=2.3cm] (\n) at (\ang:2.55) {\t};
+    \draw[isline] (c) -- (\n);}
+\end{tikzpicture}}}

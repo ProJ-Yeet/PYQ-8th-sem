@@ -1,0 +1,35 @@
+% Ch2 diagrams redrawn in TikZ (simple; the user allowed recreating these).
+% Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Maslow's hierarchy with the energy service that meets each level
+% (Bikal sir Ch2 Session1 p3-6; Roshan Pandey notes p23-25)
+\newcommand{\figChTwoMaslow}{%
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+  \foreach \i/\t/\e in {0/Self-actualization/{internet, research, creative work},
+                        1/Esteem/{jobs, income, status of modern services},
+                        2/Love and belonging/{phone, transport to meet family},
+                        3/Safety/{street light, clinics, cold chain, security},
+                        4/Physiological/{cooking, heating, pumped water, food}}{%
+    \pgfmathsetmacro{\w}{0.55+0.55*\i}
+    \pgfmathsetmacro{\yt}{-\i}
+    \pgfmathsetmacro{\yb}{-\i-1}
+    \pgfmathsetmacro{\wb}{0.55+0.55*(\i+1)}
+    \filldraw[draw=acc, fill=accL] (-\w,\yt) -- (\w,\yt) -- (\wb,\yb) -- (-\wb,\yb) -- cycle;
+    \node[font=\scriptsize\bfseries, text=acc] at (0,\yt-0.5) {\t};
+    \node[isnote, anchor=west, align=left] at (3.25,\yt-0.5) {$\leftarrow$ \e};}
+  \draw[isarr] (-3.6,-5) -- node[isnote, left, rotate=90, anchor=south] {energy need rises} (-3.6,0);
+\end{tikzpicture}}
+
+% CDM baseline: CER = emissions without project minus emissions with it
+% (EES All Chapter Notes Fig 2.6.3)
+\newcommand{\figChTwoCDM}{%
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+  \draw[isarr] (0,0) -- (5.6,0) node[isnote, below left] {time (years)};
+  \draw[isarr] (0,0) -- (0,4.1) node[isnote, above] {GHG emission};
+  \draw[isline] (0,1.6) -- (1.4,2.0);
+  \draw[draw=mkc, line width=0.9pt] (1.4,2.0) -- (5.2,3.6) node[isnote, right, text=mkc] {$E_0$: baseline};
+  \draw[draw=acc, line width=0.9pt] (1.4,2.0) -- (5.2,2.2) node[isnote, right, text=acc] {$E_{CDM}$};
+  \draw[dashed, isline] (1.4,0) node[isnote, below] {$t_0$} -- (1.4,2.0);
+  \fill[accL, opacity=0.8] (1.4,2.0) -- (5.2,3.6) -- (5.2,2.2) -- cycle;
+  \node[font=\scriptsize\bfseries, text=acc] at (4.0,2.75) {CER};
+\end{tikzpicture}}

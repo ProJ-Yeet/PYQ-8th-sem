@@ -1,0 +1,916 @@
+% Ch3 Renewable Energy Sources, part B: 3.2 Hydropower .. 3.6 Hydrogen and Fuel Cell.
+% \input at the end of ch3.tex. Worked numericals live in ch3-num.tex.
+\input{ch3b-figs}
+
+% ====================================================================
+\T{3.2 Hydropower}
+
+\Q{Working principle of a hydropower plant; schematic / block diagram with components and the role of each; how the powerhouse generates electricity}{\m{3}\m{2+2}\m{3+1}\m{1+1+3}\m{3+3}\m{4+4}\m{2+3}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, \texttt{\bo{79 Ch}}, \bo{83 Bh}, 82 Ba, \bo{79 Bh}, 79 Ba, \bo{75 Ch}} \gap$\cdot$\gap variants: ``simplified diagram of a hydroelectric generation system'' (82 Ch, 82 Ba); ``why hydropower matters to society'' (79 Ch); ``renewable or not'' (83 Bh, see below)}
+
+{\centering\resizebox{0.97\textwidth}{!}{\figChThreeBHydro}\par}
+{\color{sub}\footnotesize\centering Run-of-river hydropower scheme (redrawn from Sir's hydropower notes).\par}
+
+\sbs{%
+\lead{Principle}
+\begin{itemize}
+  \item Water raised by the sun-driven water cycle holds \textbf{potential energy} $= mgh$.
+  \item Falling through the penstock $\rightarrow$ PE becomes \textbf{pressure + kinetic energy}.
+  \item Turbine converts it to \textbf{mechanical} shaft power $\rightarrow$ generator converts it to \textbf{electrical} power.
+  \item Power available: $P = \eta\,\rho\, g\, Q\, H$ (W) $= 9.81\,\eta\, Q\, H$ (kW, $Q$ in m$^3$/s, $H$ in m).
+  \item More flow $Q$ and more head $H$ $\rightarrow$ more power.
+\end{itemize}
+\lead{Why it matters to society (79 Ch)}
+\begin{itemize}
+  \item Clean, local, renewable electricity $\rightarrow$ cuts imported petroleum and GHG.
+  \item Rural electrification (micro-hydro) $\rightarrow$ lighting, mills, small industry, health, education.
+  \item Export revenue; irrigation, drinking water and flood control from multipurpose reservoirs.
+\end{itemize}}{%
+\lead{Components and their role}
+\begin{itemize}
+  \item \textbf{Dam / diversion weir}: raises water level, diverts flow into the intake.
+  \item \textbf{Intake}: lets the design flow in, trash rack keeps out debris.
+  \item \textbf{Headrace} canal or tunnel: carries water at a gentle slope to keep the head.
+  \item \textbf{Settling basin}: settles sand $\rightarrow$ protects turbine from abrasion.
+  \item \textbf{Forebay}: small pool feeding the penstock; spillway for excess.
+  \item \textbf{Penstock}: steel / HDPE pipe down the slope $\rightarrow$ develops the head (pressure).
+  \item \textbf{Powerhouse}: turbine + generator + governor (keeps speed, frequency constant) + control panel.
+  \item \textbf{Tailrace}: returns used water to the river.
+  \item \textbf{Transformer, switchyard, transmission line}: step up voltage, send power to grid or village.
+\end{itemize}
+\lead{Answer skeleton, [5]--[8]}
+\begin{itemize}
+  \item Principle (energy chain) + equation.
+  \item Labelled schematic.
+  \item 6--8 components, one line each.
+\end{itemize}}
+
+\Q{Argue whether hydropower energy is renewable or non-renewable}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{83 Bh}} (with the working principle above)}
+
+\sbs{%
+\lead{Renewable: the case}
+\begin{itemize}
+  \item Water cycle is driven by the \textbf{sun} $\rightarrow$ rain and snowmelt refill rivers every year.
+  \item Water is \textbf{not consumed}: it passes through the turbine and returns to the river.
+  \item No fuel burnt $\rightarrow$ near zero operating emissions.
+  \item Plant life 50--100 years on the same resource.
+\end{itemize}}{%
+\lead{Caveats (renewable, but not impact-free)}
+\begin{itemize}
+  \item Reservoirs silt up $\rightarrow$ storage is lost over decades.
+  \item Glacier retreat (climate change) $\rightarrow$ long-term change in dry-season flow.
+  \item Good sites are finite; reservoirs flood land.
+  \item Verdict: \textbf{renewable}, because the flow regenerates within the natural cycle; sustainability depends on catchment and sediment management.
+\end{itemize}}
+
+\Q{Classification of hydropower plants: on the basis of power output (pico, micro, mini, small, medium, large); how hydropower is categorized in Nepal}{\m{3}\m{1+2}\m{3+3}\m{2}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\texttt{82 Shr}, 70 Asa, \bo{75 Ch}} \gap$\cdot$\gap variants: ``source of hydropower'' (70 Asa); ``working principle + Nepal's categories'' (75 Ch)}
+
+\sbs{%
+\lead{By capacity (Bikal sir's slides)}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\hrow \thead{Type} & \thead{Output} \\
+Pico & below 5 kW \\
+Micro & 5--100 kW \\
+Mini & 100 kW--1 MW \\
+Small & 1--25 MW \\
+Medium & 25--100 MW \\
+Large & above 100 MW \\
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Sources disagree on the upper bands: Sir's hydropower notes use small 1--10 MW, medium 10--300 MW, big above 300 MW; the All Chapter Notes use medium 10--50 MW, large above 50 MW. Pico, micro and mini agree everywhere. Write the table your teacher gave and name it.
+  \item Nepal: micro and pico are promoted by \textbf{AEPC} for off-grid villages; larger plants feed the NEA grid.
+\end{itemize}}{%
+\lead{By head}
+\begin{itemize}
+  \item Low head: below 10 m (some texts 3--40 m).
+  \item Medium head: 10--50 m.
+  \item High head: above 50 m.
+\end{itemize}
+\lead{By water use}
+\begin{itemize}
+  \item \textbf{Run-of-river (RoR)}: no storage, uses natural flow $\rightarrow$ output falls in dry season. Most Nepali plants.
+  \item \textbf{Storage / reservoir}: dam stores water $\rightarrow$ generates to demand. Kulekhani I is Nepal's only storage plant.
+  \item \textbf{Peaking RoR (pondage)}: daily pondage for evening peak (Kaligandaki A, Middle Marsyangdi).
+  \item \textbf{Pumped storage}: pumps water up at low demand, generates at peak.
+\end{itemize}
+\lead{By connection}
+\begin{itemize}
+  \item Grid-connected Vs isolated (mini-grid for a village).
+\end{itemize}}
+
+\Q{Water turbines: classification; impulse Vs reaction turbine; types used in Nepal's hydropower stations; how turbine type relates to plant capacity}{\m{1+3}\m{1+2}\m{2+2}\m{3+4}\m{2+3}\m{4+1}\m{2.5}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}, 74 Ash, 71 Shr, 76 Ash, 82 Ba, \bo{80 Bh}, \bo{81 Bh}, 72 Ka} \gap$\cdot$\gap variants: ``impulse Vs reaction turbine \textbf{mechanism}'' (82 Ch, 82 Ba); ``turbines suitable for a 100 m head site, with features'' (72 Ka, see numerical below)}
+
+{\centering\resizebox{0.8\textwidth}{!}{\figChThreeBTurbines}\par}
+
+\sbs{%
+\lead{Impulse Vs reaction}
+\begin{center}\small
+\begin{tabular}{@{}L{2.0cm}L{2.0cm}L{2.0cm}@{}}
+\hrow \thead{Point} & \thead{Impulse} & \thead{Reaction} \\
+Energy at runner & all pressure turned into jet KE in nozzle & pressure + KE, pressure falls across runner \\
+Runner pressure & atmospheric & above atmospheric, runner full of water \\
+Head, flow & high head, low flow & low--medium head, high flow \\
+Draft tube & none & needed \\
+Cavitation & no & must be avoided \\
+Sand, fabrication & tolerates sand, simple & clean water, complex, costly \\
+Part-load & good & poor (Francis), good (Kaplan) \\
+Examples & Pelton, Turgo, Cross-flow & Francis, Propeller, Kaplan \\
+\end{tabular}
+\end{center}}{%
+\lead{The turbines}
+\begin{itemize}
+  \item \textbf{Pelton}: buckets on a wheel struck by nozzle jets; head 100--2000 m; efficiency about 0.90.
+  \item \textbf{Turgo}: jet hits the runner at about 20$^\circ$ on one side, exits the other; smaller runner than Pelton.
+  \item \textbf{Cross-flow} (Banki, Mitchell, Ossberger): drum runner, water crosses it twice; head 5--200 m; cheap, made locally $\rightarrow$ common in micro-hydro.
+  \item \textbf{Francis}: water enters radially, leaves axially; fixed vanes + guide vanes; head 30--450 m; best efficiency 0.92--0.94; most common turbine worldwide.
+  \item \textbf{Propeller}: axial flow, fixed blades; head 2--30 m.
+  \item \textbf{Kaplan}: propeller with \textbf{adjustable blades} (Kaplan, 1913--1916) $\rightarrow$ good part-load efficiency; head 4--40 m.
+\end{itemize}
+\lead{Selection by head (Bikal sir)}
+\begin{itemize}
+  \item High ($>$50 m): Pelton, Turgo, multi-jet Pelton.
+  \item Medium (10--50 m): Cross-flow, Turgo, Francis.
+  \item Low ($<$10 m): Cross-flow, Propeller, Kaplan.
+\end{itemize}}
+
+\sbs{%
+\lead{Turbines in Nepal's stations}
+\begin{itemize}
+  \item \textbf{Pelton} (steep Himalayan rivers, high head): Upper Tamakoshi (456 MW), Khimti (60 MW), Chilime (22 MW), Kulekhani I (60 MW), Puwa Khola, Sundarijal, Pharping. \added
+  \item \textbf{Francis} (medium head, large flow): Kaligandaki A (144 MW), Middle Marsyangdi (70 MW), Marsyangdi (69 MW), Trishuli. \added
+  \item \textbf{Cross-flow}: most micro-hydro plants, built by Nepali workshops.
+  \item Kaplan / propeller: rare (few low-head sites on the Terai rivers).
+\end{itemize}}{%
+\lead{Turbine Vs plant capacity (80 Bh)}
+\begin{itemize}
+  \item Power $P = 9.81\,\eta QH$ $\rightarrow$ the same kW can come from high $H$ + low $Q$ or low $H$ + high $Q$.
+  \item Type is chosen by \textbf{head and flow} (specific speed), size by \textbf{capacity}.
+  \item Large plants $\rightarrow$ several units (Upper Tamakoshi 6 $\times$ 76 MW) $\rightarrow$ part-load running and maintenance without full shutdown.
+  \item Micro plants $\rightarrow$ one cheap Cross-flow or Pelton unit.
+\end{itemize}
+\lead{Answer skeleton, impulse Vs reaction [3]--[4]}
+\begin{itemize}
+  \item One-line definition of each + sketch.
+  \item 4--5 rows of the table.
+  \item One example each.
+\end{itemize}}
+
+\Q{Why hydropower potential in Nepal is so big; current situation of hydropower development in Nepal; potentials and challenges of a hydropower-based energy system}{\m{1+1+3}\m{8}\m{2+3}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{72 Ch}, \bo{79 Bh}, 79 Ba} \gap$\cdot$\gap asked with the schematic (79 Ba, 79 Bh)}
+
+\sbs{%
+\lead{Why the potential is big}
+\begin{itemize}
+  \item About \textbf{6000 rivers}, snow-fed and perennial (Koshi, Gandaki, Karnali, Mahakali systems).
+  \item \textbf{Steep gradient}: altitude falls from over 8000 m to about 60 m within roughly 150--200 km $\rightarrow$ huge head.
+  \item Monsoon rain + glacier melt $\rightarrow$ high flow.
+  \item Theoretical potential about \textbf{83,000 MW}; economically feasible about \textbf{42,000 MW} (Hari Man Shrestha's estimate, quoted in the All Chapter Notes).
+\end{itemize}
+\lead{Current situation \added}
+\begin{itemize}
+  \item First plant: Pharping, 500 kW, 1911 AD (1968 BS).
+  \item Installed capacity passed \textbf{3000 MW} by 2024 (NEA); largest is Upper Tamakoshi, 456 MW (2021). The older notes' ``about 603 MW connected'' is long out of date.
+  \item Electricity access above 95\% of households (2023).
+  \item Wet-season surplus is now \textbf{exported} to India and Bangladesh; dry-season deficit is still imported.
+  \item Private developers (IPPs) build most new plants; NEA buys under PPAs.
+\end{itemize}}{%
+\lead{Potentials of a hydro-based system}
+\begin{itemize}
+  \item Clean, renewable, local $\rightarrow$ energy security, less petroleum import.
+  \item Low running cost, long life (50+ years).
+  \item Export earnings; electric cooking and EVs replace LPG and diesel.
+  \item Multipurpose: irrigation, drinking water, flood control.
+  \item Micro-hydro powers remote villages off the grid.
+\end{itemize}
+\lead{Challenges}
+\begin{itemize}
+  \item Mostly \textbf{RoR} $\rightarrow$ dry-season output about one-third of wet season; little storage.
+  \item High capital cost, long gestation, financing.
+  \item Weak transmission network; difficult terrain, access roads.
+  \item Sediment, landslides, floods, GLOF, earthquakes (2015 damaged plants).
+  \item Licensing and land-acquisition delays; local disputes.
+  \item Single-market dependence for export (India).
+\end{itemize}}
+
+\Q{Minimum constructional requirements to develop a hydropower system}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{70 Ch}}}
+
+\sbs{%
+\lead{Site requirements}
+\begin{itemize}
+  \item Reliable \textbf{flow} all year (hydrology data, minimum flow).
+  \item Usable \textbf{head} over a short distance.
+  \item Stable \textbf{geology} for weir, canal, penstock and powerhouse.
+  \item Access road, nearby load or grid.
+\end{itemize}}{%
+\lead{Civil and electro-mechanical works}
+\begin{itemize}
+  \item Weir + intake, headrace, settling basin, forebay, penstock, powerhouse, tailrace.
+  \item Turbine, generator, governor / electronic load controller, switchgear.
+  \item Transmission / distribution line.
+  \item Licence, environmental study (IEE / EIA), land.
+\end{itemize}}
+
+\Q{How can we say a micro-hydro project in a rural area is sustainable}{\m{4}}
+{\color{sub}\footnotesize \yr{74 Ash}}
+
+\sbs{%
+\lead{Why micro-hydro suits rural Nepal}
+\begin{itemize}
+  \item Uses local streams; scattered hill villages far from the grid.
+  \item Low cost per kW; built and repaired with local skills and Nepali-made turbines.
+  \item No fuel, no emissions $\rightarrow$ replaces kerosene and fuelwood.
+\end{itemize}}{%
+\lead{Signs that it is sustainable}
+\begin{itemize}
+  \item \textbf{Community ownership}: a users' committee runs it.
+  \item \textbf{Tariff} covers operator salary, repairs and a reserve fund.
+  \item Trained local operator; spare parts available nearby.
+  \item \textbf{Productive end use} by day (mills, agro-processing, workshops) $\rightarrow$ income $\rightarrow$ load factor up.
+  \item Catchment protected; plant sized to real demand.
+  \item Limits: site-specific, small demand, long distribution lines in scattered villages.
+\end{itemize}}
+
+\Q{Common environmental impacts of hydropower plants in Nepal}{\m{3}}
+{\color{sub}\footnotesize \yr{\bo{78 Bh}} \gap$\cdot$\gap see also Ch4}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Dry stretch} between diversion and tailrace $\rightarrow$ aquatic life suffers; Nepal requires a minimum environmental release downstream. \added
+  \item Dams block \textbf{fish migration} (e.g. Asla, Mahseer).
+  \item Tunnelling and road building $\rightarrow$ landslides, erosion, drying of springs.
+\end{itemize}}{%
+\begin{itemize}
+  \item Reservoirs flood forest and farmland $\rightarrow$ \textbf{displacement} of people.
+  \item Reservoir \textbf{sedimentation}; methane from rotting vegetation.
+  \item Transmission corridors cut forest; risk from dam failure or GLOF.
+\end{itemize}}
+
+\Q{Hydropower numericals: power from a given head and flow; yearly energy; net head from levels}{\m{8}\m{3+2}\m{8}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{82 Bh}, 80 Ba, 72 Ka} \gap$\cdot$\gap worked in full in the Ch3 Numerical Problems PDF}
+
+\sbs{%
+\lead{Method}
+\begin{enumerate}
+  \item Convert flow to m$^3$/s: 1 l/s $=$ 0.001 m$^3$/s.
+  \item Net head $H$ = level difference (intake to powerhouse) minus losses, if given.
+  \item $P = \eta\,\rho\, g\, Q\, H$ in W; divide by 1000 for kW.
+  \item Energy $E = P \times$ hours (kWh). One year of 300 working days: $E = P \times 24 \times 300$.
+  \item Choose the turbine from the head (table above).
+\end{enumerate}}{%
+\lead{Quick checks}
+\begin{itemize}
+  \item Sir's rule of thumb for micro-hydro: $\eta \approx 0.5$, $g \approx 10$ $\rightarrow$ $P \approx 5QH$ kW.
+  \item 72 Ka (100 m, 200 l/s, 50\%) $\rightarrow$ about 98 kW; Bikal sir's slide uses $g = 9.8$ and gets 98 kW with the same data (prints 39.2 kW only from a slip, see the numerical PDF).
+  \item 80 Ba prints the intake (2500 m) \textbf{below} the powerhouse (2525 m), so as printed the head is negative; read it as a 25 m drop.
+\end{itemize}}
+
+% ====================================================================
+\T{3.3 Wind Energy}
+
+\Q{Availability of wind energy: factors that determine it; wind turbines, wind parks and power control; major components of a wind turbine}{\m{1+3}\m{8}\m{2+4}\m{1+3}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{72 Ch}, \bo{74 Ch}, 70 Asa, 81 Ba} \gap$\cdot$\gap variants: ``its scope'' (72 Ch); ``compare wind and hydro'' (81 Ba)}
+
+\sbsr{0.42}{%
+\figT{ch3b_hawt}
+{\color{sub}\footnotesize Horizontal-axis turbine and nacelle (Bikal sir, Ch3 session 2).\par}}{%
+\lead{Factors deciding available wind energy}
+\begin{itemize}
+  \item \textbf{Wind speed}: power $\propto V^3$ $\rightarrow$ the dominant factor.
+  \item \textbf{Swept area} $A = \pi r^2$ $\rightarrow$ power $\propto$ rotor diameter$^2$.
+  \item \textbf{Air density} $\rho$: falls with altitude and temperature.
+  \item \textbf{Height}: speed rises with height, $v_1/v_2 = (h_1/h_2)^a$ ($a$ = ground friction coefficient).
+  \item Terrain roughness, turbulence, gusts; steadiness through the year.
+\end{itemize}
+\lead{Main components}
+\begin{itemize}
+  \item \textbf{Rotor blades + hub}: catch the wind.
+  \item \textbf{Low-speed shaft} (20--50 rpm) $\rightarrow$ \textbf{gearbox} $\rightarrow$ \textbf{high-speed shaft} (1000--1500 rpm) $\rightarrow$ \textbf{generator}.
+  \item \textbf{Nacelle}: houses drive train.
+  \item \textbf{Brake}: stops rotor in storm or maintenance.
+  \item \textbf{Yaw drive} + wind vane: turns rotor into the wind.
+  \item \textbf{Anemometer} + controller; \textbf{pitch drive}.
+  \item \textbf{Tower}; transformer at the base.
+\end{itemize}}
+
+\sbs{%
+\lead{Wind parks (wind farms)}
+\begin{itemize}
+  \item Group of turbines at one site feeding one substation.
+  \item Turbines spaced several rotor diameters apart so wakes do not rob the next one. \added
+  \item Collection network at medium voltage (about 34.5 kV) $\rightarrow$ step-up transformer $\rightarrow$ grid.
+  \item Land between turbines stays usable for farming.
+  \item Needs mean wind of about 16 km/h (4.5 m/s) or more, steady and non-turbulent.
+\end{itemize}}{%
+\lead{Power control}
+\begin{itemize}
+  \item \textbf{Pitch control}: blades turned out of the wind above rated speed $\rightarrow$ hold rated power.
+  \item \textbf{Stall control}: blade shape stalls at high wind (passive).
+  \item \textbf{Yaw control}: faces rotor into the wind.
+  \item Power electronic converter: variable-speed operation, grid-quality output.
+  \item Three levels: \textbf{wind-farm controller} $\rightarrow$ \textbf{supervisory controller} per turbine (start, stop, faults) $\rightarrow$ \textbf{dynamic controllers} per subsystem (pitch, converter).
+\end{itemize}}
+
+\sbs{%
+\lead{Wind Vs hydro (81 Ba)}
+\begin{center}\small
+\begin{tabular}{@{}L{1.6cm}L{2.1cm}L{2.1cm}@{}}
+\hrow \thead{Point} & \thead{Wind} & \thead{Hydro} \\
+Source & moving air (KE) & falling water (PE) \\
+Power law & $\propto V^3$, $\propto D^2$ & $\propto Q \cdot H$ \\
+Output & intermittent & steady, can be stored \\
+Capacity factor & 25--40\% & 40--60\% (RoR in Nepal) \\
+Nepal & small, pilot & backbone of the grid \\
+\end{tabular}
+\end{center}}{%
+\lead{Answer skeleton, [8] (72 Ch)}
+\begin{itemize}
+  \item Define wind energy (uneven solar heating $\rightarrow$ pressure difference $\rightarrow$ air flow).
+  \item 4--5 availability factors + $P = \tfrac12\rho AV^3$.
+  \item Scope in Nepal (next question).
+\end{itemize}}
+
+\Q{Types of wind machines used today; applications of wind energy in the Nepalese context; its limitations}{\m{1+2}\m{8}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{73 Shr, 74 Ash}}
+
+\sbs{%
+\lead{Types}
+\begin{itemize}
+  \item \textbf{Horizontal axis (HAWT)}: axis parallel to wind; 2--3 blades; highest efficiency; needs yaw; most commercial turbines.
+  \item \textbf{Vertical axis (VAWT)}: axis perpendicular to wind; accepts wind from any side; generator at ground level; lower efficiency.
+  \begin{itemize}
+    \item \textbf{Darrieus}: curved lift blades (egg-beater).
+    \item \textbf{Savonius}: S-shaped drag cups; high torque, slow; pumping.
+  \end{itemize}
+  \item Multi-blade farm windmill: water pumping, grinding.
+  \item By size: small (under 100 kW, homes, telecom), large (MW, wind parks).
+\end{itemize}}{%
+\lead{Applications in Nepal}
+\begin{itemize}
+  \item Off-grid village electricity, mostly \textbf{wind-solar hybrid} mini-grids (AEPC). \added
+  \item Battery charging, telecom repeaters, water pumping and grain grinding.
+  \item Promising sites: Mustang (Kagbeni), high passes and ridges.
+  \item Potential estimated at about 3000 MW (SWERA, 2008). \added
+\end{itemize}
+\lead{Limitations}
+\begin{itemize}
+  \item Low or uneven wind in most areas; \textbf{gusty} mountain winds.
+  \item Kagbeni 20 kW demonstration (1989) failed within 3 months: blades and tower broke in gusts.
+  \item Little long-term wind data; transporting big parts on mountain roads; high cost; storage needed.
+\end{itemize}}
+
+\Q{How electrical energy is generated from wind turbines; where it is used; advantages and disadvantages of wind energy}{\m{3+1}\m{2+3}\m{2}\m{1}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{76 Ch}, \bo{78 Bh}, \bo{81 Bh}, 79 Ba} \gap$\cdot$\gap 81 Bh asks ``how a wind turbine works'' [1] next to the PEM fuel cell}
+
+\sbs{%
+\lead{Generation, step by step}
+\begin{enumerate}
+  \item Wind flows over airfoil blades $\rightarrow$ \textbf{lift} turns the rotor.
+  \item Rotor slows the wind, taking part of its KE (at most 59.3\%, the \textbf{Betz limit}).
+  \item Low-speed shaft $\rightarrow$ gearbox steps up speed $\rightarrow$ generator makes AC.
+  \item Controller yaws and pitches the rotor; brake in storms.
+  \item Converter + transformer $\rightarrow$ grid, or battery + inverter off-grid.
+\end{enumerate}
+\begin{itemize}
+  \item $P = C_p \cdot \tfrac12 \rho A V^3$, $C_p \le 0.593$.
+  \item Uses: grid power, village mini-grids, pumping, battery charging, telecom.
+\end{itemize}}{%
+\lead{Advantages}
+\begin{itemize}
+  \item Free, renewable, no fuel; no GHG while running.
+  \item Small footprint; land below stays farmable.
+  \item Modular: household to wind park.
+  \item Serves remote off-grid areas.
+\end{itemize}
+\lead{Disadvantages}
+\begin{itemize}
+  \item Intermittent: zero output in calm $\rightarrow$ storage or backup needed.
+  \item Noise; bird and bat deaths; visual impact.
+  \item Good sites are often far from load.
+  \item Manufacturing causes some pollution; large farms needed for a town.
+\end{itemize}}
+
+\Q{Relation of wind power with wind velocity and rotor diameter; power output numericals}{\m{4}\m{3}\m{5}\m{2+2}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{80 Ch}}, \bo{83 Bh}, 82 Ba, 80 Ba} \gap$\cdot$\gap numericals worked in the Ch3 Numerical Problems PDF}
+
+\sbs{%
+\lead{Derivation (80 Ba)}
+\begin{itemize}
+  \item Air mass per second through area $A$: $\dot m = \rho A V$.
+  \item KE per second: $P = \tfrac12 \dot m V^2 = \tfrac12 \rho A V^3$.
+  \item $A = \pi D^2/4$ $\rightarrow$ $P = \tfrac{\pi}{8}\rho D^2 V^3$.
+  \item So $P \propto V^3$: doubling wind speed gives \textbf{8$\times$} power.
+  \item $P \propto D^2$: doubling rotor diameter gives \textbf{4$\times$} power.
+  \item Turbine output: $P_{out} = C_p \cdot \tfrac12 \rho A V^3$ (times drive and generator efficiency if given).
+\end{itemize}}{%
+\lead{Method for the numericals}
+\begin{enumerate}
+  \item Blade length = rotor \textbf{radius} $r$ $\rightarrow$ $A = \pi r^2$. Rotor diameter given $\rightarrow$ $r = D/2$.
+  \item $P = C_p \cdot \tfrac12 \rho A V^3$ (or overall efficiency in place of $C_p$).
+  \item Wind park: multiply by the number of turbines.
+  \item Annual energy: $E = P \times 8760$ h (all year); convert to GWh.
+\end{enumerate}
+\begin{itemize}
+  \item 82 Ba prints $C_p = 0.6$, above the Betz limit of 0.593: physically impossible; use it as printed and say so.
+\end{itemize}}
+
+\Q{Environmental impacts of wind machines}{\m{4}}
+{\color{sub}\footnotesize \yr{\bo{70 Ch}}}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Noise}: blade swish and gearbox hum.
+  \item \textbf{Birds and bats} killed by blades, worst on migration paths.
+  \item \textbf{Visual} impact on landscape; \textbf{shadow flicker} near homes.
+\end{itemize}}{%
+\begin{itemize}
+  \item Land clearing and access roads; erosion on ridges.
+  \item Interference with TV, radio and radar signals.
+  \item Emissions from manufacture and transport; blade disposal. Running emissions are zero.
+\end{itemize}}
+
+\Q{Economic and environmental advantages of wind and geothermal energy in Nepal}{\m{4}}
+{\color{sub}\footnotesize \yr{71 Shr}}
+
+\sbs{%
+\lead{Economic}
+\begin{itemize}
+  \item No fuel import $\rightarrow$ saves foreign currency spent on petroleum.
+  \item Low running cost once built; local jobs.
+  \item Wind-solar hybrids supply remote villages without long grid lines.
+  \item Geothermal hot springs: tourism, bathing and health resorts (Tatopani), crop drying, fish farming.
+\end{itemize}}{%
+\lead{Environmental}
+\begin{itemize}
+  \item No GHG or smoke while running $\rightarrow$ cleaner air.
+  \item Replaces fuelwood and kerosene $\rightarrow$ less deforestation.
+  \item Small land use; no reservoirs, no displacement.
+  \item Wind complements hydro: windy dry season when river flow is low.
+\end{itemize}}
+
+% ====================================================================
+\T{3.4 Geothermal Energy}
+
+\Q{What is geothermal energy; how it can be harnessed; its applications and positive attributes; geothermal as an alternative energy source}{\m{1+2}\m{2}\m{1}\m{1+4}\m{4}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{69 Ch}, \bo{75 Ch}, 82 Ba, 75 Ash} \gap$\cdot$\gap 75 Ch asks the ``positive attributes'' [1] inside a fuel-cell question; 71 Shr asks its advantages with wind (above)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Heat stored in the Earth: from the molten core and radioactive decay in rocks.
+  \item Upper few metres of ground stay at a near-constant 10--16 $^\circ$C.
+  \item High temperature (above 150 $^\circ$C) $\rightarrow$ electricity; low temperature (20--150 $^\circ$C) $\rightarrow$ direct heating.
+\end{itemize}
+\lead{Resources}
+\begin{itemize}
+  \item Hydrothermal: hot water, wet steam, dry steam fields.
+  \item Geo-pressured brines; hot dry rock (HDR); magma.
+\end{itemize}
+\lead{How it is harnessed}
+\begin{itemize}
+  \item Wells drilled into the reservoir $\rightarrow$ hot fluid up $\rightarrow$ used fluid re-injected.
+  \item \textbf{Dry steam plant}: steam straight to the turbine.
+  \item \textbf{Flash steam plant}: high-pressure hot water flashes to steam in a low-pressure tank.
+  \item \textbf{Binary cycle plant}: moderate-temperature water heats a low-boiling fluid (isobutane) in a heat exchanger; that vapour drives the turbine.
+  \item \textbf{Direct use}: hot water piped for heating, drying, bathing.
+  \item \textbf{Ground-source heat pump}: ground is a heat source in winter, a sink in summer.
+\end{itemize}}{%
+\lead{Applications}
+\begin{itemize}
+  \item Electric power; industrial process heat; food processing and drying.
+  \item Space and greenhouse heating; bathing, spas, therapy.
+  \item Fish farming, mushroom growing, snow melting.
+\end{itemize}
+\lead{Positive attributes}
+\begin{itemize}
+  \item Renewable if re-injection keeps the reservoir.
+  \item \textbf{Base-load}: runs about 98\% of the time, not weather-dependent.
+  \item Very low emissions; small land area; no fuel cost.
+\end{itemize}
+\lead{Limitations}
+\begin{itemize}
+  \item Site-specific; costly exploration and drilling (about 20\% success in new areas).
+  \item Well output declines; H$_2$S and dissolved minerals; local fog.
+\end{itemize}
+\lead{Nepal}
+\begin{itemize}
+  \item 28+ hot springs found (1980--1986 survey), subsurface 85--115 $^\circ$C $\rightarrow$ too cool for power, fine for direct use.
+  \item Today: bathing and therapy only (Bhurung Tatopani, Myagdi; Kodari, Sindhupalchowk; Hatiya, Sankhuwasabha).
+  \item Scope: space heating and drying in cold northern areas where electricity is scarce.
+\end{itemize}}
+
+% ====================================================================
+\T{3.5 Biomass and Bio-energy}
+
+{\centering\resizebox{0.97\textwidth}{!}{\figChThreeBBiomass}\par}
+{\color{sub}\footnotesize\centering Routes from biomass to energy (from the All Chapter Notes 3.5.2 and the syllabus line).\par}
+
+\Q{What is biomass / biogas; why biomass conversion is needed; four major routes for converting biomass to energy and useful products; thermo-chemical, physio-chemical and bio-chemical conversion; how biogas reduces the climate change effect}{\m{2+2}\m{1.5+2.5}\m{2+3}\m{1+3}\m{8}\m{2+2+2}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\bo{71 Ch}, \bo{80 Bh}, 70 Asa, 71 Shr, 76 Ash, 72 Ka, 74 Ash, 73 Shr} \gap$\cdot$\gap 71 Ch: ``various biomass \emph{conservation} process'' (struck through on the scan, \emph{conversion} handwritten; filed under 3.1 in the PYQ doc)}
+
+\sbs{%
+\lead{Definitions}
+\begin{itemize}
+  \item \textbf{Biomass}: organic matter from plants and animals (wood, crop residue, dung, waste); stores solar energy captured by photosynthesis.
+  \item \textbf{Biogas}: gas from \textbf{anaerobic digestion} of organic matter: CH$_4$ 50--60\%, CO$_2$ 30--40\%, traces of H$_2$, N$_2$, H$_2$S.
+  \item \textbf{Biofuel}: fuel made from biomass (ethanol, biodiesel, biogas, charcoal, briquette).
+\end{itemize}
+\lead{Why conversion is needed}
+\begin{itemize}
+  \item Raw biomass: bulky, wet, low energy density $\rightarrow$ costly to transport and store.
+  \item Open burning is inefficient (about 10\% in a traditional stove) and smoky $\rightarrow$ indoor air pollution.
+  \item Conversion gives \textbf{liquid and gaseous fuels} usable in engines, stoves, vehicles.
+  \item Uses waste (husk, sawdust, dung) $\rightarrow$ less deforestation.
+\end{itemize}}{%
+\lead{1. Thermo-chemical (heat)}
+\begin{itemize}
+  \item \textbf{Direct combustion}: dry biomass burnt for heat or steam.
+  \item \textbf{Pyrolysis}: heated \textbf{without air} $\rightarrow$ charcoal, bio-oil, gas.
+  \item \textbf{Gasification}: heated with \textbf{limited air} (above 700 $^\circ$C) $\rightarrow$ producer gas: CO 15--29\%, H$_2$ 5--15\%, CO$_2$ 5--15\%, N$_2$ 50--65\%, some CH$_4$ $\rightarrow$ engines, turbines.
+  \item \textbf{Liquefaction}: high temperature, high pressure, catalyst $\rightarrow$ fuel oil.
+\end{itemize}
+\lead{2. Bio-chemical (microbes)}
+\begin{itemize}
+  \item \textbf{Anaerobic digestion}: methanogenic bacteria, no oxygen $\rightarrow$ biogas + slurry (manure).
+  \item \textbf{Fermentation}: yeast turns sugars and starch $\rightarrow$ ethanol, then distillation.
+\end{itemize}
+\lead{3. Physio-chemical}
+\begin{itemize}
+  \item Oil pressed from seeds (jatropha, mustard, soybean) $\rightarrow$ \textbf{transesterification} with methanol $\rightarrow$ biodiesel + glycerine.
+\end{itemize}
+\lead{4. Physical (densification)}
+\begin{itemize}
+  \item Chipping, drying, compressing loose residue $\rightarrow$ \textbf{briquettes}, pellets.
+\end{itemize}}
+
+\sbs{%
+\lead{How biogas reduces climate change (73 Shr)}
+\begin{itemize}
+  \item Captures CH$_4$ from dung that would otherwise escape (CH$_4$ warms about 28$\times$ more than CO$_2$) and burns it to CO$_2$. \added
+  \item Replaces fuelwood $\rightarrow$ less deforestation $\rightarrow$ forests keep absorbing CO$_2$.
+  \item Replaces kerosene and LPG (fossil CO$_2$).
+  \item Slurry replaces chemical fertilizer.
+  \item One household plant cuts about \textbf{4.6 t CO$_2$} per year (All Chapter Notes).
+\end{itemize}}{%
+\lead{Answer skeleton, [8] (73 Shr)}
+\begin{itemize}
+  \item Define biogas + composition (1--2 lines).
+  \item The four routes, two lines each, with products.
+  \item Biogas plant: digester (airtight), inlet, outlet; dung + water.
+  \item Climate points above.
+\end{itemize}}
+
+\Q{Briquette and biogas as energy sources in the context of Nepal; common sources of biomass in Nepal}{\m{4}\m{2}}
+{\color{sub}\footnotesize \yr{\bo{69 Ch}, \bo{78 Bh}}}
+
+\sbs{%
+\lead{Sources of biomass in Nepal}
+\begin{itemize}
+  \item \textbf{Fuelwood} from forests: the largest single energy source for households.
+  \item \textbf{Agricultural residue}: rice husk and straw, maize cobs and stalks, wheat straw, sugarcane bagasse.
+  \item \textbf{Animal dung} (cattle, buffalo).
+  \item Forest waste: sawdust, leaves, twigs, shrubs.
+  \item Industrial residue: bagasse, tea and coffee waste; municipal organic waste.
+\end{itemize}
+\lead{Biogas in Nepal}
+\begin{itemize}
+  \item Household digesters fed with dung (+ toilet) $\rightarrow$ cooking gas + slurry.
+  \item Promoted by AEPC with subsidy; hundreds of thousands of plants, mostly in the Terai and mid-hills. \added
+  \item Benefits: smoke-free kitchen, saves about 2.8 hours a day of women's work, better sanitation, manure.
+  \item Limits: needs 2+ cattle and water, low gas in cold winters and at high altitude.
+\end{itemize}}{%
+\lead{Briquettes in Nepal}
+\begin{itemize}
+  \item Loose residue (rice husk, sawdust, forest weed, char dust) compressed in a mould.
+  \item Better fuel: denser, uniform, burns longer and cleaner, easy to store and carry.
+  \item Uses: space and water heating in homes, lodges, restaurants; tea processing; cardamom, vegetable and mushroom drying; tobacco curing.
+  \item Turns waste and invasive weeds into income; cuts fuelwood demand.
+\end{itemize}}
+
+\Q{Define E number; how biofuels differ from other sources of energy}{\m{1+3}}
+{\color{sub}\footnotesize \yr{\bo{70 Ch}}}
+
+\sbs{%
+\lead{E number}
+\begin{itemize}
+  \item E\textit{n} = blend of \textit{n}\% ethanol in petrol by volume.
+  \item E10 = 10\% ethanol + 90\% petrol (runs in most engines unmodified); E85 needs flex-fuel engines; E100 = pure ethanol.
+  \item Ethanol raises octane rating; has about one-third less energy per litre than petrol.
+\end{itemize}}{%
+\lead{How biofuels differ}
+\begin{itemize}
+  \item \textbf{Renewable}: regrown each season; fossil fuels took millions of years.
+  \item \textbf{Near carbon-neutral}: CO$_2$ released was absorbed while the crop grew.
+  \item Biodegradable, low sulphur, oxygenated $\rightarrow$ cleaner burning.
+  \item Lower energy density; land and water use; can compete with food crops.
+  \item Unlike solar or wind, a \textbf{storable fuel} usable in existing engines.
+\end{itemize}}
+
+\Q{How the synthetic fuel from biomass works; bio fuel cells}{\m{2+4}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{74 Ch}}}
+
+\sbs{%
+\lead{Synthetic fuel from biomass}
+\begin{itemize}
+  \item Biomass dried, sometimes pyrolysed $\rightarrow$ \textbf{gasified} with limited oxygen $\rightarrow$ \textbf{syngas} (CO + H$_2$).
+  \item Syngas cleaned (tar, dust removed) $\rightarrow$ catalytic synthesis:
+  \begin{itemize}
+    \item \textbf{Fischer-Tropsch} $\rightarrow$ synthetic diesel, petrol, jet fuel.
+    \item Methanol, DME, or pure hydrogen.
+  \end{itemize}
+  \item Syngas can also be burnt directly in engines, turbines or high-temperature fuel cells.
+  \item More energy recovered than burning the raw biomass.
+\end{itemize}}{%
+\lead{Bio fuel cells \added}
+\begin{itemize}
+  \item Fuel cell that uses \textbf{biological catalysts} to oxidise an organic fuel (glucose, wastewater, acetate) directly to electricity.
+  \item \textbf{Microbial fuel cell}: bacteria at the anode break down organic matter $\rightarrow$ release e$^-$ (to the electrode) and H$^+$ (through a membrane) $\rightarrow$ cathode: O$_2$ + H$^+$ + e$^-$ $\rightarrow$ water.
+  \item \textbf{Enzymatic fuel cell}: enzymes (eg glucose oxidase) replace platinum.
+  \item Pros: room temperature, cheap catalysts, treats wastewater while making power.
+  \item Cons: very low power density, short enzyme life.
+  \item Uses: wastewater plants, implantable medical devices, remote sensors.
+\end{itemize}}
+
+% ====================================================================
+\T{3.6 Hydrogen Energy and Fuel Cell}
+
+\Q{What a fuel cell is and how it works; working principle of the PEM fuel cell with a neat sketch; its applications; concept and types of fuel cells; fuel cells to avoid GHG emissions}{\m{4}\m{3}\m{2+1+2}\m{2+1}\m{4+1}\m{1+4}\m{8}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\texttt{\bo{81 Ch}}, \bo{69 Ch}, 71 Shr, 79 Ba, \bo{78 Bh}, \bo{75 Ch}, 81 Ba, \bo{81 Bh}, 80 Ba} \gap$\cdot$\gap 75 Ch and 80 Ba ask PEM together with SOFC (next question)}
+
+\sbsr{0.45}{%
+{\centering\resizebox{\linewidth}{!}{\figChThreeBPem}\par}
+{\color{sub}\footnotesize PEM fuel cell (redrawn from Bikal sir, Ch3 session 3).\par}
+\lead{Fuel cell}
+\begin{itemize}
+  \item Electrochemical device: converts the \textbf{chemical energy} of a fuel (H$_2$) + oxidant (O$_2$) \textbf{directly to DC electricity}, heat and water.
+  \item Parts: \textbf{anode} (fuel side), \textbf{cathode} (air side), \textbf{electrolyte} (passes only ions), \textbf{catalyst}.
+  \item Runs as long as fuel and air are supplied.
+  \item No combustion $\rightarrow$ not limited by the Carnot efficiency.
+  \item Single cell about 0.7 V on load $\rightarrow$ cells stacked in series.
+\end{itemize}}{%
+\lead{PEM (polymer electrolyte / proton exchange membrane)}
+\begin{itemize}
+  \item Electrolyte: solid \textbf{polymer membrane} (Nafion) that conducts H$^+$ only.
+  \item Electrodes: porous carbon with \textbf{platinum} catalyst.
+  \item Runs at 60--80 $^\circ$C $\rightarrow$ quick start.
+\end{itemize}
+\lead{Working}
+\begin{enumerate}
+  \item H$_2$ fed to the anode; Pt splits it: H$_2 \rightarrow$ 2H$^+$ + 2e$^-$.
+  \item H$^+$ crosses the membrane; e$^-$ cannot $\rightarrow$ flow through the external load as current.
+  \item At the cathode: $\tfrac12$O$_2$ + 2H$^+$ + 2e$^-$ $\rightarrow$ H$_2$O.
+  \item Overall: H$_2$ + $\tfrac12$O$_2$ $\rightarrow$ H$_2$O, $E^0 = 1.229$ V.
+\end{enumerate}
+\lead{Applications}
+\begin{itemize}
+  \item \textbf{Transport} (primary): fuel-cell cars, buses, forklifts.
+  \item Stationary backup and distributed power; telecom towers.
+  \item Portable power (laptops, military).
+\end{itemize}
+\lead{Pros and cons}
+\begin{itemize}
+  \item Pros: high power density, low temperature, only water emitted.
+  \item Cons: costly Pt; needs very pure H$_2$ (CO poisons Pt); water management.
+\end{itemize}}
+
+\sbs{%
+\lead{Types of fuel cells (81 Ba)}
+\begin{center}\small
+\begin{tabular}{@{}L{1.25cm}L{1.9cm}L{1.05cm}L{1.7cm}@{}}
+\hrow \thead{Type} & \thead{Electrolyte} & \thead{$^\circ$C} & \thead{Use} \\
+AFC & KOH solution & 150--200 & Apollo spacecraft \\
+PEMFC & polymer membrane & 60--80 & vehicles, portable \\
+PAFC & phosphoric acid & 150--200 & buildings, 200 kW \\
+MCFC & molten carbonate & about 650 & MW plants \\
+SOFC & solid ceramic (YSZ) & 500--1000 & power plants, CHP \\
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Development: Grove's gas battery (1839) $\rightarrow$ Bacon's alkaline cell (1930s--50s) $\rightarrow$ NASA Apollo AFC $\rightarrow$ PEM cars today. \added
+\end{itemize}}{%
+\lead{Fuel cells to avoid GHG (79 Ba)}
+\begin{itemize}
+  \item Only product of an H$_2$ fuel cell is \textbf{water} $\rightarrow$ no CO$_2$, NO$_x$, soot at the point of use.
+  \item About twice as efficient as an engine $\rightarrow$ less primary energy per km.
+  \item Zero-emission only if H$_2$ is \textbf{green} (electrolysis by hydro, solar, wind).
+  \item Eg: a fuel-cell bus running on H$_2$ made from Nepal's surplus hydroelectricity replaces a diesel bus.
+\end{itemize}
+\lead{Answer skeleton, PEM [4]}
+\begin{itemize}
+  \item Labelled sketch (anode, membrane, cathode, load).
+  \item Anode and cathode reactions + overall.
+  \item Two applications.
+\end{itemize}}
+
+\Q{Solid oxide fuel cell (SOFC): basic construction and working; principles of PEM and SOFC compared}{\m{4}\m{4}\m{4+1}\m{8}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{70 Ch}, \bo{75 Ch}, 80 Ba, 72 Ka}}
+
+\sbsr{0.4}{%
+\figT{ch3b_sofc}
+{\color{sub}\footnotesize SOFC (Bikal sir, Ch3 session 3). O$^{2-}$ ions cross the solid electrolyte from cathode to anode.\par}}{%
+\lead{Construction}
+\begin{itemize}
+  \item Four layers, three ceramic, a few mm thick per cell:
+  \begin{itemize}
+    \item \textbf{Cathode}: porous LSM (lanthanum strontium manganite). \added
+    \item \textbf{Electrolyte}: dense \textbf{yttria-stabilised zirconia (YSZ)}, conducts O$^{2-}$ at high temperature. \added
+    \item \textbf{Anode}: porous Ni-YSZ cermet. \added
+    \item \textbf{Interconnect} joining cells.
+  \end{itemize}
+  \item Hundreds of cells in series $\rightarrow$ SOFC stack; tubular or planar.
+  \item Runs at \textbf{500--1000 $^\circ$C}: ceramics become ionically active only when hot.
+\end{itemize}
+\lead{Working}
+\begin{enumerate}
+  \item Cathode: O$_2$ + 4e$^-$ $\rightarrow$ 2O$^{2-}$.
+  \item O$^{2-}$ diffuses through the electrolyte to the anode.
+  \item Anode: 2H$_2$ + 2O$^{2-}$ $\rightarrow$ 2H$_2$O + 4e$^-$ (also CO + O$^{2-}$ $\rightarrow$ CO$_2$ + 2e$^-$).
+  \item Electrons flow through the external load back to the cathode.
+\end{enumerate}}
+
+\sbs{%
+\lead{SOFC pros and cons}
+\begin{itemize}
+  \item Pros: high efficiency (50--60\%, 80\%+ with heat use); \textbf{fuel flexible} (H$_2$, natural gas, biogas, syngas, reformed inside); no precious-metal catalyst; long stability; low emission.
+  \item Cons: high temperature $\rightarrow$ long start-up, thermal stress, sealing and material problems.
+\end{itemize}}{%
+\lead{PEM Vs SOFC}
+\begin{center}\small
+\begin{tabular}{@{}L{1.55cm}L{2.0cm}L{2.0cm}@{}}
+\hrow \thead{Point} & \thead{PEM} & \thead{SOFC} \\
+Electrolyte & polymer membrane & solid ceramic (YSZ) \\
+Ion carried & H$^+$, anode $\rightarrow$ cathode & O$^{2-}$, cathode $\rightarrow$ anode \\
+Water forms at & cathode & anode \\
+Temperature & 60--80 $^\circ$C & 500--1000 $^\circ$C \\
+Catalyst & platinum & nickel, ceramics \\
+Fuel & pure H$_2$ & H$_2$, CO, CH$_4$ \\
+Start-up & seconds & hours \\
+Use & vehicles, portable & stationary, CHP \\
+\end{tabular}
+\end{center}}
+
+\Q{Battery Vs fuel cell}{\m{3}}
+{\color{sub}\footnotesize \yr{\texttt{\bo{80 Ch}}, 76 Ash} \gap$\cdot$\gap see also 82 Shr below (can fuel cells replace batteries)}
+
+\sbs{%
+\begin{center}\small
+\begin{tabular}{@{}L{1.7cm}L{2.0cm}L{2.0cm}@{}}
+\hrow \thead{Point} & \thead{Battery} & \thead{Fuel cell} \\
+Nature & \textbf{storage} device & \textbf{conversion} device \\
+Reactants & stored inside (electrodes) & supplied from outside (H$_2$, air) \\
+Electrodes & consumed / changed & not consumed \\
+Operation & limited, then recharge & continuous while fuel flows \\
+Refuel & hours of charging & minutes to refill H$_2$ \\
+\end{tabular}
+\end{center}}{%
+\begin{itemize}
+  \item Both generate power \textbf{electrochemically} (same chemistry family).
+  \item Battery energy is fixed by its size; fuel cell energy by the tank $\rightarrow$ fuel cell suits long range.
+  \item Battery: higher round-trip efficiency (about 90\% Vs 30--40\% for electricity $\rightarrow$ H$_2$ $\rightarrow$ electricity). \added
+\end{itemize}}
+
+\Q{Basics of electrochemistry}{\m{2}}
+{\color{sub}\footnotesize \yr{\bo{74 Ch}}}
+
+\sbs{%
+\begin{itemize}
+  \item Electrochemistry: chemical reactions that produce or are driven by electric current; \textbf{redox} reactions.
+  \item \textbf{Oxidation} (loss of e$^-$) at the \textbf{anode}; \textbf{reduction} (gain of e$^-$) at the \textbf{cathode}.
+  \item \textbf{Electrolyte} carries ions inside; electrons go through the external circuit.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{Galvanic cell} (battery, fuel cell): spontaneous reaction $\rightarrow$ electricity. \textbf{Electrolytic cell}: electricity drives the reaction (electrolysis of water).
+  \item Cell voltage from free energy: $\Delta G = -nFE$ ($F$ = 96485 C/mol); H$_2$/O$_2$: $E^0 = 1.229$ V. \added
+\end{itemize}}
+
+\Q{What is hydrogen fuel; its advantages and disadvantages; compared with (over) solar energy; potential of hydrogen technologies as an alternative energy source}{\m{1+3}\m{4}\m{8}\m{2}\m{2+4}\m{3}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\bo{83 Bh}, \bo{80 Bh}, 74 Ash, \bo{71 Ch}, 73 Shr, \bo{69 Ch}}}
+
+\sbs{%
+\lead{Hydrogen fuel}
+\begin{itemize}
+  \item Lightest, most abundant element; on Earth found only in compounds (water, hydrocarbons).
+  \item An \textbf{energy carrier}, not a primary source: energy must be spent to make it.
+  \item Burns or reacts with O$_2$: 2H$_2$ + O$_2$ $\rightarrow$ 2H$_2$O + energy.
+  \item Used in fuel cells or engines; rocket fuel.
+  \item Energy per kg about 120--142 MJ, about 3$\times$ petrol; per litre very low. \added
+\end{itemize}
+\lead{Advantages}
+\begin{itemize}
+  \item Only water vapour on use $\rightarrow$ no CO$_2$.
+  \item Fuel-cell car goes at least \textbf{twice as far} as a petrol car on the same energy.
+  \item Made from many sources (water + any electricity).
+  \item \textbf{Stores} surplus renewable electricity for months.
+\end{itemize}
+\lead{Disadvantages}
+\begin{itemize}
+  \item Costly to produce; most H$_2$ today comes from natural gas (CO$_2$).
+  \item Hard to store: high pressure or $-$253 $^\circ$C liquefaction takes much energy.
+  \item Leaks easily; wide flammability range; invisible flame.
+  \item Little refuelling infrastructure.
+\end{itemize}}{%
+\lead{Hydrogen over solar (80 Bh, 73 Shr)}
+\begin{center}\small
+\begin{tabular}{@{}L{1.5cm}L{2.15cm}L{2.15cm}@{}}
+\hrow \thead{Point} & \thead{Hydrogen} & \thead{Solar} \\
+Type & carrier (secondary) & primary source \\
+Availability & any time, from storage & daytime, weather-bound \\
+Storage & storable fuel & needs batteries \\
+Transport use & direct (fuel-cell vehicles) & via batteries \\
+Cost & high, still developing & low, mature \\
+Efficiency chain & losses in making and storing & direct conversion \\
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item Best together: solar electricity $\rightarrow$ electrolysis $\rightarrow$ H$_2$ stored for night, winter or vehicles.
+\end{itemize}
+\lead{Potential as an alternative (83 Bh)}
+\begin{itemize}
+  \item Clean fuel for heavy transport, industry (steel, fertilizer) and seasonal storage.
+  \item Uses: ammonia, methanol, refining; fuel-cell vehicles; heating; storing off-peak hydro and wind energy.
+  \item Limits today: cost, storage, safety, infrastructure.
+\end{itemize}}
+
+\Q{Hydrogen production and storage; producing hydrogen from a renewable source and using it in an environment-friendly society; generating hydrogen as an energy carrier and its advantages for Nepal}{\m{4}\m{2}\m{2+3}\m{3}\m{2+2}\m{4}}
+{\color{sub}\footnotesize \tF{6} \gap \yr{\texttt{\bo{79 Ch}}, \bo{74 Ch}, \bo{82 Bh}, \bo{79 Bh}, 71 Shr, 81 Ba}}
+
+\sbs{%
+\lead{Production}
+\begin{itemize}
+  \item \textbf{Steam reforming} of natural gas: CH$_4$ + H$_2$O $\rightarrow$ CO + 3H$_2$; then CO + H$_2$O $\rightarrow$ CO$_2$ + H$_2$. Cheapest, most H$_2$ today, emits CO$_2$ (``grey'').
+  \item \textbf{Coal gasification}, \textbf{biomass gasification} $\rightarrow$ syngas $\rightarrow$ H$_2$.
+  \item \textbf{Electrolysis of water}: 2H$_2$O $\rightarrow$ 2H$_2$ + O$_2$ using electricity; ``green'' if the power is renewable.
+  \item Thermolysis and thermo-chemical cycles (very high heat, solar or nuclear).
+  \item Photo-biological (algae) and photo-electrochemical: research stage.
+\end{itemize}}{%
+\lead{Storage}
+\begin{itemize}
+  \item \textbf{Compressed gas}: 350--700 bar (5000--10000 psi) composite cylinders.
+  \item \textbf{Liquid}: cooled to $-$253 $^\circ$C in insulated dewars; boil-off losses.
+  \item \textbf{Metal hydrides}: H$_2$ absorbed into metal, released by heating; safe, heavy.
+  \item \textbf{Carbon nanotubes} and other sorbents (research); chemical carriers (ammonia).
+  \item A car needs 5--10 kg of H$_2$ for about 500 km (300 miles).
+\end{itemize}}
+
+\sbs{%
+\lead{From a renewable source (79 Ch)}
+\begin{itemize}
+  \item Hydro / solar / wind electricity $\rightarrow$ electrolyser (alkaline or PEM) $\rightarrow$ H$_2$ at cathode, O$_2$ at anode $\rightarrow$ compress and store.
+  \item Or biogas reforming / biomass gasification.
+\end{itemize}
+\lead{Use in an environment-friendly society}
+\begin{itemize}
+  \item Fuel-cell vehicles, buses and trucks; backup power; heating; industrial feedstock.
+  \item Emits only water $\rightarrow$ clean cities.
+\end{itemize}}{%
+\lead{Advantages for Nepal (79 Bh) \added}
+\begin{itemize}
+  \item Wet-season \textbf{spill} of hydroelectricity $\rightarrow$ green H$_2$ instead of wasted water.
+  \item Make \textbf{ammonia fertilizer} at home: Nepal imports all its urea.
+  \item Cuts petroleum import for trucks and buses; energy security.
+  \item Kathmandu University's Green Hydrogen Lab works on this with NEA.
+\end{itemize}}
+
+\Q{Safety aspects of hydrogen as a fuel; can fuel cells replace batteries or petroleum fuel in transport}{\m{2+2}\m{2+3}}
+{\color{sub}\footnotesize \yr{\texttt{82 Shr}, \bo{82 Bh}} \gap$\cdot$\gap 82 Bh pairs safety with production and storage (above)}
+
+\sbs{%
+\lead{Safety aspects (Bikal sir)}
+\begin{itemize}
+  \item Lighter than air $\rightarrow$ rises and \textbf{disperses fast} outdoors (safer than petrol vapour).
+  \item High diffusion coefficient (about 4$\times$ methane) $\rightarrow$ dilutes quickly.
+  \item Burns with an \textbf{invisible flame}, little radiated heat.
+  \item \textbf{Colourless, odourless} $\rightarrow$ leaks are not noticed: sensors needed (Pd-based).
+  \item Wide flammability range (4--75\% in air), very low ignition energy. \added
+  \item Embrittles some metals; high-pressure and cryogenic hazards.
+  \item Measures: ventilation, leak detectors, flame detectors, pressure-relief valves, certified tanks.
+\end{itemize}}{%
+\lead{Can fuel cells replace batteries / petroleum in transport?}
+\begin{itemize}
+  \item \textbf{Yes, partly}: fuel-cell vehicles refuel in minutes, have long range and emit only water $\rightarrow$ good for buses, trucks, long routes.
+  \item \textbf{Not fully yet}:
+  \begin{itemize}
+    \item H$_2$ cost and lack of refuelling stations.
+    \item Battery EVs are more efficient (about 90\% Vs 30--40\% round trip) and cheaper for cars and short trips.
+    \item Pt catalyst cost; storage on board.
+  \end{itemize}
+  \item Likely future: batteries for light vehicles, fuel cells for heavy and long-haul transport; both replace petroleum.
+\end{itemize}}
+
+\Q{Coal-fired plants and integrated gasifier fuel cell (IGFC) systems}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet}
+
+\sbs{%
+\begin{itemize}
+  \item Conventional coal plant: burn coal $\rightarrow$ steam $\rightarrow$ turbine; about 33--40\% efficient, high CO$_2$.
+  \item \textbf{IGFC}: coal \textbf{gasified} to syngas (CO + H$_2$) $\rightarrow$ cleaned $\rightarrow$ fed to a high-temperature fuel cell (SOFC or MCFC). \added
+\end{itemize}}{%
+\begin{itemize}
+  \item Fuel-cell exhaust heat drives a gas / steam turbine (combined cycle) $\rightarrow$ 50--60\% efficiency.
+  \item Concentrated CO$_2$ stream $\rightarrow$ easy carbon capture.
+\end{itemize}}

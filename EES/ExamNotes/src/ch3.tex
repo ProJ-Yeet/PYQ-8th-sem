@@ -1,0 +1,665 @@
+\section{Renewable Energy Sources}
+\input{ch3-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+{\color{sub}\footnotesize 14 hours, 20 of 40 marks (EX 701): half the paper. Counts are papers out of 29.}
+\begin{itemize}
+  \item \textbf{Hydropower} (21 papers): how a plant works with a schematic (8), impulse Vs reaction turbines (9), classification by capacity, $P=\eta\rho gQH$ numericals (3). See 3.2.
+  \item \textbf{Fuel cells and hydrogen} (23 papers): PEM / SOFC working (11), hydrogen as fuel (+)/(-), production and storage (13). See 3.6.
+  \item \textbf{Solar} (24 papers): working of the PV cell (8), \textbf{PV system design} (10, every EX 757 paper), solar constant / insolation / peak sun (5). This section.
+  \item \textbf{Wind} (15): generation, components, factors; $P=\tfrac12 C_p\rho Av^3$ numericals (4). See 3.3.
+  \item \textbf{Biomass} conversion routes (9 of 12 biomass papers). Geothermal: short notes only (5). See 3.4, 3.5.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Every source is a natural \textbf{flow} turned into electricity through a chain of \textbf{efficiencies}:
+  \begin{itemize}
+    \item water: $P=\eta\rho gQH$
+    \item wind: $P=\tfrac12 C_p\rho A v^3$
+    \item sun: daily Ah balance, load $=$ PSH $\times$ array current $\times$ losses.
+  \end{itemize}
+  \item Nepal angle the examiner wants: hydro potential 83 GW (about 42 GW economically feasible), mean insolation 4.7 kWh/m$^2$/day, no proper wind map yet.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Solar cell working $+$ its I-V curve (with temperature) \m{4}\m{8}.
+  \item PV design: (a) daily load (b) array (c) battery (d) charge controller (e) layout \m{1+2+2+1+2}.
+  \item Turbine types $+$ impulse Vs reaction; hydro schematic $+$ Nepal's situation.
+  \item Fuel cell Vs battery; hydrogen (+)/(-) compared with solar.
+\end{itemize}}
+
+% ====================================================================
+\T{3.1 Solar radiation}
+
+\Q{Solar constant, irradiance, insolation, peak sun; beam, diffuse and global radiation and the relation between them}{\m{1}\m{2}\m{3}\m{8}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{72 Ch}, \bo{69 Ch}, 71 Shr, 76 Ash, \bo{82 Bh}} \gap$\cdot$\gap variants: all four definitions for [8] (72 Ch); ``solar constant, global irradiation and peak sun'' (69 Ch); ``define insolation'' [1] (82 Bh, with the PV cell)}
+
+\sbs{%
+\lead{Definitions}
+\begin{itemize}
+  \item \textbf{Solar constant} $I_{sc}$: solar power per unit area, on a surface normal to the rays, at the mean Earth--Sun distance (1 AU), \textbf{outside the atmosphere}.
+  \begin{itemize}
+    \item $I_{sc}=1367$ W/m$^2$ (World Radiation Center). Newer satellite value 1361 W/m$^2$. \added
+    \item Not truly constant: varies about $\pm3.3\%$ over the year, $I_n=I_{sc}\,[1+0.033\cos(360n/365)]$, largest in January (Earth nearest the Sun).
+  \end{itemize}
+  \item \textbf{Irradiance} $G$: intensity of solar radiation on unit area of the Earth's surface at an instant. Unit W/m$^2$ (power).
+  \item \textbf{Insolation}: total solar energy received on unit area in a day. Unit Wh/m$^2$/day (energy).
+  \begin{itemize}
+    \item Nepal: 4500--5500 Wh/m$^2$/day usable, national average about 4.7 kWh/m$^2$/day.
+  \end{itemize}
+\end{itemize}}{%
+\figChThreeRadiation
+{\color{sub}\scriptsize\centering Beam, diffuse and global radiation (redrawn from Sir's notes p12).\par}}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Peak sun (hours), PSH}: the number of hours of a hypothetical 1000 W/m$^2$ sun that would deliver the day's insolation.
+  \begin{itemize}
+    \item PSH $=$ insolation (kWh/m$^2$/day) $\div$ 1 kW/m$^2$.
+    \item 5 kWh/m$^2$/day $\rightarrow$ 5 peak sun hours. The number PV sizing uses.
+  \end{itemize}
+  \item \textbf{Air mass} AM $=1/\cos\theta_z$: path length through the atmosphere. AM1 = Sun overhead. AM1.5 = PV test standard.
+\end{itemize}
+\lead{Answer skeleton, [8] (72 Ch)}
+\begin{itemize}
+  \item Each term: definition $+$ unit $+$ value (1367 W/m$^2$; W/m$^2$; Wh/m$^2$/day; hours).
+  \item Show insolation $\div$ 1 kW/m$^2$ $=$ PSH with a Nepal example (4.7 kWh/m$^2$/day $\rightarrow$ 4.7 h).
+\end{itemize}}{%
+\lead{Beam, diffuse, global}
+\begin{itemize}
+  \item \textbf{Beam (direct)} $B$: reaches the ground in a straight line from the Sun's disc, unscattered. Casts shadows. Only this can be concentrated.
+  \item \textbf{Diffuse} $D$: scattered by molecules, dust, cloud. Arrives from the whole sky, present even on a cloudy day.
+  \item \textbf{Global} $G$: total short-wave radiation on a \textbf{horizontal} surface $=$ beam $+$ diffuse.
+  \item Relation: $G = B\cos\theta_z + D$, with $\theta_z$ the zenith angle of the Sun (the $B\cos\theta_z$ term is the beam falling on the horizontal plane).
+  \item Measured by:
+  \begin{itemize}
+    \item pyrheliometer: beam (normal incidence)
+    \item pyranometer: global
+    \item pyranometer with shading ring: diffuse.
+  \end{itemize}
+\end{itemize}}
+
+\Q{Factors affecting solar intensity; applications of solar energy; benefits of solar electricity}{\m{2+2}\m{3}}
+{\color{sub}\footnotesize \yr{\bo{70 Ch}, \bo{78 Bh}}}
+
+\sbs{%
+\lead{Factors affecting intensity on the ground}
+\begin{itemize}
+  \item \textbf{Sun angle}: latitude, season (declination), time of day. Insolation falls with the cosine of the angle from normal: a beam at 30$^\circ$ to the ground spreads over twice the area.
+  \item \textbf{Air mass}: longer path at low sun $\rightarrow$ more absorption and scattering.
+  \item \textbf{Atmosphere}: cloud, humidity, dust, smoke and pollution.
+  \item \textbf{Altitude}: thinner air above $\rightarrow$ stronger sun in the Himalaya.
+  \item \textbf{Surface tilt and orientation}, shading, ground reflection (albedo).
+  \item Earth--Sun distance (elliptical orbit, $\pm3.3\%$).
+\end{itemize}
+\lead{Applications of solar energy}
+\begin{itemize}
+  \item Thermal: water heating, space heating, drying, cooking, distillation (solar still), solar pond, CSP power.
+  \item PV: solar home systems, street lights, water pumping, telecom towers and BTS, health posts (vaccine fridges), mini-grids, grid-tied rooftop and solar farms.
+\end{itemize}}{%
+\lead{Benefits of solar electricity}
+\begin{itemize}
+  \item Clean: no emission, noise or fuel during operation.
+  \item Renewable and free fuel, available almost everywhere.
+  \item No moving parts $\rightarrow$ high reliability, low O\&M.
+  \item Modular: from a 10 Wp lamp to a MW farm, extend later.
+  \item Long life: modules about 25--30 years.
+  \item Ideal off-grid: remote villages far from the national grid.
+  \item Cuts imported fuel (kerosene, diesel) $\rightarrow$ saves foreign currency.
+\end{itemize}
+\lead{Limitations (for the (+)/(-) version)}
+\begin{itemize}
+  \item High initial cost; battery is the weak, costly part.
+  \item No output at night, low output on cloudy days $\rightarrow$ storage needed.
+  \item Large area per kW; output falls when the module is hot.
+\end{itemize}}
+
+\Q{Solar energy in Nepal: suitability as an alternative source; potential of solar PV and solar thermal}{\m{4}\m{8}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{75 Ash, 76 Ash} \gap$\cdot$\gap variants: ``suitability of solar energy as an alternative energy source in Nepal'' [8] (75 Ash); ``solar constant; potential of solar PV and solar thermal in context to Nepal'' [2+4] (76 Ash)}
+
+\sbs{%
+\lead{Why Nepal suits solar}
+\begin{itemize}
+  \item Average 6.8 sunshine hours/day, about 2482 hours/year, about 300 sunny days/year.
+  \item Insolation 3.9--5.1 kWh/m$^2$/day, national average 4.7 (SWERA map, CES/IOE).
+  \item Latitude 26--30$^\circ$N: high sun angle all year. High altitude $\rightarrow$ clear, thin air.
+  \item Scattered hill and mountain settlements: grid extension costly, a stand-alone PV system is not.
+  \item Hydro output dips in the dry season, exactly when sunshine peaks $\rightarrow$ solar complements hydro.
+\end{itemize}
+\lead{Theoretical PV potential (Sir's notes p84)}
+\begin{itemize}
+  \item $0.12 \times 4.7$ kWh/m$^2$/day $\times$ 147\,181 km$^2$ $\approx 83\,000$ GWh/day.
+  \item That is an average power of about 3.5 TW. The slide's ``17.7 TW'' does not follow from its own numbers; write the GWh/day figure. \added
+  \item Commercial grid-connected potential (SWERA): about 2100 MW. \added
+\end{itemize}}{%
+\lead{Solar thermal potential}
+\begin{itemize}
+  \item Solar water heaters: common on Kathmandu roofs since the 1970s (first prototype 1968; Balaju Yantra Shala 1974).
+  \item Solar dryers for fruit, vegetables, herbs in the hills (RIDS-Nepal, AEPC programmes).
+  \item Solar cookers in high-altitude areas (Mustang, Kagbeni) where fuelwood is scarce.
+\end{itemize}
+\lead{Barriers}
+\begin{itemize}
+  \item High upfront cost, battery replacement every few years.
+  \item Weak after-sales service in remote areas; poor-quality imports.
+  \item Monsoon cloud lowers June--September output.
+\end{itemize}
+\lead{Answer skeleton, [8]}
+\begin{itemize}
+  \item Insolation and sunshine data (2 lines).
+  \item 4--5 reasons it suits Nepal (geography, off-grid, complements hydro).
+  \item Applications already in use: SHS, pumping, SWH, dryers, telecom.
+  \item Barriers $+$ AEPC subsidy as the policy answer.
+\end{itemize}}
+
+% ====================================================================
+\T{3.1 Solar thermal energy}
+
+\Q{Solar thermal energy and its applications; solar water heater; solar dryer; varieties of solar heating system}{\m{2}\m{3}\m{4}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{71 Ch}, \bo{69 Ch}, 70 Asa, \bo{81 Bh}} \gap$\cdot$\gap variants: ``define solar water heater'' (69 Ch); ``define solar dryer'' (70 Asa); ``varieties of solar heating system'' (81 Bh)}
+
+\sbs{%
+\lead{Solar thermal energy}
+\begin{itemize}
+  \item Collecting solar radiation and converting it into \textbf{heat}, for direct use or to make electricity.
+  \item Performance depends on insolation, ambient temperature and the collector's own thermal properties.
+  \item \textbf{Collectors}:
+  \begin{itemize}
+    \item non-concentrating (fixed): flat plate (up to 100$^\circ$C, uses beam $+$ diffuse), evacuated tube (vacuum cuts convection loss), compound parabolic
+    \item concentrating (tracking): trough, dish, tower. Beam only, high temperature.
+  \end{itemize}
+  \item Collector efficiency $\eta = [\tau\alpha I - U(T_p - T_a)]/I$.
+\end{itemize}}{%
+\figChThreeSWH
+{\color{sub}\scriptsize\centering Thermosyphon solar water heater (redrawn from the Ch3 deck p9--11).\par}
+\lead{Solar water heater (SWH)}
+\begin{itemize}
+  \item Flat-plate collector (black absorber, glass cover, insulated back) $+$ insulated storage tank.
+  \item \textbf{Thermosyphon}: tank above the collector, hot water rises by natural convection, no pump.
+  \item \textbf{Pumped}: a pump circulates water. Tank can sit below. Needs electricity; often a heat exchanger with antifreeze.
+\end{itemize}}
+
+\sbs{%
+\lead{Applications}
+\begin{itemize}
+  \item Water heating, space heating, swimming pools.
+  \item Drying of crops, fruit, herbs.
+  \item Cooking (box, parabolic cookers).
+  \item Distillation (solar still), salt and heat in a solar pond.
+  \item Solar cooling (absorption chillers), steam for power (CSP).
+\end{itemize}
+\lead{Solar dryer}
+\begin{itemize}
+  \item Air heated in a collector passes over trays of produce, picks up moisture, leaves through a chimney.
+  \item Faster, cleaner drying than open sun: no rain, dust, birds $\rightarrow$ less post-harvest loss.
+  \item Types: direct (cabinet), indirect (separate collector), active (fan forced).
+\end{itemize}}{%
+\lead{Varieties of solar heating system}
+\begin{itemize}
+  \item \textbf{Active}: collectors $+$ pump or fan move the heat (pumped SWH, solar air heaters).
+  \item \textbf{Passive} (building design, no machinery):
+  \begin{itemize}
+    \item \textbf{Direct gain}: south-facing glazing, thick floors and walls store the heat.
+    \item \textbf{Indirect gain}: \textbf{Trombe wall}, a dark massive wall behind glass, heats and releases warmth to the room.
+    \item \textbf{Isolated gain}: \textbf{conservatory / sunspace} attached to the house.
+  \end{itemize}
+  \item \textbf{Swimming-pool heating}: unglazed plastic collectors, area at least half the pool area.
+\end{itemize}
+\lead{Other solar thermal devices (for ``applications'')}
+\begin{itemize}
+  \item \textbf{Solar still}: blackened basin of impure water under a sloped transparent cover. Vapour condenses on the cover and runs into a trough $\rightarrow$ distilled water.
+  \item \textbf{Solar pond}: salt gradient stops convection, bottom layer reaches 70--100$^\circ$C and stores heat.
+  \item \textbf{Solar cooker}: box (oven) type or concentrating (parabolic) type. See 5.2 below.
+\end{itemize}}
+
+\Q{Concentrated solar power; solar thermal technologies and their applications in Nepal}{\m{2+6}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{83 Bh}}}
+
+\sbs{%
+\lead{Concentrated solar power (CSP)}
+\begin{itemize}
+  \item Mirrors or lenses concentrate \textbf{beam} radiation onto a small receiver $\rightarrow$ high temperature $\rightarrow$ steam $\rightarrow$ turbine-generator.
+  \item Needs tracking and clear skies (high direct normal irradiance).
+  \item Thermal storage (molten salt) lets it run after sunset: an edge over PV.
+  \item Types:
+  \begin{itemize}
+    \item \textbf{Parabolic trough}: line focus on an oil-filled receiver tube, N--S axis tracking E--W. The most common.
+    \item \textbf{Parabolic dish}: point focus on a Stirling engine at the focus, 10--25 kW units.
+    \item \textbf{Power tower}: thousands of heliostats on a receiver atop a tower, molten salt.
+    \item \textbf{Linear Fresnel}: flat mirror strips, cheaper. \added
+  \end{itemize}
+\end{itemize}}{%
+\figChThreeCSP
+{\color{sub}\scriptsize\centering Solar thermal power plant (redrawn from Sir's notes p55).\par}
+\lead{Solar thermal technologies in Nepal}
+\begin{itemize}
+  \item \textbf{Solar water heaters}: the biggest use, urban roofs, hotels, hospitals.
+  \item \textbf{Solar dryers}: cabinet dryers for fruit, vegetables, medicinal herbs (6-tray dryers, RIDS).
+  \item \textbf{Solar cookers}: parabolic cookers in Mustang and other high, sunny, fuelwood-poor areas.
+  \item \textbf{High-altitude hot-water systems} for trekking lodges.
+  \item \textbf{CSP}: no plant in Nepal. Small, scattered loads and a cloudy monsoon favour PV $+$ hydro instead. \added
+\end{itemize}}
+
+% ====================================================================
+\T{3.1 Solar cell (photovoltaic technology)}
+
+\Q{Working principle of the solar (PV) cell; how sunlight is converted to electrical energy; P-N junction solar cell; applications}{\m{2}\m{3}\m{4}\m{1+4}\m{2+4}\m{8}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\texttt{82 Shr}, 72 Ka, 70 Asa, 79 Ba, \bo{76 Ch}, \bo{82 Bh}, \bo{79 Bh}, \bo{74 Ch}} \gap$\cdot$\gap variants: ``principle of PV technology and its applications'' [8] (72 Ka); ``draw P-N junction solar cell and explain'' (79 Ba); ``solar radiation as source of energy, with solar cell and solar plant function +Fig'' [2+4] (74 Ch)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item A \textbf{solar (PV) cell} is a P-N junction semiconductor device that converts light \textbf{directly} into DC electricity by the \textbf{photovoltaic effect}.
+  \item Material: mostly crystalline silicon (86\% of modules). One layer doped with phosphorus (n-type), the other with boron (p-type).
+\end{itemize}
+\lead{Three things a PV cell must do}
+\begin{enumerate}
+  \item \textbf{Absorb} light $\rightarrow$ create electron--hole pairs.
+  \item \textbf{Separate} the carriers (the junction's electric field).
+  \item \textbf{Extract} them to an external circuit (contacts).
+\end{enumerate}
+\lead{Cell $\rightarrow$ module $\rightarrow$ array}
+\begin{itemize}
+  \item One cell: about 0.6 V, up to 8 A (15 cm $\times$ 15 cm, about 4 W).
+  \item \textbf{Module}: cells in series, eg 36 cells $\rightarrow$ ``12 V'' module ($V_{mp}\approx 17$--18 V).
+  \item \textbf{Array}: modules in series (voltage) and in parallel (current).
+  \item Rated in \textbf{Wp} at STC: 1000 W/m$^2$, 25$^\circ$C cell, AM1.5.
+\end{itemize}}{%
+\figChThreeCell
+{\color{sub}\scriptsize\centering P-N junction solar cell (redrawn from All Chapter Notes Fig 3.1.15--16).\par}}
+
+\sbs{%
+\lead{Working (step by step)}
+\begin{enumerate}
+  \item P and N layers in contact: electrons diffuse N$\rightarrow$P, holes P$\rightarrow$N $\rightarrow$ a depletion layer with a built-in \textbf{electric field} at the junction.
+  \item Photons with energy above the band gap ($E_g$ = 1.1 eV for Si) are absorbed near the junction $\rightarrow$ electron--hole pairs.
+  \item The field sweeps electrons to the N side and holes to the P side before they recombine.
+  \item Charge builds up: N side negative, P side positive $\rightarrow$ open-circuit voltage about 0.5--0.6 V per cell.
+  \item Connect a load across the front grid and back contact $\rightarrow$ electrons flow through it: DC current.
+  \item Current $\propto$ light intensity $\times$ cell area. Voltage nearly fixed by the material.
+\end{enumerate}}{%
+\lead{Types of cell}
+\begin{itemize}
+  \item Monocrystalline: 15--20\%, costliest, least area per kW.
+  \item Polycrystalline: 13--15\%, cheaper.
+  \item Thin film (a-Si 5--8\%, CdTe and CIS 9--11\%): cheapest per kW, most area.
+\end{itemize}
+\lead{Applications}
+\begin{itemize}
+  \item Solar home systems, lanterns, street lights.
+  \item Water pumping, telecom towers, health posts.
+  \item Grid-tied rooftop and solar farms; satellites, calculators.
+\end{itemize}
+\lead{Solar plant function (74 Ch)}
+\begin{itemize}
+  \item Array $\rightarrow$ charge controller $\rightarrow$ battery $\rightarrow$ inverter $\rightarrow$ loads or grid. See the SHS figure in 4.1 below.
+\end{itemize}}
+
+\Q{I-V characteristic curve of a solar cell; I-V and P-V curves with change in panel temperature}{\m{2}\m{4}\m{8}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{82 Shr}, \texttt{\bo{81 Ch}}, \bo{71 Ch}, 70 Asa} \gap$\cdot$\gap variants: ``working principle with its IV curve'' (82 Shr); ``define characteristics curve'' (70 Asa); 71 Ch Q4 [8] joins it with biomass conversion (3.5) and wind mapping (3.3)}
+
+\sbs{%
+\figChThreeIV
+{\color{sub}\scriptsize\centering I-V and P-V curves, two cell temperatures (shape as in the Ch4 deck p11 and Sir's notes p69--72).\par}
+\lead{Reading the I-V curve}
+\begin{itemize}
+  \item $I_{sc}$ (short-circuit current): $V=0$, the largest current. $\propto$ irradiance.
+  \item $V_{oc}$ (open-circuit voltage): $I=0$, the largest voltage.
+  \item Flat part: cell acts as a current source. Knee: \textbf{maximum power point} (MPP) $(V_m, I_m)$. Steep part: voltage source.
+  \item $P_{max}=V_mI_m$. An MPPT controller keeps the module at this point.
+  \item \textbf{Fill factor} $FF = V_mI_m/(V_{oc}I_{sc})$, 0.7--0.8 for good Si cells. \added
+  \item Efficiency $\eta = P_{max}/(G \times A)$.
+\end{itemize}}{%
+\lead{Effect of temperature (81 Ch, 71 Ch)}
+\begin{itemize}
+  \item Hotter cell $\rightarrow$ $V_{oc}$ falls about 0.4\%/K (about 2.2 mV/K per cell).
+  \item $I_{sc}$ rises very slightly, about $+0.05$\%/K. Sir's notes print $-0.06$\%/K; the sign is positive for silicon. \added
+  \item Net: $P_{max}$ falls about 0.4--0.5\%/K $\rightarrow$ the P-V peak drops and shifts left.
+  \item So a module on a hot roof gives less than its Wp; a cold sunny Himalayan site gives more.
+\end{itemize}
+\lead{Effect of irradiance}
+\begin{itemize}
+  \item $I_{sc}$ scales with light: $I_{sc2}=I_{sc1}\times G_2/G_1$. Eg 3.4 A at 1000 W/m$^2$ $\rightarrow$ 2.9 A at 850 W/m$^2$.
+  \item $V_{oc}$ changes only a little (logarithmically).
+\end{itemize}
+\lead{Modules in series and parallel}
+\begin{itemize}
+  \item Series: voltages add, current limited by the weakest module.
+  \item Parallel: currents add, voltage about the average.
+\end{itemize}
+\lead{Answer skeleton, [4]}
+\begin{itemize}
+  \item Draw both curves at two temperatures, label $I_{sc}$, $V_{oc}$, MPP.
+  \item Two lines: voltage and power fall with temperature, current barely changes.
+\end{itemize}}
+
+% ====================================================================
+\T{4.1 PV system design: institutional loads in remote areas (EX 757 Ch 4)}
+
+\Q{Design a solar PV system for given loads: daily load, array, battery, controller, layout}{\m{4}\m{3+4}\m{1+2+2+1+2}\m{4x2}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{81 Ch}}, \texttt{82 Shr}, \texttt{\bo{79 Ch}}, 81 Ba} \gap$\cdot$\gap variants: home loads at 12 V (81 Ch); router $+$ 4 LEDs, 12 V DC (82 Shr); 15 laptops, 220 V AC, ``basic steps'' (79 Ch); lab of 24 desktops (81 Ba)}
+
+\sbs{%
+\figChThreeSHS
+{\color{sub}\scriptsize\centering Solar home / institutional PV system (redrawn from the Ch4 deck p15).\par}
+\lead{Components and their job}
+\begin{itemize}
+  \item \textbf{PV array}: makes DC from sunlight.
+  \item \textbf{Charge controller (CR)}: stops overcharge (HVD), deep discharge (LVD), night reverse flow.
+  \item \textbf{Battery bank} (deep-cycle): stores energy for night and cloudy days.
+  \item \textbf{Inverter}: DC $\rightarrow$ 220 V AC for AC loads.
+  \item Junction box, fuses, wiring, earthing, mounting.
+  \item EX 757 Ch 4 (8 h, 13 marks). PYQ designs worked: Numerical Problems companion.
+\end{itemize}}{%
+\lead{Design parameters (what each means)}
+\begin{itemize}
+  \item \textbf{PSH}: peak sun hours of the worst month (4.5--5.5 in Nepal).
+  \item \textbf{System voltage}: 12 V small, 24 V medium, 48 V large or telecom. Higher V $\rightarrow$ lower current $\rightarrow$ thinner cable.
+  \item \textbf{Days of autonomy} $N_A$: days the battery alone must carry the load (2--3, more for critical loads).
+  \item \textbf{DOD}: fraction of capacity you allow to be used (0.7--0.8 deep cycle). Lower DOD $\rightarrow$ longer battery life.
+  \item \textbf{Efficiencies}: battery 0.8--0.9, inverter about 0.9, coulombic 0.95, derating 0.9 (cold) or 0.8 (warm) for heat, dust, mismatch.
+\end{itemize}}
+
+\sbs{%
+\lead{Design procedure (Bikal sir's steps)}
+\begin{enumerate}
+  \item \textbf{Load}: Wh/day $=\sum$ (W $\times$ number $\times$ hours/day).
+  \begin{itemize}
+    \item AC loads $\div$ inverter efficiency $\rightarrow$ DC-equivalent Wh.
+    \item Daily Ah $=$ daily Wh $\div$ system voltage.
+  \end{itemize}
+  \item \textbf{Array}: $I_{array} = \dfrac{\text{daily Ah}}{\text{PSH}\times \text{derating}\times\eta_{coulombic}}$.
+  \begin{itemize}
+    \item $N_p = I_{array}/I_{mp}$ (round up).
+    \item $N_s = V_{sys}/$ nominal module voltage (12 V for a 36-cell module).
+    \item Total $N_pN_s$ modules; array Wp $=$ total $\times$ module Wp.
+  \end{itemize}
+  \item \textbf{Battery}: $C_B = \dfrac{E\times N_A}{V_B\times \text{DOD}\times\eta_B}$ Ah.
+  \begin{itemize}
+    \item $V_B$ = bank voltage = system voltage.
+    \item In series: $V_{sys}/V_{battery}$. In parallel: $C_B/C_{battery}$ (round up).
+  \end{itemize}
+\end{enumerate}}{%
+\lead{Design procedure, contd.}
+\begin{enumerate}[start=4]
+  \item \textbf{Charge controller}: same voltage as the system.
+  \begin{itemize}
+    \item Load side: $I_{Lmax} = P_{total}/V_{sys}$.
+    \item Array side: $\ge N_p \times I_{sc}$.
+    \item Lecture rule: choose $2\times$ both. Common practice: $1.25\times$. \added
+  \end{itemize}
+  \item \textbf{Inverter}: $P_{inv} = P_{load}/(\text{pf}\times\eta)$, with surge 4--6$\times$ for motors and compressors.
+  \item \textbf{Cable}: $S = 0.3\,L\,I_m/\Delta V$ (mm$^2$, $\Delta V$ in \%).
+  \begin{itemize}
+    \item Allowed drop: array--CR 3\%, CR--load 5\%, CR--inverter 3\%, battery--CR 1\%.
+    \item The 0.3 assumes a 12 V system: $S = 3.5LI/(\Delta V\% \times V)$ in general. \added
+  \end{itemize}
+  \item \textbf{Layout}: draw the block diagram above with fuses and earthing.
+\end{enumerate}}
+
+\sbs{%
+\lead{Traps the examiner rewards}
+\begin{itemize}
+  \item Use the \textbf{worst-month} PSH, not the annual average.
+  \item Round $N_p$, $N_s$ and battery counts \textbf{up}, never down.
+  \item A 48 V system needs a 48 V bank. Bikal sir's 950 W telecom example divides by a 12 V battery voltage: the Ah is then that of a 12 V bank, so the batteries go 4 in series per string, not all in parallel. \added
+  \item Daily Ah is at the \textbf{system} voltage, not the AC 220 V.
+\end{itemize}}{%
+\lead{``Basic steps'' for an AC load such as 15 school laptops (79 Ch)}
+\begin{enumerate}
+  \item Load: $15\times50$ W $\times$ 6 h $=$ 4500 Wh AC $\rightarrow \div 0.9 =$ 5000 Wh DC-side.
+  \item Pick 24 or 48 V; daily Ah $=5000/V_{sys}$.
+  \item Size array, battery, controller as above; inverter $\ge 750$ W $\div$ (pf $\times\eta$) plus margin.
+  \item Draw the layout: array $\rightarrow$ CR $\rightarrow$ battery $\rightarrow$ inverter $\rightarrow$ sockets.
+\end{enumerate}
+{\color{sub}\footnotesize Full numbers: Numerical Problems companion.\par}}
+
+\Q{Block diagram of a household solar panel system; how the power reaches the sockets of a home}{\m{3}}
+{\color{sub}\footnotesize \yr{79 Ba}}
+
+\sbs{%
+\lead{Path of the power}
+\begin{enumerate}
+  \item Panels on the roof make DC (eg 17 V at the MPP for a 12 V module).
+  \item Cables run to a junction box and fuse, then to the \textbf{charge controller}.
+  \item The controller charges the \textbf{battery} and cuts off when it is full.
+  \item DC loads (LED lights, phone chargers) take power from the controller's load terminals.
+  \item For AC sockets the battery feeds an \textbf{inverter}: 12/24 V DC $\rightarrow$ 220 V, 50 Hz AC $\rightarrow$ distribution board $\rightarrow$ sockets.
+\end{enumerate}}{%
+\lead{Block diagram}
+\begin{itemize}
+  \item Draw the SHS figure above: PV array $\rightarrow$ junction box $\rightarrow$ charge controller $\leftrightarrow$ battery $\rightarrow$ inverter $\rightarrow$ AC sockets, with DC loads on the controller.
+  \item Grid-tied home (no battery): array $\rightarrow$ grid-tie inverter $\rightarrow$ house board $\leftrightarrow$ net meter $\leftrightarrow$ grid. \added
+\end{itemize}}
+
+\Q{Parameters to be considered while designing a solar mini grid in a village}{\m{3}}
+{\color{sub}\footnotesize \yr{74 Ash}}
+
+\sbs{%
+\lead{Resource and site}
+\begin{itemize}
+  \item Insolation and PSH of the worst month; shading, tilt (about latitude) and south orientation.
+  \item Land for the array, safe battery and powerhouse room.
+\end{itemize}
+\lead{Demand}
+\begin{itemize}
+  \item Number of households, their daily Wh, \textbf{peak load}, productive loads (mills, shops), load growth over the project life.
+  \item Load profile: evening peak $\rightarrow$ battery size.
+\end{itemize}}{%
+\lead{System}
+\begin{itemize}
+  \item Array size, battery autonomy and DOD, inverter rating and surge.
+  \item Distribution: voltage, line length, voltage drop and losses, metering and load limiters.
+  \item Protection and earthing; possible hybrid with micro-hydro or diesel.
+\end{itemize}
+\lead{Management}
+\begin{itemize}
+  \item Tariff, financing and subsidy (AEPC), community ownership, trained local operator, O\&M and battery replacement fund.
+\end{itemize}}
+
+% ====================================================================
+\T{4.2 PV system design: telecom equipment, BTS and earth station (EX 757 Ch 4)}
+
+\Q{Design a 48 V DC solar PV system for telecom equipment: load and peak demand, array, battery, controller, layout}{\m{8}\m{1+2+2+1+2}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\texttt{\bo{82 Ch}}, \texttt{\bo{80 Ch}}} \gap$\cdot$\gap variants: 1200 W telecom $+$ LEDs, router, charger, 330 Wp modules (82 Ch); 1000 W, 24 h, PSH 4 h (80 Ch)}
+
+\sbs{%
+\figChThreeBTS
+{\color{sub}\scriptsize\centering PV system for a 48 V telecom load (redrawn from the Ch4 deck p29--31).\par}
+\lead{What is different from a home system}
+\begin{itemize}
+  \item \textbf{Constant 24 h load}: Wh/day $= P\times24$. No evening peak, no ``days of use per week''.
+  \item \textbf{48 V DC} equipment runs straight off the battery bank: no inverter for it. Only the AC extras (lights, chargers) need one.
+  \item \textbf{Critical load}: a site must never go down $\rightarrow$ more autonomy (2--3 days or more), conservative DOD, often a hybrid backup.
+  \item \textbf{Peak demand} (82 Ch) $=$ sum of the loads that can run at the same time, eg the evening hours when telecom, lights and charger all run. It sizes the controller's load side and the inverter.
+\end{itemize}}{%
+\lead{Earth station / VSAT}
+\begin{itemize}
+  \item Same method: the earth-station electronics are the constant load; add the dish heater or cooling if present.
+\end{itemize}
+\lead{Why 48 V}
+\begin{itemize}
+  \item Telecom equipment is built for $-48$ V DC.
+  \item 1200 W at 12 V would be 100 A; at 48 V only 25 A $\rightarrow$ thinner cable, lower loss.
+\end{itemize}}
+
+\sbs{%
+\lead{Procedure}
+\begin{enumerate}
+  \item Daily Wh $= \sum P\,t$. Add the AC loads $\div\eta_{inv}$. Daily Ah $=$ Wh/48.
+  \item Array: $I_{array}=$ Ah/(PSH $\times$ derating $\times\eta_c$). With $P_{mod}$ given (330 Wp): $N_{mod}\approx$ Wh/(PSH $\times$ derating $\times P_{mod}$), arranged so the string voltage suits 48 V.
+  \item Battery at 48 V: $C_B = E N_A/(48\times\text{DOD}\times\eta_B)$, then 4 $\times$ 12 V per string, strings in parallel.
+  \item Controller: 48 V; load side $\ge P_{peak}/48$; array side $\ge N_p I_{sc}$ (with margin).
+  \item Layout: array $\rightarrow$ MPPT CR $\rightarrow$ 48 V bank $\rightarrow$ BTS; bank $\rightarrow$ inverter $\rightarrow$ AC loads.
+\end{enumerate}}{%
+\lead{Answer layout for the [8] design}
+\begin{itemize}
+  \item Table of loads: W, quantity, hours, Wh/day; mark which run together $\rightarrow$ peak demand.
+  \item (a) daily Wh and Ah, (b) modules $N_s\times N_p$, (c) battery Ah and arrangement, (d) controller A, (e) layout figure.
+  \item State every assumption (derating, coulombic efficiency, battery voltage) in one line before using it.
+\end{itemize}
+{\color{sub}\footnotesize Worked answers for 82 Ch and 80 Ch: Numerical Problems companion.\par}}
+
+\Q{Which renewable source to power a 200 W BTS running 20 hours a day; basic parameters of that source}{\m{3+3}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\texttt{\bo{79 Ch}}}}
+
+\sbs{%
+\lead{Choice: solar PV with battery}
+\begin{itemize}
+  \item Energy needed: $200\times20 = 4000$ Wh/day, small and steady.
+  \item Nepal's 4.5--5.5 PSH is available almost everywhere; BTS sites sit on hilltops (open sky, no shade).
+  \item No fuel transport to remote hills, no moving parts, little maintenance.
+  \item Micro-hydro needs a stream at the site; wind data is poor in Nepal. A wind turbine or diesel genset can be the \textbf{backup} in a hybrid.
+  \item Rough size: array $\approx 4000/(4.5\times0.8)\approx 1.1$ kWp; battery at 48 V, 2 days, DOD 0.8, $\eta$ 0.85 $\approx 245$ Ah. \added
+\end{itemize}}{%
+\lead{Basic parameters to state}
+\begin{itemize}
+  \item Insolation / PSH of the worst month at the site.
+  \item Module rating: Wp, $V_{mp}$, $I_{mp}$, $V_{oc}$, $I_{sc}$; efficiency and temperature coefficient.
+  \item Tilt (about the latitude, 27--30$^\circ$) and due-south orientation; shading.
+  \item System voltage (48 V for telecom), days of autonomy, DOD, battery efficiency.
+  \item Derating and coulombic efficiency; charge-controller and cable ratings.
+\end{itemize}}
+
+\Q{Powering an internet server in a remote area with solar electricity, with block diagram}{\m{2}\m{3}}
+{\color{sub}\footnotesize \yr{\bo{76 Ch}, \bo{79 Bh}}}
+
+\sbs{%
+\lead{How}
+\begin{itemize}
+  \item The server, router and VSAT / microwave link are a \textbf{constant, critical} load, like a BTS.
+  \item PV array $\rightarrow$ MPPT charge controller $\rightarrow$ battery bank (2--3 days autonomy) $\rightarrow$ pure sine-wave inverter (or DC-DC converters) $\rightarrow$ server, router, link radio.
+  \item Size it with the 4.1 procedure, load $=$ server W $\times$ 24 h.
+\end{itemize}}{%
+\lead{Points that earn the marks}
+\begin{itemize}
+  \item Low-power server (DC-powered, eg a single-board server) cuts array and battery size.
+  \item Pure sine-wave inverter for sensitive electronics.
+  \item Low-voltage disconnect with a graceful shutdown signal to the server.
+  \item Block diagram: reuse the 48 V telecom figure, server in place of the BTS.
+\end{itemize}}
+
+% ====================================================================
+\T{5.1 Solar electricity for drinking water pumping (EX 757 Ch 5)}
+
+\Q{Solar electricity for drinking water pumping in remote areas; how a solar pumping system works; its limitations}{\m{3}\m{4}\m{4+2}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\texttt{82 Shr}, \texttt{\bo{79 Ch}}, \bo{76 Ch}} \gap$\cdot$\gap variants: ``to improve rural livelihood'' (82 Shr); ``drinking water supply in remote areas'' (79 Ch); ``how it works; its limitations'' [4+2] (76 Ch)}
+
+\sbs{%
+\figChThreePump
+{\color{sub}\scriptsize\centering Solar PV drinking-water pumping (redrawn from the Ch5 deck p6--10).\par}
+\lead{Why solar pumping in Nepal}
+\begin{itemize}
+  \item Water is the next need after air (Maslow); hill villages carry water for hours.
+  \item Alternatives: hand pumps, animals, diesel engines, grid, wind pumps, ram pumps, biogas engines.
+  \item Solar wins: no fuel cost, sunlight almost everywhere, little O\&M, clean, modules last 25+ years, any size.
+\end{itemize}}{%
+\lead{Components}
+\begin{itemize}
+  \item PV array; controller (MPPT) or VFD/inverter for an AC pump.
+  \item Pump: submersible (borehole, deep well) or surface (shallow lift). DC or AC motor.
+  \item \textbf{Storage tank} on high ground: stores water instead of a battery $\rightarrow$ gravity supply to taps at night.
+\end{itemize}
+\lead{Working}
+\begin{enumerate}
+  \item Sunlight $\rightarrow$ array $\rightarrow$ DC power.
+  \item Controller matches the array to the motor (tracks the MPP; converts to AC if needed).
+  \item Pump lifts water from the well to the tank through the rising main; rate rises and falls with the sun.
+  \item Tank $\rightarrow$ gravity $\rightarrow$ public taps.
+\end{enumerate}}
+
+\sbs{%
+\lead{Design steps (Ch5 deck)}
+\begin{enumerate}
+  \item Daily volume $V$ (people $\times$ L/person $+$ cattle $\times$ L/head).
+  \item Total dynamic head TDH $=$ static head $+$ drawdown $+$ friction.
+  \item Pump rate $Q = V/$PSH; pick the pump.
+  \item Hydraulic energy $E_H=\rho g V H/\eta_p$ J (1 kWh $=$ 3.6 MJ).
+  \item Array $P = E_H/(S\times F_m\times F_t)$ kWp. $F_m\approx0.8$--0.9 matching, $F_t$ 0.8 warm or 0.9 cool.
+  \item Pump power $=\rho gHQ/\eta_p$; $\eta_p$ 40--70\%.
+\end{enumerate}
+{\color{sub}\footnotesize Deck example: 250 people, 50 cattle, 36 m TDH $\rightarrow$ 8.25 m$^3$/day, about 350 Wp array, 280 W pump at 2 m$^3$/h.\par}}{%
+\lead{Limitations (76 Ch)}
+\begin{itemize}
+  \item High initial cost; theft of panels.
+  \item Output follows the sun: none at night, low in monsoon $\rightarrow$ needs a big tank.
+  \item Limited by well yield and drawdown; deep lifts need large arrays.
+  \item Needs trained technicians; pump and controller repairs are hard to get in remote areas.
+\end{itemize}}
+
+% ====================================================================
+\T{5.2 Solar electricity for cooking and rural livelihood (EX 757 Ch 5)}
+
+\Q{Applications of solar technology in rural / remote areas of Nepal; improving rural livelihood through solar cooking, through the food--water--energy nexus, through renewable energy}{\m{2+3}\m{5}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\texttt{\bo{80 Ch}}, \texttt{\bo{81 Ch}}, \texttt{\bo{82 Ch}}} \gap$\cdot$\gap variants: ``in terms of cooking with solar technology'' (80 Ch); ``food, water and energy nexus'' (81 Ch); ``using renewable sources of energy'' [5] (82 Ch)}
+
+\sbs{%
+\lead{Applications of solar technology in rural Nepal}
+\begin{itemize}
+  \item Lighting: solar home systems, lanterns (first PV village: Pulimurang, Tanahun, 1994).
+  \item Solar mini-grids; street lights.
+  \item Drinking-water and irrigation pumping.
+  \item Health posts: lights, vaccine refrigerators.
+  \item Schools: ICT labs; telecom towers and internet.
+  \item Thermal: water heaters, dryers, cookers.
+  \item Income: battery charging, phone and photocopy shops, agro-processing, lodges on trekking routes.
+\end{itemize}}{%
+\lead{Solar cooking: two routes}
+\begin{itemize}
+  \item \textbf{Solar thermal cookers}: box (oven) type, slow, no fuel; parabolic concentrator, fast, needs direct sun and turning.
+  \item \textbf{Solar electric cooking} (Ch5 deck, Prof. J.N. Shrestha 2016): PV module $+$ battery $+$ DC cooker or inverter $+$ induction cooker.
+  \begin{itemize}
+    \item 1 kg rice in a 12 V, 300 W DC rice cooker: about 166 Wh (15 Ah at 12 V), from a 200 Wp module, 4.5 h sun, 100 Ah battery.
+    \item Induction is the most efficient: 2 L water to 94$^\circ$C takes 0.233 kWh (induction), 0.266 (infrared), 0.666 (coil heater).
+  \end{itemize}
+\end{itemize}}
+
+\sbs{%
+\lead{Comparison: cost of cooking rice (Ch5 deck)}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\hrow \thead{Source} & \thead{Cost} & \thead{Environment} \\
+Fuelwood & Rs 10 & bad: smoke, brown clouds \\
+NEA grid & Rs 1.66 & good, but load shedding at cooking time (then) \\
+LPG & Rs 2.52 & moderate; imported, cylinders scarce \\
+Solar electricity & Rs 4.4 & very good \\
+\end{tabularx}}
+\lead{Environmental and social benefits}
+\begin{itemize}
+  \item No indoor smoke $\rightarrow$ less respiratory disease for women and children.
+  \item Less fuelwood $\rightarrow$ less deforestation, soil erosion and black carbon.
+  \item Less imported LPG $\rightarrow$ energy security, saves foreign currency.
+  \item Time saved collecting wood $\rightarrow$ women's income and children's schooling.
+\end{itemize}}{%
+\lead{Food--water--energy nexus (81 Ch) \added}
+\begin{itemize}
+  \item The three depend on each other: energy pumps water, water grows food and turns hydro turbines, food waste makes biogas.
+  \item Solar pumping $\rightarrow$ drinking water $+$ drip irrigation $\rightarrow$ more crops.
+  \item Solar dryers and cold storage $\rightarrow$ less post-harvest loss.
+  \item Solar mills and agro-processing $\rightarrow$ value added locally.
+\end{itemize}}
+
+\sbs{%
+\lead{How RE improves rural livelihood (82 Ch, [5])}
+\begin{itemize}
+  \item \textbf{Health}: clean cooking (biogas, ICS, solar), lit health posts, vaccine fridges.
+  \item \textbf{Education}: study light at night, ICT in schools.
+  \item \textbf{Income}: micro-hydro and solar power mills, workshops, tourism lodges; employment for technicians.
+  \item \textbf{Water and food}: solar pumping, irrigation, drying.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{Women}: less drudgery and time on fuelwood and water collection.
+  \item \textbf{Environment}: less fuelwood and kerosene $\rightarrow$ forests, GHG, indoor air.
+  \item \textbf{Information}: radio, TV, mobile charging, internet.
+  \item Examples in Nepal: micro-hydro (AEPC), biogas plants, solar home systems, ICS.
+\end{itemize}
+\lead{Answer skeleton, [5]}
+\begin{itemize}
+  \item One line on rural energy poverty (fuelwood dependence).
+  \item 4--5 benefit heads, each with a Nepal example.
+\end{itemize}}
+
+\input{ch3b}

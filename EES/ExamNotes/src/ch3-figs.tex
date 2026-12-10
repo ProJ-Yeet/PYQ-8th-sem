@@ -1,0 +1,145 @@
+% Ch3 part A (3.1 Solar) diagrams, redrawn in TikZ (simple box/curve
+% diagrams; the user allowed recreating these). Styles isgrp/isbox/isnote/
+% isline/isarr live in preamble.tex.
+
+% Beam, diffuse and global radiation (Sir's notes p12, All Chapter Notes Fig 3.1.2)
+\newcommand{\figChThreeRadiation}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[mkc!70] (0,3.2) circle (0.42);
+  \node[font=\scriptsize\bfseries] at (0,3.2) {Sun};
+  \draw[isline, dashed] (-1.2,2.35) -- (4.6,2.35);
+  \node[isnote, anchor=west] at (4.65,2.35) {top of atmosphere: $I_{sc}=1367$ W/m$^2$};
+  \fill[ruleL] (2.6,1.6) ellipse (0.75 and 0.3);
+  \node[isnote] at (2.6,1.6) {cloud, dust};
+  \draw[isarr, mkc] (0.25,2.8) -- (1.55,0) node[pos=0.55, left, isnote, text=mkc] {beam (direct)};
+  \draw[isarr, mkc] (0.35,2.85) -- (2.3,1.85);
+  \foreach \e in {2.0,2.8,3.6}{\draw[isarr, acc] (2.6,1.3) -- (\e,0);}
+  \node[isnote, text=acc, anchor=west] at (3.3,0.75) {diffuse (scattered)};
+  \fill[sub!25] (-1.2,-0.12) rectangle (5.2,0);
+  \node[isnote, anchor=north] at (2,-0.15) {horizontal surface: global $G$ = beam on horizontal + diffuse};
+\end{tikzpicture}}\par}
+
+% P-N junction solar cell (All Chapter Notes Fig 3.1.15-16; Ch3 Session1 p13-15)
+\newcommand{\figChThreeCell}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[accL] (0,1.2) rectangle (5,1.75);  \node[font=\scriptsize, anchor=west] at (0.1,1.48) {n-type Si (phosphorus), thin};
+  \fill[acc!25] (0,0) rectangle (5,1.2);   \node[font=\scriptsize, anchor=west] at (0.1,0.45) {p-type Si (boron)};
+  \draw[mkc, line width=1pt] (0,1.2) -- (5,1.2);
+  \foreach \x in {0.6,1.6,2.6,3.6,4.4}{\fill[ink] (\x,1.75) rectangle ++(0.18,0.1);}
+  \fill[ink] (0,-0.12) rectangle (5,0);
+  \foreach \x in {1.0,2.2,3.4}{\draw[isarr, mkc] (\x-0.4,2.8) -- (\x,1.9);}
+  \node[isnote, text=mkc] at (1.9,3.0) {photons $h\nu > E_g$};
+  \node[circle, draw=acc, fill=white, inner sep=0.8pt, font=\tiny] at (4.3,1.48) {$e^-$};
+  \node[circle, draw=mkc, fill=white, inner sep=0.8pt, font=\tiny] at (4.3,0.8) {$h^+$};
+  \draw[isline] (2.7,1.95) -- (2.7,2.35) -- (6.6,2.35) -- (6.6,1.25);
+  \node[isbox, font=\scriptsize] at (6.6,0.95) {Load};
+  \draw[isline] (6.6,0.65) -- (6.6,-0.06) -- (5,-0.06);
+  \node[isnote, anchor=south] at (4.6,2.35) {$e^-$ flow through the load: DC};
+  \node[isnote, anchor=west, text=mkc] at (5.05,1.2) {junction};
+  \node[isnote, anchor=west] at (5.05,1.85) {front grid};
+  \node[isnote, anchor=west] at (5.05,0.12) {back contact};
+\end{tikzpicture}}\par}
+
+% I-V and P-V curves at two cell temperatures (shape as in the Ch4 deck p11
+% and Sir's notes p69-72; values normalised, not data)
+\newcommand{\figChThreeIV}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=7cm, y=2.6cm]
+  \draw[isline, ->] (0,0) -- (0.7,0) node[right, isnote] {$V$};
+  \draw[isline, ->] (0,0) -- (0,1.25) node[above, isnote] {$I$, $P$};
+  % 25 C: Isc 1.00, Voc 0.60 ; 60 C: Isc 1.02, Voc 0.52
+  \draw[acc, line width=1pt] plot[domain=0:0.6, samples=60] (\x, {1.00*(1-exp((\x-0.60)/0.03))});
+  \draw[acc, line width=1pt, dashed] plot[domain=0:0.52, samples=60] (\x, {1.02*(1-exp((\x-0.52)/0.03))});
+  \draw[mkc, line width=1pt] plot[domain=0:0.6, samples=60] (\x, {2*\x*1.00*(1-exp((\x-0.60)/0.03))});
+  \draw[mkc, line width=1pt, dashed] plot[domain=0:0.52, samples=60] (\x, {2*\x*1.02*(1-exp((\x-0.52)/0.03))});
+  \node[isnote, anchor=east] at (0,1.0) {$I_{sc}$};
+  \node[isnote, anchor=north] at (0.6,0) {$V_{oc}$};
+  \node[isnote, anchor=north] at (0.52,0) {$V_{oc}'$};
+  \fill[ink] (0.51,0.95) circle (0.8pt) node[below left, isnote, text=ink] {MPP};
+  \node[isnote, text=acc, anchor=west, align=left] at (0.63,0.95) {I-V: solid 25$^\circ$C,\\dashed hot cell};
+  \node[isnote, text=mkc, anchor=west, align=left] at (0.63,0.5) {P-V: peak\\ $P_{max}=V_mI_m$\\falls when hot};
+\end{tikzpicture}}\par}
+
+% Thermosyphon solar water heater (Ch3 Session1 p9-11)
+\newcommand{\figChThreeSWH}{%
+\hspace*{0.09\linewidth}\resizebox{0.82\linewidth}{!}{%
+\begin{tikzpicture}
+  \draw[isbox, fill=acc!20] (0,0) -- (2.6,1.3) -- (2.6,1.6) -- (0,0.3) -- cycle;
+  \node[isnote, rotate=26.5] at (1.3,0.95) {flat-plate collector};
+  \node[isbox, minimum width=1.5cm, minimum height=0.7cm] (t) at (3.3,2.6) {storage tank};
+  \draw[isarr, mkc] (2.5,1.6) -- (2.9,2.3) node[pos=0.1, right, isnote, text=mkc] {hot rises};
+  \draw[isarr, acc] (3.6,2.25) -- (3.6,-0.2) -- (0.1,-0.2) -- (0.05,0.1);
+  \node[isnote, text=acc, anchor=north] at (1.9,-0.2) {cold falls back to collector bottom};
+  \draw[isarr] (4.6,2.8) -- (4.05,2.8) node[pos=0, right, isnote] {cold mains in};
+  \draw[isarr] (3.3,2.95) -- (3.3,3.4) node[above, isnote] {hot to taps};
+  \node[isnote, anchor=west, align=left] at (4.0,1.4) {tank ABOVE collector;\\no pump (natural convection);\\pumped type: tank anywhere};
+\end{tikzpicture}}\par}
+
+% Solar thermal power plant (Sir's notes p55, All Chapter Notes Fig 3.1.14)
+\newcommand{\figChThreeCSP}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \x/\n/\t in {0/a/{Concentrating collectors (trough, dish, tower)}, 2.6/b/{Receiver: heat-transfer fluid (oil, molten salt)}, 5.2/c/{Thermal storage}, 7.8/d/{Steam generator + turbine (heat engine)}, 10.4/e/{Generator $\rightarrow$ grid}}{%
+    \node[isbox, text width=2.0cm, minimum height=1.0cm] (\n) at (\x,0) {\t};}
+  \foreach \p/\q in {a/b, b/c, c/d, d/e}{\draw[isarr] (\p) -- (\q);}
+  \node[isnote] at (0,0.9) {direct (beam) radiation only};
+  \node[isnote] at (5.2,0.9) {runs into the evening};
+\end{tikzpicture}}\par}
+
+% Solar home system / institutional PV system (Ch4 deck p15, redrawn)
+\newcommand{\figChThreeSHS}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=1.6cm, minimum height=0.8cm] (pv) at (0,1.2) {PV array};
+  \node[isbox, minimum height=0.7cm] (jb) at (2.3,1.2) {Junction box\\+ fuse};
+  \node[isbox, minimum height=0.7cm] (cc) at (4.8,1.2) {Charge\\controller};
+  \node[isbox, minimum height=0.7cm] (bat) at (4.8,-0.4) {Battery bank};
+  \node[isbox, minimum height=0.7cm] (dc) at (7.4,1.2) {DC loads\\(LED, router)};
+  \node[isbox, minimum height=0.7cm] (inv) at (7.4,-0.4) {Inverter};
+  \node[isbox, minimum height=0.7cm] (ac) at (9.8,-0.4) {AC loads\\(TV, laptop)};
+  \draw[isarr] (pv) -- (jb);  \draw[isarr] (jb) -- (cc);
+  \draw[isarr, <->] (cc) -- (bat);  \draw[isarr] (cc) -- node[above, isnote] {switch} (dc);
+  \draw[isarr] (bat) -- (inv);  \draw[isarr] (inv) -- (ac);
+  \node[isnote] at (2.3,0.35) {array side: 3\% drop};
+  \node[isnote] at (7.4,2.0) {load side: 5\% drop};
+\end{tikzpicture}}\par}
+
+% Rooftop / BTS PV system, 48 V DC load (Ch4 deck p29-31)
+\newcommand{\figChThreeBTS}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.1cm] (pv) at (0,0.8) {PV array\\ $N_s$ in series $\times$ $N_p$ strings};
+  \node[isbox, text width=1.7cm] (cc) at (3.0,0.8) {MPPT charge controller, 48 V};
+  \node[isbox, text width=1.9cm] (bat) at (3.0,-0.8) {48 V battery bank (4 $\times$ 12 V in series, strings in parallel)};
+  \node[isbox, text width=1.8cm] (bts) at (6.0,0.8) {BTS / telecom equipment, 48 V DC};
+  \node[isbox, text width=1.8cm] (inv) at (6.0,-0.8) {Inverter $\rightarrow$ AC lights, chargers};
+  \node[isbox, text width=1.4cm, dashed] (dg) at (0,-0.8) {backup DG or wind (hybrid)};
+  \draw[isarr] (pv) -- (cc); \draw[isarr, <->] (cc) -- (bat);
+  \draw[isarr] (cc) -- (bts); \draw[isarr] (bat) -- (inv);
+  \draw[isarr, dashed] (dg) -- (bat);
+\end{tikzpicture}}\par}
+
+% Solar PV drinking-water pumping (Ch5 deck p6-10)
+\newcommand{\figChThreePump}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp] (pv) at (0,3.0) {PV array};
+  \node[isbox] (ctl) at (2.2,3.0) {Controller / MPPT\\(VFD for AC pump)};
+  \draw[isarr] (pv) -- (ctl);
+  \fill[ruleL] (3.6,-0.2) rectangle (4.6,2.0);
+  \fill[acc!30] (3.6,-0.2) rectangle (4.6,0.9);
+  \node[isnote] at (4.1,2.2) {dug well / borehole};
+  \node[isbox, font=\scriptsize] (pump) at (4.1,0.2) {pump};
+  \draw[isline] (ctl.east) -| (4.1,0.45);
+  \draw[isarr, acc] (4.3,0.45) -- (4.3,3.6) -- (7.2,3.6) -- (7.2,3.3);
+  \node[isbox, minimum width=1.4cm, minimum height=0.8cm] (tank) at (7.2,2.9) {tank};
+  \draw[isarr] (7.2,2.5) -- (7.2,1.6) node[below, isnote] {taps};
+  \draw[isline, dashed] (5.0,0.9) -- (8.4,0.9);  \draw[isline, dashed] (5.0,1.4) -- (8.4,1.4);
+  \draw[isline, <->] (8.2,1.4) -- (8.2,3.6) node[midway, right, isnote] {static head};
+  \draw[isline, <->] (8.2,0.9) -- (8.2,1.4) node[midway, right, isnote] {drawdown};
+  \node[isnote, anchor=west] at (5.0,0.6) {pumping level};
+  \node[isnote, anchor=west] at (5.0,1.65) {rest water level};
+  \node[isnote, align=left, anchor=west] at (-0.8,1.4) {TDH = static head\\ + drawdown + friction;\\tank stores water,\\so no battery};
+\end{tikzpicture}}\par}

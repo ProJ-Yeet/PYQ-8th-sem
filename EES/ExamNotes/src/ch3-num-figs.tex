@@ -1,0 +1,37 @@
+% Ch3 numerical companion: PV system layouts, drawn once in TikZ (as in
+% Bikal sir's Ch4 deck, "Solar Home System" and "Wiring Diagram" slides).
+% Styles isbox/isgrp/isnote/isarr live in preamble.tex.
+
+% DC system: array -> charge controller -> DC loads, battery on the controller
+\newcommand{\figNumDC}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.2cm, minimum height=1.1cm] (pv) at (0,0) {PV array\\[-1pt]{\scriptsize\mdseries $N_S \times N_P$ modules}};
+  \node[isbox, text width=2.0cm, minimum height=1.1cm] (jb) at (3.1,0) {Junction box\\{\scriptsize fuse, DC isolator}};
+  \node[isbox, text width=2.1cm, minimum height=1.1cm] (cc) at (6.2,0) {Charge\\controller};
+  \node[isbox, text width=2.0cm, minimum height=1.1cm] (ld) at (9.4,0) {DC loads\\{\scriptsize via DC fuse box}};
+  \node[isbox, text width=2.1cm, minimum height=1.0cm] (bt) at (6.2,-2.0) {Battery bank\\{\scriptsize series $\times$ parallel}};
+  \draw[isarr] (pv) -- (jb);
+  \draw[isarr] (jb) -- (cc);
+  \draw[isarr] (cc) -- (ld);
+  \draw[isarr, latex-latex] (cc) -- node[isnote, right] {charge / discharge} (bt);
+\end{tikzpicture}}}
+
+% AC system: as above, with an inverter between the controller (or battery bus) and AC loads
+\newcommand{\figNumAC}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, text width=2.2cm, minimum height=1.1cm] (pv) at (0,0) {PV array\\[-1pt]{\scriptsize\mdseries $N_S \times N_P$ modules}};
+  \node[isbox, text width=2.0cm, minimum height=1.1cm] (jb) at (3.1,0) {Junction box\\{\scriptsize fuse, DC isolator}};
+  \node[isbox, text width=2.1cm, minimum height=1.1cm] (cc) at (6.2,0) {Charge\\controller};
+  \node[isbox, text width=1.9cm, minimum height=1.1cm] (inv) at (9.3,0) {Inverter\\{\scriptsize DC $\rightarrow$ 220 V AC}};
+  \node[isbox, text width=1.9cm, minimum height=1.1cm] (ld) at (12.3,0) {AC loads\\{\scriptsize via AC DB}};
+  \node[isbox, text width=2.1cm, minimum height=1.0cm] (bt) at (6.2,-2.0) {Battery bank\\{\scriptsize series $\times$ parallel}};
+  \node[isbox, text width=1.9cm, minimum height=1.0cm, dashed] (dc) at (9.3,-2.0) {DC loads\\{\scriptsize if any}};
+  \draw[isarr] (pv) -- (jb);
+  \draw[isarr] (jb) -- (cc);
+  \draw[isarr] (cc) -- (inv);
+  \draw[isarr] (inv) -- (ld);
+  \draw[isarr, latex-latex] (cc) -- node[isnote, left] {charge / discharge} (bt);
+  \draw[isarr, dashed] (cc.south east) -- (dc.north west);
+\end{tikzpicture}}}
