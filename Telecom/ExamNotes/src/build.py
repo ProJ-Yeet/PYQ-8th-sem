@@ -32,6 +32,9 @@ TARGETS = {
     "ch6-num": ("ch6-num-standalone", "Ch6 - Telephone Traffic - Numerical Problems & Solutions.pdf"),
     "ch7": ("ch7-standalone", "Ch7 - Telecommunication Regulation.pdf"),
     "ch8": ("ch8-standalone", "Ch8 - Data Communication.pdf"),
+    # masters last: thin wrappers over the same chapter files
+    "master": ("master", "Telecommunication - Complete Exam Notes.pdf"),
+    "master-num": ("master-num", "Telecommunication - Complete Numerical Problems & Solutions.pdf"),
 }
 
 

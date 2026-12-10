@@ -1,0 +1,41 @@
+% Telecommunication -- Complete Numerical Problems & Solutions. Thin wrapper
+% over the same chN-num.tex files the standalones use. The companions head
+% themselves with \section*, so each \input gets its own TOC line here.
+\documentclass[10pt]{article}
+\input{preamble}
+
+\begin{document}
+{\LARGE\bfseries Telecommunication \gap\textcolor{sub}{Complete Numerical Problems \& Solutions}}\par
+{\footnotesize\color{sub} EX 756 (BEI, IV-II) / EX 703 (BEX, IV-I) \textperiodcentered{} TU, IOE
+\textperiodcentered{} 31 papers, 2064--2082 BS}
+\vspace{3pt}\hrule\vspace{6pt}
+
+{\small
+Every numerical the papers have set, each opening with the question exactly as printed, then
+Given, Formula, Step-by-step and Final Answer. Every published answer is recomputed independently
+by \code{verify\_ch2.py}, \code{verify\_ch4.py} and \code{verify\_ch6.py}.
+Chapters 1, 3, 5, 7 and 8 set no numerical in any paper (T1/E1 rate arithmetic is in the Ch3 notes).
+
+\vspace{4pt}
+\begin{tabular}{@{}lr@{}}
+\hrow \thead{Chapter} & \thead{Problems} \\
+2 Transmission Media & 2 \\
+4 Digital Switching & 7 \\
+6 Telephone Traffic & 18 \\
+\end{tabular}}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\clearpage
+
+\phantomsection\addcontentsline{toc}{section}{2. Transmission Media: Numerical Problems \& Solutions}
+\input{ch2-num}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{4. Digital Switching: Numerical Problems \& Solutions}
+\input{ch4-num}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{6. Telephone Traffic: Numerical Problems \& Solutions}
+\input{ch6-num}
+\clearpage
+\input{abbrev}
+\end{document}

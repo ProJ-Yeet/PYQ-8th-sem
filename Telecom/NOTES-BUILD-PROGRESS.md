@@ -130,9 +130,14 @@ archive), spot-checked against the archive, not a full independent recount.
 - KEC T1 "8th bit = channel sync" is wrong (robbed-bit signalling). KEC ADSL upstream 890 kbps.
 - AKS Sir's Ch IV and VIII text layers are unreadable handwriting OCR; not used.
 
+2026-12-10 (later): `revision.tex` (Last-Minute Revision), `master.tex` -> "Telecommunication -
+Complete Exam Notes.pdf" (67 pp), `master-num.tex` -> "... Complete Numerical Problems &
+Solutions.pdf" (18 pp), both targets in build.py. PYQ Detailed Notes block fixed to 31 papers and
+rebuilt. Committed; paused at 72 % of the 5-hour limit before the layout pass.
+
 ### Still open
 
-- Layout pass on the 11 short pages.
-- Masters (`master.tex`, `master-num.tex`) and the Last-Minute Revision section (§15).
+- Layout pass on the 11 short pages (`python audit.py`; worst Ch3 p4 59 %, Ch4 p5 48 %,
+  Ch6 p1 46 %, Ch4 p4 45 %): split each tall `\sbs` pair at a `\lead` boundary, rebuild,
+  re-measure, then rebuild the masters.
 - Phase 2 cross-check read of every chapter by the student.
-- PYQ Detailed Notes block says "22 papers", should be 31.

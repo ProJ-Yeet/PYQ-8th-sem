@@ -1,0 +1,117 @@
+\section*{Last-Minute Revision}
+\addcontentsline{toc}{section}{Last-Minute Revision}
+
+{\color{sub}\footnotesize Counts are papers out of 31 (2064--2082). Every item points to the chapter that answers it in full. Read this page the night before.}
+
+\T{Most repeated PYQs: the questions that carry the paper}
+
+\sbsr{0.5}{%
+\lead{Asked in 13+ papers}
+\begin{itemize}
+  \item \textbf{NTA functions and role} in Nepal's telecom (17). Ch7.
+  \item \textbf{ISDN}: what it is, channels, BRI/PRI, reference points (17). Ch8.
+  \item \textbf{Guided vs unguided media} comparison (16). Ch2.
+  \item \textbf{Importance of signalling, CAS vs CCS} (16). Ch5.
+  \item \textbf{Hybrid transformer}, 2-wire to 4-wire (14). Ch2.
+  \item \textbf{ITU purpose and three sectors} (13). Ch7.
+  \item \textbf{SS7 protocol stack / architecture} (13). Ch5.
+  \item \textbf{T1 frame and hierarchy} (13). Ch3.
+\end{itemize}}{%
+\lead{Asked in 9--12 papers}
+\begin{itemize}
+  \item Routing + flow control (12), switching techniques (12). Ch8.
+  \item Kendall's notation, queuing (11). Ch6.
+  \item Numbering plans, E.164 (11). Ch6.
+  \item Define and compare FDM / TDM / WDM (10). Ch3.
+  \item DSL / ADSL (10). Ch8.
+  \item Telecom definition + evolution (9). Ch1.
+  \item GoS vs blocking probability (9). Ch6.
+  \item Single vs multistage switch, crosspoints (9). Ch4.
+  \item Why TS/ST fail, why three stages (9). Ch4.
+  \item TDM working (9). Ch3. Soft switching (9). Ch8.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\T{Must memorize: formulas}
+
+\sbs{%
+\lead{Traffic (Ch6)}
+\begin{itemize}
+  \item Traffic $A = C\,h = n h / T$ erlangs; 1 E $=$ 36 CCS.
+  \item GoS $= (A - A_0)/A = $ calls lost $/$ calls offered.
+  \item Congestion time $=$ GoS $\times\, T$.
+  \item Erlang B: $B = \dfrac{A^N/N!}{\sum_{k=0}^{N} A^k/k!}$.
+  \item Poisson: $P_k(t) = \dfrac{(\lambda t)^k}{k!} e^{-\lambda t}$; holding: $P(T>t) = e^{-t/h}$.
+  \item M/M/1 ($A<1$): $P(\text{delay}>0) = A$, $t_q = \dfrac{A h}{1-A}$, delayed calls only $\dfrac{h}{1-A}$.
+\end{itemize}
+\lead{Transmission (Ch2)}
+\begin{itemize}
+  \item dBm $= 10\log_{10}(P/1\,\text{mW})$; dB losses in a chain add.
+  \item $n$ equal noisy stages $\rightarrow$ SNR falls by $10\log_{10} n$.
+  \item Hybrid: 3 dB each way; stability margin $S = 2(\text{BRL} + L)$.
+\end{itemize}}{%
+\lead{Switching (Ch4)}
+\begin{itemize}
+  \item Single-stage $N\times N$: $N^2$ crosspoints.
+  \item Three-stage: $N_X = 2Nk + k(N/n)^2$.
+  \item Clos strictly non-blocking: $k = 2n - 1$.
+  \item Minimum non-blocking at $n = \sqrt{N/2}$: $N_X = 4N(\sqrt{2N} - 1)$.
+  \item Lee blocking: $B = (1 - q'^{\,2})^k$, $q' = 1 - p'$.
+  \item TSI: speech memory $N$ words $\times$ 8 bits; control memory $N$ words $\times \lceil\log_2 N\rceil$ bits.
+\end{itemize}
+\lead{Multiplexing (Ch3)}
+\begin{itemize}
+  \item T1: $24 \times 8 + 1 = 193$ bits per 125\,$\mu$s frame $\rightarrow$ 1.544 Mbps.
+  \item T2 6.312, T3 44.736, T4 274.176 Mbps.
+  \item E1: $32 \times 8 = 256$ bits $\rightarrow$ 2.048 Mbps; TS0 framing, TS16 signalling.
+  \item E2 8.448, E3 34.368, E4 139.264 Mbps.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\T{Must know: the ideas each chapter hangs on}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Ch1}: manual $\rightarrow$ Strowger $\rightarrow$ crossbar $\rightarrow$ SPC electronic $\rightarrow$ digital. Nepal's exchange history.
+  \item \textbf{Ch2}: hybrid converts 2-wire to 4-wire; imbalance $\rightarrow$ echo and singing.
+  \item \textbf{Ch3}: FDM shares frequency, TDM shares time, WDM shares wavelength. T1 robbed-bit signalling, E1 uses TS16.
+  \item \textbf{Ch4}: T switch moves a sample in time, S switch in space. TST beats STS on cost because time stages are cheap memory.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{Ch5}: CCS carries signalling on a separate data link (SS7): faster, more info, no talk-off.
+  \item \textbf{Ch6}: loss system $\rightarrow$ GoS (Erlang B); delay system $\rightarrow$ waiting time (Erlang C).
+  \item \textbf{Ch7}: ITU = global standards, spectrum, development; NTA = Nepal's licences, tariffs, quality, competition.
+  \item \textbf{Ch8}: circuit vs packet (datagram / virtual circuit); ISDN 2B+D and 30B+D; ADSL = asymmetric, splitter + DSLAM.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\T{Must practice: numericals}
+
+\sbs{%
+\begin{itemize}
+  \item \textbf{Busy-hour loss} (6 papers): offered, carried, lost, GoS, congestion time. Ch6 Method 2.
+  \item \textbf{Calls through a server group} (4). Ch6 Method 1.
+  \item \textbf{Three-stage crosspoint count} (6). Ch4 Problems 1--3.
+  \item \textbf{Clos redesign} Ch4 Problem 4; TDM space switch and TST sizing, Problems 5--6.
+\end{itemize}}{%
+\begin{itemize}
+  \item \textbf{All trunks busy, Poisson / memoryless} (2--3). Ch6.
+  \item \textbf{M/M/1 PCO and device delay} (3). Ch6.
+  \item \textbf{SNR of an amplified line, echo} (80 Ba). Ch2.
+  \item \textbf{T1/E1 rate and overhead} arithmetic. Ch3.
+\end{itemize}}
+
+\penalty0\vspace{2pt}
+\T{One-day revision checklist}
+
+\sbs{%
+\begin{enumerate}
+  \item Morning: Ch6 and Ch8 (heaviest, about 10 marks each). Work two busy-hour numericals.
+  \item Ch4: draw T, S, TST; do one crosspoint count and one Clos.
+  \item Ch5: SS7 stack + node types; CAS vs CCS table.
+\end{enumerate}}{%
+\begin{enumerate}[resume]
+  \item Ch2 + Ch3: hybrid figure, media table, T1/E1 frames.
+  \item Ch1 + Ch7: evolution list, NTA functions (8 points), ITU sectors.
+  \item Evening: this page, then the formulas once more from memory.
+\end{enumerate}}
