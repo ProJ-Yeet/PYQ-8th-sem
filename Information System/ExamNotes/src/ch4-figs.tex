@@ -1,0 +1,146 @@
+% Ch4 diagrams redrawn in TikZ (simple box diagrams; the user allowed
+% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+
+% Decision making stages (Joshi, Ch4 slides p3-4)
+\newcommand{\figDecision}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \y/\n/\t/\q in {0/i/Intelligence/What is the problem?,
+                           -1.0/d/Design/What are the possible solutions?,
+                           -2.0/c/Choice/What is the best solution?,
+                           -3.0/m/Implementation/Is the solution working?}{%
+    \node[isgrp, minimum width=2.4cm] (\n) at (0,\y) {\t};
+    \node[isnote, anchor=west, font=\footnotesize] at (1.45,\y) {\q};}
+  \draw[isarr] (i) -- (d); \draw[isarr] (d) -- (c); \draw[isarr] (c) -- (m);
+  \draw[isarr] (m.west) -- ++(-0.45,0) |- (i.west);
+  \node[isnote, rotate=90] at (-1.85,-1.5) {monitoring, feedback};
+\end{tikzpicture}}}
+
+% DSS components (Turban's view; added)
+\newcommand{\figDSS}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, text width=2.3cm] (dm) at (-2.4,1.6) {\textbf{Data management}\\DBMS, data warehouse, internal and external data};
+  \node[isbox, text width=2.3cm] (mm) at (2.4,1.6) {\textbf{Model management}\\model base: statistical, OR, financial, what-if};
+  \node[isbox, text width=2.3cm] (km) at (0,2.9) {\textbf{Knowledge}\\rules, expert advice (optional)};
+  \node[isgrp, text width=2.4cm] (ui) at (0,0) {User interface (dialogue)};
+  \node[isbox, fill=white, minimum width=2cm] (u) at (0,-1.3) {Manager (user)};
+  \draw[isarr, latex-latex] (dm) -- (ui);
+  \draw[isarr, latex-latex] (mm) -- (ui);
+  \draw[isarr, latex-latex] (km) -- (ui);
+  \draw[isarr, latex-latex] (dm) -- (mm);
+  \draw[isarr, latex-latex] (ui) -- (u);
+\end{tikzpicture}}}
+
+% Expert system architecture (Joshi, Ch4 slides p43)
+\newcommand{\figES}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, fill=white] (user) at (0,0) {User};
+  \node[isgrp, text width=1.6cm] (ui) at (2.2,0) {User interface};
+  \node[isgrp, text width=1.6cm] (ie) at (4.6,0) {Inference engine};
+  \node[isbox, text width=1.7cm] (kb) at (7.1,0.75) {Knowledge base\\(facts, rules)};
+  \node[isbox, text width=1.7cm] (wm) at (7.1,-0.75) {Working memory\\(case facts)};
+  \node[isbox, text width=1.6cm] (ex) at (4.6,-1.45) {Explanation facility};
+  \node[isbox, text width=1.7cm] (ka) at (7.1,2.1) {Knowledge acquisition};
+  \node[isbox, fill=white, text width=1.6cm] (ke) at (4.6,2.1) {Expert, knowledge engineer};
+  \draw[isarr, latex-latex] (user) -- (ui);
+  \draw[isarr, latex-latex] (ui) -- (ie);
+  \draw[isarr, latex-latex] (ie) -- (kb);
+  \draw[isarr, latex-latex] (ie) -- (wm);
+  \draw[isarr] (ie) -- (ex);
+  \draw[isarr] (ex.west) -| (ui.south);
+  \draw[isarr] (ke) -- (ka);
+  \draw[isarr] (ka) -- (kb);
+\end{tikzpicture}}}
+
+% Data, information, knowledge (wisdom) hierarchy
+\newcommand{\figDIK}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \fill[accL!45, draw=acc] (-3,0) -- (3,0) -- (2.25,1) -- (-2.25,1) -- cycle;
+  \fill[accL, draw=acc] (-2.25,1) -- (2.25,1) -- (1.5,2) -- (-1.5,2) -- cycle;
+  \fill[acc!35, draw=acc] (-1.5,2) -- (1.5,2) -- (0.75,3) -- (-0.75,3) -- cycle;
+  \fill[acc, draw=acc] (-0.75,3) -- (0.75,3) -- (0,4) -- cycle;
+  \node[font=\footnotesize\bfseries] at (0,0.5) {Data};
+  \node[font=\footnotesize\bfseries] at (0,1.5) {Information};
+  \node[font=\footnotesize\bfseries] at (0,2.5) {Knowledge};
+  \node[font=\scriptsize\bfseries, text=white] at (0,3.35) {Wisdom};
+  \node[isnote, anchor=west] at (3.1,0.5) {raw facts: ``120 units''};
+  \node[isnote, anchor=west] at (2.4,1.5) {in context: ``sales fell 20\% in March''};
+  \node[isnote, anchor=west] at (1.65,2.5) {patterns, experience: ``sales fall after price rises''};
+  \node[isnote, anchor=west] at (0.9,3.5) {judgement: what to do};
+  \draw[isarr] (-3.4,0.1) -- node[isnote, rotate=90, above] {meaning, value} (-3.4,3.9);
+\end{tikzpicture}}}
+
+% Feed-forward neural network
+\newcommand{\figNN}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[neu/.style={circle, draw=acc, fill=accL, minimum size=0.55cm, inner sep=0pt}]
+  \foreach \y in {1,2,3} \node[neu] (i\y) at (0,-\y) {};
+  \foreach \y in {1,2,3,4} \node[neu, fill=acc!35] (h\y) at (2.2,-\y+0.5) {};
+  \foreach \y in {1,2} \node[neu, fill=acc] (o\y) at (4.4,-\y-0.5) {};
+  \foreach \a in {1,2,3} \foreach \b in {1,2,3,4} \draw[isline, line width=0.4pt] (i\a) -- (h\b);
+  \foreach \a in {1,2,3,4} \foreach \b in {1,2} \draw[isline, line width=0.4pt] (h\a) -- (o\b);
+  \node[isnote, font=\footnotesize] at (0,0.1) {Input layer};
+  \node[isnote, font=\footnotesize] at (2.2,0.1) {Hidden layer};
+  \node[isnote, font=\footnotesize] at (4.4,0.1) {Output layer};
+  \node[isnote, text width=2.3cm] at (0,-4.0) {features (eg income, age, balance)};
+  \node[isnote, text width=2.3cm] at (2.2,-4.0) {weighted sum $+$ activation};
+  \node[isnote, text width=2.3cm] at (4.4,-4.0) {decision (eg approve / reject)};
+\end{tikzpicture}}}
+
+% KDD process (Joshi, Ch4 slides p64-65)
+\newcommand{\figKDD}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \x/\n/\t in {0/a/Databases, 2.2/b/Target data, 4.4/c/Preprocessed data,
+                        6.6/d/Transformed data, 8.8/e/Patterns, 11.0/f/Knowledge}{%
+    \node[isbox, text width=1.5cm, minimum height=0.8cm] (\n) at (\x,0) {\t};}
+  \node[isgrp, text width=1.5cm, minimum height=0.8cm] at (11.0,0) {Knowledge};
+  \foreach \p/\q/\t in {a/b/Selection, b/c/Cleaning, c/d/Transformation, d/e/Data mining, e/f/Evaluation}{%
+    \draw[isarr] (\p) -- node[isnote, above, yshift=8pt] {\t} (\q);}
+\end{tikzpicture}}}
+
+% Data warehouse with OLTP sources and OLAP use
+\newcommand{\figDW}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \y/\t in {1.0/Sales (OLTP), 0/Inventory (OLTP), -1.0/{External data, files}}{%
+    \node[isbox, text width=1.9cm] at (0,\y) {\t};
+    \draw[isarr] (1.15,\y) -- (2.35,0);}
+  \node[isgrp, text width=1.2cm] (etl) at (3.0,0) {ETL};
+  \node[isgrp, text width=1.7cm, minimum height=1.4cm] (dw) at (5.3,0) {Data warehouse\\(+ metadata)};
+  \draw[isarr] (etl) -- (dw);
+  \foreach \y/\t in {1.0/OLAP, 0/Data mining, -1.0/{Reports, dashboards, DSS}}{%
+    \node[isbox, text width=1.9cm] at (8.4,\y) {\t};
+    \draw[isarr] (6.25,0) -- (7.3,\y);}
+  \node[isnote] at (3.0,-1.1) {extract, clean, integrate, load};
+\end{tikzpicture}}}
+
+% Chuchche Bank cash-forecast DSS: level-0 DFD (worked case, added)
+\newcommand{\figBankDFD}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[ent/.style={draw=ink, fill=white, minimum width=1.9cm, minimum height=0.75cm, align=center, font=\footnotesize},
+                    prc/.style={draw=acc, fill=accL, circle, minimum size=1.55cm, align=center, font=\scriptsize, text width=1.4cm},
+                    sto/.style={draw=sub, fill=rowL, minimum width=2.4cm, minimum height=0.5cm, align=left, font=\scriptsize}]
+  \node[ent] (br) at (0,0) {Branches\\(FMS)};
+  \node[prc] (p1) at (3.0,0) {1 Collect end-of-day data};
+  \node[prc] (p2) at (6.2,0) {2 Forecast next-day cash need};
+  \node[prc] (p3) at (9.4,0) {3 Apply limits, plan transfers};
+  \node[ent] (tr) at (12.4,0) {Central\\treasury};
+  \node[sto] (d1) at (3.0,-2.2) {D1 Transaction history};
+  \node[sto] (d2) at (6.2,-2.2) {D2 Calendar, festivals};
+  \node[sto] (d3) at (9.4,-2.2) {D3 Vault limits, cash};
+  \node[sto] (d4) at (6.2,2.2) {D4 Model parameters};
+  \draw[isarr] (br) -- node[isnote, above] {deposits,} node[isnote, below] {withdrawals} (p1);
+  \draw[isarr] (p1) -- node[isnote, above] {daily totals} (p2);
+  \draw[isarr] (p2) -- node[isnote, above] {forecast} (p3);
+  \draw[isarr] (p3) -- node[isnote, above] {transfer plan} (tr);
+  \draw[isarr] (p1) -- (d1);
+  \draw[isarr] (d1) -- (p2);
+  \draw[isarr] (d2) -- (p2);
+  \draw[isarr] (d3) -- (p3);
+  \draw[isarr, latex-latex] (d4) -- (p2);
+  \draw[isarr] (tr.north) |- node[isnote, above, pos=0.75] {approval, overrides} (d4.east);
+\end{tikzpicture}}}

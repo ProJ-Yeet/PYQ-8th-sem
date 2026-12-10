@@ -1,0 +1,659 @@
+\section{Decision Support and Intelligent Systems}
+\input{ch4-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{OLTP Vs OLAP}: in \textbf{11 of 25} papers, almost always a [4]--[5] comparison.
+  \item \textbf{Data mining, KDD, data warehouse} and how they relate: 9 papers.
+  \item \textbf{DSS}: concept, components, MIS Vs DSS, a DSS design case: 9 papers.
+  \item \textbf{Expert systems}: architecture, inference engine, ES Vs DSS: 8 papers.
+  \item \textbf{GDSS}: 7 papers, usually a [2]--[4] short note.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item Decisions go \textbf{intelligence $\rightarrow$ design $\rightarrow$ choice $\rightarrow$ implementation}; each system here supports some of those stages.
+  \item \textbf{DSS} supports a manager with data and models; an \textbf{expert system} replaces the expert with rules and inference; \textbf{OLAP and data mining} find what the data already knows.
+  \item OLTP runs the business; the data warehouse remembers it; OLAP and mining analyse it.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Data mining $+$ KDD steps $+$ GDSS \m{2+3+2}.
+  \item Data mining $+$ relation to data warehouse $+$ OLTP Vs OLAP \m{2+2+4}.
+  \item Stages of decision making $+$ DSS Vs ESS \m{3+5}.
+  \item Inference engine $+$ ES architecture \m{2+5}.
+\end{itemize}}
+
+% ====================================================================
+\T{4.1 Decision making}
+
+\Q{Phases (stages) of decision making; structured, semi-structured and unstructured decisions}{\m{2}\m{3}\m{3+5}\m{6+2}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{82 Ch}, \bo{81 Ch}, \bo{79 Ch}, 79 Shr} \gap$\cdot$\gap variant: ``types of decisions faced in a corporate organization daily'' (79 Shr)}
+
+\sbs{%
+\figDecision\par
+{\color{sub}\footnotesize Decision making as part of problem solving (redrawn from Joshi, Ch4 slides).}
+\lead{The phases (Simon)}
+\begin{enumerate}
+  \item \textbf{Intelligence} (problem discovery): what is the problem? Scan data, MIS exception reports.
+  \item \textbf{Design} (solution discovery): what are the possible solutions? Build and test alternatives with models.
+  \item \textbf{Choice}: what is the best solution? Compare options against criteria.
+  \item \textbf{Implementation} (solution testing): is it working? Carry it out, then monitor and feed back.
+\end{enumerate}}{%
+\lead{Types of decision}
+\begin{itemize}
+  \item \textbf{Structured (programmed)}: routine, repetitive; rules fixed in advance; a set procedure handles them. Eg: reorder stock at the reorder level, compute payroll. Level: operational. System: TPS, MIS.
+  \item \textbf{Semi-structured}: some steps can be specified, but not enough for a definite answer; judgement needed. Eg: setting a budget, choosing a supplier. Level: middle. System: DSS.
+  \item \textbf{Unstructured (non-programmed)}: novel, no fixed rules; the decision maker goes through the whole cycle each time. Eg: entering a new market, merger. Level: top. System: ESS, GDSS.
+\end{itemize}
+\lead{Daily decisions in a corporation (79 Shr)}
+\begin{itemize}
+  \item Operational: approve a loan within policy, reorder stock, schedule shifts.
+  \item Tactical: allocate budget, set monthly sales targets, choose suppliers.
+  \item Strategic: open a branch, launch a product, change pricing policy.
+\end{itemize}}
+
+% ====================================================================
+\T{4.2 Decision support systems}
+
+\Q{DSS: definition, characteristics, components (block diagram); DSS models; role of analytical modelling}{\m{4}\m{5}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{82 Shr, \bo{72 Ash}, \bo{70 Bh}, \texttt{\bo{68 Bh}}} \gap$\cdot$\gap variants: ``block diagram of DSS'' (82 Shr); ``role of analytical modeling'' (70 Bh)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item DSS = a \textbf{computer-based, interactive IS that supports} business decision making, using data and models.
+  \item Integrated software and hardware for decisions that change rapidly and cannot be specified in advance (semi-structured).
+  \item Serves management, operations and planning levels.
+  \item \textbf{Supports, never replaces}, the manager's judgement.
+\end{itemize}
+\lead{Characteristics}
+\begin{itemize}
+  \item \textbf{Facilitation} of specific decisions; \textbf{interactive}, user controls the sequence.
+  \item \textbf{Repeated use}, routine or ad hoc.
+  \item \textbf{Task-oriented}: intelligence, design, choice, implementation.
+  \item \textbf{Decision impact}: more accurate, timely, better decisions.
+  \item Individual and group use; comprehensive data access.
+\end{itemize}}{%
+\figDSS\par
+{\color{sub}\footnotesize DSS block diagram \added: data, models and knowledge reached through one dialogue.}
+\lead{Components}
+\begin{itemize}
+  \item \textbf{Data management}: database or warehouse of internal and external data.
+  \item \textbf{Model management}: model base of statistical, financial, OR and simulation models.
+  \item \textbf{User interface (dialogue)}: menus, graphs, what-if screens.
+  \item \textbf{Knowledge component} (optional): rules or expert advice.
+  \item Joshi's slides view it as inputs $\rightarrow$ user knowledge $\rightarrow$ outputs $\rightarrow$ decisions.
+\end{itemize}}
+
+\sbs{%
+\lead{DSS models}
+\begin{itemize}
+  \item \textbf{Behavioural}: trend analysis, forecasting, statistics; eg customers' buying behaviour from surveys.
+  \item \textbf{Management science}: budgets, cost accounting, inventory models.
+  \item \textbf{Operations research}: mathematical; linear programming, network design, supply-chain strategy, JIT planning, shop layout, pricing, demand forecasting, project planning.
+\end{itemize}
+\lead{Advantages}
+\begin{itemize}
+  \item Time saving, effectiveness, cost reduction, competitive advantage, learning, decision-maker satisfaction.
+\end{itemize}
+\lead{Applications}
+\begin{itemize}
+  \item Medical diagnosis, airline price and route selection, bank customer profiles, train dispatching, agricultural production.
+\end{itemize}}{%
+\lead{Role of analytical modelling (70 Bh)}
+\begin{itemize}
+  \item \textbf{What-if}: change an input, see the effect (price up 5\% $\rightarrow$ profit?).
+  \item \textbf{Sensitivity}: how much an input can change before the answer changes.
+  \item \textbf{Goal seeking}: work back from a target (what sales give Rs 1 crore profit?).
+  \item \textbf{Optimization}: best value under constraints (LP).
+\end{itemize}}
+
+\Q{MIS Vs DSS (information presented, how it is processed); how DSS enhances MIS for decision making}{\m{2}\m{4}\m{6}\m{11}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{82 Ch}, \bo{71 Bh}, \texttt{\bo{69 Bh}}, \texttt{65 Ba}} \gap$\cdot$\gap 65 Ba adds ``how DW and DM tools serve DSS'' (4.8)}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.7cm}XX@{}}
+\hrow \thead{Point} & \thead{MIS} & \thead{DSS} \\
+Presents & periodic, pre-specified reports: scheduled, exception, demand & interactive, ad hoc answers to a specific problem \\
+Processing & simple summaries of TPS data & models (statistical, OR, what-if) on internal and external data \\
+Decision & structured, routine & semi-structured, non-routine \\
+Users & middle managers & managers and analysts \\
+Flexibility & low; fixed formats & high; user drives the analysis \\
+Orientation & past and present & future; alternatives \\
+Initiative & system produces the report & user asks the question \\
+Eg & monthly sales by region & should we close the loss-making branch? \\
+\end{tabularx}
+\normalsize}{%
+\lead{How DSS enhances MIS (82 Ch)}
+\begin{itemize}
+  \item Adds \textbf{models} to MIS data: what-if, sensitivity, goal seeking, optimization.
+  \item \textbf{Interactive}: the manager explores, not waits for the next report.
+  \item Brings in \textbf{external data}: market, competitors, economy.
+  \item Handles \textbf{non-routine} problems MIS formats cannot.
+  \item Graphs and scenarios instead of tables.
+  \item Eg: MIS shows stock levels; DSS finds the order quantity that minimizes cost given demand forecasts.
+\end{itemize}}
+
+\Q{Chuchche Bank: a DSS on the FMS that, at end of day, estimates the cash each branch will need tomorrow; present its design and DFDs, stating assumptions}{\m{10}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{75 Bh}} \gap$\cdot$\gap \added{} worked case}
+
+\sbs{%
+\lead{Assumptions on data and constraints}
+\begin{itemize}
+  \item The FMS (financial management system) holds every branch's daily deposits and withdrawals for at least two years.
+  \item Calendar data available: holidays, festivals (Dashain, Tihar), month-end salary days, remittance peaks.
+  \item Each branch has a vault (insurance) limit and a minimum cash level.
+  \item Cash moves from treasury once a day, before opening.
+  \item The treasury manager approves the plan; the DSS advises.
+\end{itemize}
+\lead{Design}
+\begin{itemize}
+  \item \textbf{Data management}: end-of-day extract from FMS into a history store; calendar table; branch limits.
+  \item \textbf{Model}: forecast net withdrawal per branch $=$ trend (moving average or regression) $\times$ day-of-week factor $\times$ event factor (festival, salary day).
+  \item Need $=$ forecast net withdrawal $+$ safety stock $-$ closing cash; capped by vault limit.
+  \item \textbf{Interface}: treasury screen with branch list, suggested amount, what-if override, alerts for unusual demand.
+  \item \textbf{Feedback}: next day's actuals compared with the forecast; model parameters re-tuned.
+\end{itemize}}{%
+\lead{Context diagram (level 0, in words)}
+\begin{itemize}
+  \item Branches (FMS) $\rightarrow$ daily transactions $\rightarrow$ \textbf{Cash Forecast DSS} $\rightarrow$ transfer plan $\rightarrow$ Central treasury; treasury $\rightarrow$ approvals and overrides $\rightarrow$ DSS.
+\end{itemize}
+\lead{Answer skeleton, [10]}
+\begin{itemize}
+  \item Assumptions (4--5 lines).
+  \item Components: data, model, interface, feedback.
+  \item The forecast formula and the constraints.
+  \item Context diagram, then the level-1 DFD.
+  \item Output: per-branch amount, approved by treasury.
+\end{itemize}}
+
+{\centering\resizebox{0.92\textwidth}{!}{\figBankDFD}\par}
+{\color{sub}\footnotesize\centering Level-1 DFD of the cash-forecast DSS.\par}
+
+% ====================================================================
+\T{4.3 Group decision support systems}
+
+\Q{GDSS: what it is, key characteristics, how it helps organizational learning; groupware for team collaboration}{\m{2}\m{4}\m{6+2}\m{11}}
+{\color{sub}\footnotesize \tS{7} \gap \yr{\bo{80 Ch}, 79 Shr, \bo{78 Ch}, 73 Ma, \bo{72 Ash}, 72 Ma, \texttt{65 Ba}} \gap$\cdot$\gap variants: ``key characteristics of GDSS'' (72 Ash); ``groupware tools for communication, conferencing, work group management'' (65 Ba)}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item GDSS = interactive computer system (hardware, software, databases, procedures) that supports a \textbf{group} working together on unstructured problems.
+  \item Supports managers and staff working in groups; top managers spend up to 80\% of their time deciding in groups.
+\end{itemize}
+\lead{Configurations}
+\begin{itemize}
+  \item One room, networked, common display screen (decision room).
+  \item Each at own desk on the network.
+  \item Different cities: teleconference or video conference.
+  \item Different countries: long-distance network.
+\end{itemize}
+\lead{Time / place environment}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow & \thead{Same time} & \thead{Different time} \\
+Same place & decision room, shared screen & team room, shared files \\
+Different place & video or audio conference & email, forums, shared workspace \\
+\end{tabularx}
+\normalsize}{%
+\lead{Key characteristics and tools}
+\begin{itemize}
+  \item Electronic brainstorming, idea organizer, voting and ranking, questionnaires, policy formation.
+  \item \textbf{Anonymity}: ideas judged on merit, not rank.
+  \item \textbf{Parallel communication}: all type at once, no one monopolizes.
+  \item \textbf{Automated record keeping}: everything logged.
+  \item Virtual meetings; portable; global.
+\end{itemize}
+\lead{Disadvantages}
+\begin{itemize}
+  \item Cost of rooms, hardware, network; security of rented facilities or facilitators; technical failure (power, bandwidth).
+\end{itemize}
+\lead{How it helps organizational learning (72 Ma)}
+\begin{itemize}
+  \item Meeting records and idea archives become \textbf{organizational memory}.
+  \item Anonymity draws out knowledge juniors would not voice.
+  \item Shared reasoning spreads tacit knowledge across the group. \added
+\end{itemize}
+\lead{Groupware (65 Ba)}
+\begin{itemize}
+  \item Communication: email, chat; conferencing: audio, video, data; work group management: shared calendars, task lists, workflow, document sharing.
+  \item Eg: MS Teams, Google Workspace, Slack: faster coordination, one shared copy of work, teams across sites.
+\end{itemize}}
+
+% ====================================================================
+\T{4.4 Enterprise and executive decision support systems}
+
+\Q{Enterprise and executive DSS; DSS Vs ESS; MIS Vs ESS}{\m{3}\m{4}\m{3+5}\m{16}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{82 Ch}, 74 Ma, \bo{70 Bh}, \texttt{\bo{67 Mng}}} \gap$\cdot$\gap 67 Mng adds work group systems and ``internet enterprise and global e-commerce'' [16]}
+
+\sbs{%
+\lead{Enterprise DSS}
+\begin{itemize}
+  \item Used across the enterprise to run \textbf{complex analyses over very large data} quickly; results inform critical business decisions.
+  \item Draws on the enterprise data warehouse; eg chain-wide pricing, network-wide capacity planning.
+\end{itemize}
+\lead{Executive (decision) support system, ESS / EIS}
+\begin{itemize}
+  \item Specialized DSS for \textbf{senior management}'s information needs.
+  \item Rapid access to timely information; direct access to management reports; very user-friendly, graphical.
+  \item \textbf{Exception reporting}: only results that deviate from standards.
+  \item \textbf{Drill-down}: from summary to increasing detail.
+  \item Internal and external data; analysis, communication, office automation, intelligence support.
+\end{itemize}
+\lead{Internet enterprise, global e-commerce (67 Mng)}
+\begin{itemize}
+  \item Web-based ESS and DSS reach managers anywhere; e-commerce links customers and suppliers in real time; decisions on live global data. \added
+\end{itemize}}{%
+\lead{DSS Vs ESS}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{DSS} & \thead{ESS} \\
+Users & middle managers, analysts & top executives \\
+Decisions & specific, semi-structured & strategic, unstructured \\
+Focus & analysing one problem & monitoring the whole firm and environment \\
+Models & many, heavy analysis & few; summaries, trends \\
+Data & internal, plus models & internal and external, summarized \\
+Interface & analytical, what-if & dashboards, drill-down, graphics \\
+Eg & loan pricing model & CEO dashboard of KPIs \\
+\end{tabularx}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{MIS} & \thead{ESS} \\
+Users & middle managers & top executives \\
+Output & fixed periodic reports & on-demand, graphical, drill-down \\
+Data & internal, from TPS & internal and external \\
+Decisions & structured, tactical & unstructured, strategic \\
+\end{tabularx}
+\normalsize}
+
+% ====================================================================
+\T{4.5 Knowledge management}
+
+\Q{Knowledge management: significance; the data-information-knowledge hierarchy and its links to domain and system knowledge; KMS}{\m{4}\m{5+5}\m{3+3+2}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{77 Ch}, 79 Jth, 74 Ma, \bo{73 Bh}} \gap$\cdot$\gap 74 Ma asks KM Vs expert systems (4.6)}
+
+\sbs{%
+\figDIK\par
+{\color{sub}\footnotesize The DIK(W) hierarchy \added: each level adds context and value to the one below.}
+\lead{Data, information, knowledge}
+\begin{itemize}
+  \item \textbf{Data}: isolated facts, eg single measurements; no meaning alone.
+  \item \textbf{Information}: facts about a situation, person or event; data with context.
+  \item \textbf{Knowledge}: information that is contextual, relevant and \textbf{actionable}; comes from experience; applied by knowledge workers.
+  \item \textbf{Wisdom}: judgement on what to do.
+\end{itemize}}{%
+\lead{Knowledge management (KM)}
+\begin{itemize}
+  \item Strategies and practices to \textbf{identify, create, represent, distribute} and enable adoption of insights and experience.
+  \item Helps the organization select, organize, disseminate and transfer the expertise in its \textbf{memory}.
+  \item \textbf{Tacit} knowledge (in people's heads) and \textbf{explicit} knowledge (documented).
+\end{itemize}
+\lead{Significance}
+\begin{itemize}
+  \item Expertise is not lost when staff leave.
+  \item No reinventing: best practices reused.
+  \item Faster, better decisions; innovation; better customer service.
+\end{itemize}}
+
+\sbs{%
+\lead{Links to domain and system knowledge (77 Ch) \added}
+\begin{itemize}
+  \item \textbf{Domain knowledge}: know-how of the business area (banking rules, medicine); it turns information into knowledge.
+  \item \textbf{System knowledge}: know-how of the IS (where data lives, how it is processed); it turns data into reliable information.
+  \item In one diagram: data $\xrightarrow{\text{system knowledge}}$ information $\xrightarrow{\text{domain knowledge}}$ knowledge.
+\end{itemize}}{%
+\lead{KMS cycle}
+\begin{itemize}
+  \item \textbf{Create} $\rightarrow$ \textbf{store} $\rightarrow$ \textbf{find} $\rightarrow$ \textbf{acquire} $\rightarrow$ \textbf{use} $\rightarrow$ \textbf{learn}, back to create.
+\end{itemize}
+\lead{KMS (short note)}
+\begin{itemize}
+  \item IT-based system that supports creation, capture, storage and distribution of knowledge.
+  \item Hypermedia knowledge bases; enterprise knowledge portal with best practices, policies, solutions.
+  \item Tools: intranets, wikis, document management, expert directories, discussion forums.
+\end{itemize}}
+
+% ====================================================================
+\T{4.6 Knowledge-based expert systems}
+
+\Q{Expert system: definition, architecture, inference engine, characteristics, benefits}{\m{1}\m{4}\m{2+5}}
+{\color{sub}\footnotesize \tS{8} \gap \yr{\bo{81 Ch}, \bo{78 Ch}, 78 Ka, \bo{76 Bh}, 74 Ma, \texttt{\bo{68 Bh}}, \texttt{\bo{66 Ma}}, \texttt{65 Ba}} \gap$\cdot$\gap the 8 count all expert-system questions, including the comparisons below}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Expert system = IS that \textbf{captures the knowledge of a human expert} and simulates the expert's thinking for those with less expertise.
+  \item An extension of DSS; built with AI, often with expert-system \textbf{shells}.
+  \item Knowledge-based system: uses AI to solve problems in a specialized domain that normally needs a human expert (KBS is the more general term).
+  \item Tasks: classification, diagnosis, monitoring, design, scheduling, planning.
+\end{itemize}
+\figES\par
+{\color{sub}\footnotesize Architecture of a typical expert system (redrawn from Joshi, Ch4 slides).}}{%
+\lead{Architecture}
+\begin{itemize}
+  \item \textbf{Knowledge base}: facts and IF-THEN rules of the domain.
+  \item \textbf{Inference engine}: the brain; reasons over the knowledge base to reach conclusions.
+  \begin{itemize}
+    \item \textbf{Forward chaining}: from facts to conclusion (data-driven).
+    \item \textbf{Backward chaining}: from a goal back to the facts that prove it.
+  \end{itemize}
+  \item \textbf{Working memory}: facts of the current case.
+  \item \textbf{User interface}: dialogue with the user.
+  \item \textbf{Explanation facility}: why a question, how a conclusion.
+  \item \textbf{Knowledge acquisition}: the \textbf{knowledge engineer} gets knowledge from experts and codes it.
+\end{itemize}}
+
+\sbs{%
+\lead{Characteristics}
+\begin{itemize}
+  \item Specialist; uses heuristics; justifies its conclusions; learns new knowledge; estimates reliability.
+\end{itemize}
+\lead{Benefits}
+\begin{itemize}
+  \item Productivity, faster decisions, quality, less downtime.
+  \item Captures scarce expertise; transfers it to remote places.
+  \item Works with incomplete information; in hazardous settings.
+\end{itemize}}{%
+\lead{Examples}
+\begin{itemize}
+  \item \textbf{PXDES}: type and degree of pneumoconiosis from chest X-ray shadows.
+  \item \textbf{AGREX}: advice to farmers on fertilizer, crop protection, irrigation, paddy diseases.
+\end{itemize}}
+
+\Q{Expert system Vs DSS; MIS Vs expert system; KM Vs knowledge-based expert system}{\m{4}\m{5}\m{10}\m{11}}
+{\color{sub}\footnotesize \yr{78 Ka, \bo{76 Bh}, 74 Ma, \texttt{\bo{68 Bh}}, \texttt{\bo{66 Ma}}, \texttt{65 Ba}} \gap$\cdot$\gap counted in the 8 above \gap$\cdot$\gap 65 Ba and 66 Ma also ask ``what is a TPS'' (Ch1)}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{Expert system} & \thead{DSS} \\
+Goal & replace or replicate an expert; give advice & support the manager's own decision \\
+Who decides & the system recommends & the user \\
+Method & symbolic reasoning: rules, inference & numeric models, data analysis \\
+Problem & narrow domain, repetitive & broad, semi-structured \\
+Explains & yes, how and why & no \\
+Dialogue & system asks the user questions & user queries the system \\
+Base & knowledge base & database $+$ model base \\
+Eg & loan-approval rules, disease diagnosis & budget what-if model \\
+\end{tabularx}
+\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{MIS} & \thead{Expert system} \\
+Output & reports of information & advice, decisions with reasons \\
+Works on & TPS data & expert knowledge, rules \\
+Decision & structured, routine & specialist problems \\
+Eg & monthly stock report & equipment fault diagnosis \\
+\end{tabularx}
+\normalsize}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{KM} & \thead{Expert system} \\
+Purpose & capture and share organizational knowledge with people & solve a domain problem like an expert \\
+Knowledge & tacit and explicit; documents, best practices, people & codified facts and rules \\
+Scope & organization-wide & one narrow domain \\
+Output & knowledge to humans, who decide & recommendation with explanation \\
+Eg & intranet knowledge portal, wiki & medical diagnosis system \\
+\end{tabularx}
+\normalsize
+\lead{Data warehouse and data mining in expert systems (66 Ma)}
+\begin{itemize}
+  \item Mining the warehouse finds patterns (eg profile of defaulters) that become \textbf{rules} in the knowledge base.
+  \item The warehouse supplies facts for each case. \added
+\end{itemize}}
+
+% ====================================================================
+\T{4.7 AI, neural networks, virtual reality, intelligent agents}
+
+\Q{Significant role of AI in modern IS; areas of IS that use AI}{\m{4}\m{8}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{82 Ch}, \bo{71 Bh}} \gap$\cdot$\gap \added{} for the modern role}
+
+\sbs{%
+\lead{AI}
+\begin{itemize}
+  \item Subfield of computer science: study human thought processes and recreate them in machines; behaviour that would be called intelligent in a human.
+  \item \textbf{Turing test}: an interviewer cannot tell the computer from the human.
+  \item Draws on computer science, biology, psychology, linguistics, mathematics, engineering.
+\end{itemize}
+\lead{Domains}
+\begin{itemize}
+  \item \textbf{Cognitive science}: expert systems, adaptive learning, fuzzy logic, neural networks, intelligent agents.
+  \item \textbf{Robotics}: machines with computer intelligence and human-like physical abilities.
+  \item \textbf{Natural interfaces}: natural language, speech recognition, virtual reality.
+\end{itemize}}{%
+\lead{Role of AI in modern IS}
+\begin{itemize}
+  \item \textbf{Automation}: chatbots, robotic process automation, document reading.
+  \item \textbf{Prediction}: demand forecasting, churn, credit scoring.
+  \item \textbf{Personalization}: recommender systems (Ch7).
+  \item \textbf{Fraud and anomaly detection} (4.9); cyber-threat detection.
+  \item \textbf{Vision and speech}: face login, cheque reading, voice assistants.
+  \item \textbf{Generative AI}: drafting text, code, reports; search.
+  \item Decision support: AI inside DSS and ESS.
+  \item Concerns: bias, privacy, explainability, jobs.
+\end{itemize}
+\lead{Four areas of IS using AI (71 Bh)}
+\begin{itemize}
+  \item Expert systems; natural-language interfaces and chatbots; robotics in manufacturing; neural-network fraud detection; intelligent agents.
+\end{itemize}}
+
+\Q{Neural network: architecture; deep learning through ANN}{\m{3}\m{4}\m{2+6}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{82 Shr, \bo{79 Ch}, \bo{76 Bh}} \gap$\cdot$\gap \added{} for the architecture}
+
+\sbs{%
+\figNN\par
+{\color{sub}\footnotesize A feed-forward neural network.}
+\lead{Neural network}
+\begin{itemize}
+  \item Computing by many connected \textbf{processing elements (neurons)}, modelled on the brain.
+  \item \textbf{Learns from experience} (examples) to improve; handles incomplete, noisy information.
+\end{itemize}}{%
+\lead{Architecture}
+\begin{itemize}
+  \item \textbf{Input layer}: one neuron per input feature.
+  \item \textbf{Hidden layer(s)}: each neuron forms a \textbf{weighted sum} of its inputs plus a bias, then applies an \textbf{activation} function (sigmoid, ReLU).
+  \item \textbf{Output layer}: the answer (class or value).
+  \item \textbf{Training}: compare output with the known answer; \textbf{back-propagation} adjusts weights to reduce the error, over many examples.
+\end{itemize}
+\lead{Uses}
+\begin{itemize}
+  \item Credit and fraud scoring, sales forecasting, image and speech recognition, medical diagnosis.
+\end{itemize}
+\lead{Deep learning through ANN (76 Bh)}
+\begin{itemize}
+  \item ANN with \textbf{many hidden layers}; each learns higher-level features on its own (edges $\rightarrow$ shapes $\rightarrow$ faces).
+  \item Needs large data and GPUs; CNNs for images, RNNs and transformers for text and speech.
+  \item Eg: face recognition, voice assistants, translation, ChatGPT.
+\end{itemize}}
+
+\Q{Intelligent agents: definition; use in contemporary IS; minimum Vs specific requirements for code to be called an agent}{\m{1}\m{4}\m{5+5}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{78 Ch}, \bo{74 Bh}, 73 Ma} \gap$\cdot$\gap \added{} beyond the definition}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item Software that \textbf{observes its environment through sensors and acts on it through actuators}, directing its activity toward \textbf{goals}, on behalf of a user, with some autonomy.
+\end{itemize}
+\lead{Minimum requirements (weak agency)}
+\begin{itemize}
+  \item \textbf{Autonomy}: acts without direct human control.
+  \item \textbf{Reactivity}: perceives and responds to change in time.
+  \item \textbf{Pro-activeness}: takes initiative toward goals.
+  \item \textbf{Social ability}: communicates with users and other agents.
+\end{itemize}
+\lead{Specific (strong agency) requirements}
+\begin{itemize}
+  \item \textbf{Learning, adaptivity}; \textbf{mobility} (moves across hosts); \textbf{rationality}; \textbf{veracity}, \textbf{benevolence}; reasoning with beliefs and intentions.
+\end{itemize}}{%
+\lead{Sample example}
+\begin{itemize}
+  \item A price-watch shopping bot: autonomously checks sites each hour (autonomy), notices a price drop (reactivity), buys when the price is below the user's limit (pro-activeness), emails the user (social ability).
+  \item A plain script that runs once when told is \textbf{not} an agent: no autonomy, no goal-seeking.
+\end{itemize}
+\lead{Use in contemporary IS}
+\begin{itemize}
+  \item Personal assistants (Siri, Alexa), customer-service chatbots.
+  \item Shopping and price-comparison bots; recommendation.
+  \item Network and security monitoring agents; email filtering.
+  \item Data-mining and web-crawling agents; automated trading.
+\end{itemize}}
+
+\Q{Virtual reality}{\m{3}}
+{\color{sub}\footnotesize \yr{78 Ka}}
+
+\sbs{%
+\begin{itemize}
+  \item VR = seeing, hearing (and feeling) an imaginary world instead of the real one; a computer simulation fed to the senses.
+  \item Interactive simulation giving the feeling of \textbf{being present} in it; headset, gloves, motion tracking.
+\end{itemize}}{%
+\lead{Why needed}
+\begin{itemize}
+  \item Dangerous work (radioactive, space, toxic) by telepresence.
+  \item Scientific visualization (NASA virtual planetary exploration).
+  \item Medicine: virtual patients, surgery practice.
+  \item Training: flight simulators, cheaper and safer.
+\end{itemize}}
+
+% ====================================================================
+\T{4.8 Data mining, data warehousing, OLAP, OLTP}
+
+\Q{OLTP Vs OLAP; relationship between them; OLAP operations}{\m{2}\m{4}\m{5}\m{2+2+4}}
+{\color{sub}\footnotesize \tS{11} \gap \yr{\bo{79 Ch}, 79 Shr, 79 Jth, 78 Ka, \bo{76 Bh}, \bo{75 Bh}, \bo{74 Bh}, \bo{73 Bh}, \bo{72 Ash}, 72 Ma, \bo{70 Bh}} \gap$\cdot$\gap variants: ``relationship between OLAP and OLTP +Fig'' (79 Jth); ``OLAP operations, with illustration'' (78 Ka)}
+
+\sbs{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}XX@{}}
+\hrow \thead{Point} & \thead{OLTP} & \thead{OLAP} \\
+Full form & online transaction processing & online analytical processing \\
+Purpose & run day-to-day operations & analysis, decision making \\
+Users & clerks, customers, IT staff & managers, analysts \\
+Data & current, detailed & historical, summarized, multidimensional \\
+Design & normalized (ER) tables & star or snowflake schema, data cube \\
+Operations & short read and write transactions & complex read-only queries \\
+Records per query & tens & millions \\
+Users at once & thousands & hundreds \\
+Size & gigabytes & terabytes \\
+Measure & transactions per second & query response time \\
+Lives in & operational DBMS & data warehouse \\
+Eg & ATM withdrawal, ticket booking & sales by region by quarter \\
+\end{tabularx}
+\normalsize
+\lead{Relationship}
+\begin{itemize}
+  \item OLTP systems are the \textbf{source}; their data is extracted, cleaned and loaded (ETL) into the warehouse; OLAP analyses it. See the figure in the next question.
+\end{itemize}}{%
+\lead{OLAP operations (on a cube: product $\times$ region $\times$ time)}
+\begin{itemize}
+  \item \textbf{Roll-up}: summarize up a hierarchy (city $\rightarrow$ country; month $\rightarrow$ year).
+  \item \textbf{Drill-down}: the reverse; more detail (year $\rightarrow$ quarter $\rightarrow$ month).
+  \item \textbf{Slice}: fix one dimension (time $=$ Q1) $\rightarrow$ a 2-D table.
+  \item \textbf{Dice}: select a sub-cube on two or more dimensions (Q1--Q2, Kathmandu and Pokhara, phones).
+  \item \textbf{Pivot (rotate)}: swap rows and columns to view another way.
+\end{itemize}
+\lead{Illustration}
+\begin{itemize}
+  \item Sales cube. Roll-up: total sales per year. Drill-down: 2081 $\rightarrow$ monthly. Slice: only Chaitra. Dice: Chaitra and Baishakh, laptops, two cities. Pivot: cities as columns.
+\end{itemize}
+\lead{Answer skeleton, [4]}
+\begin{itemize}
+  \item One line each on OLTP and OLAP.
+  \item 6--8 rows of the table.
+  \item One example each.
+\end{itemize}}
+
+\Q{Data mining; KDD steps; data warehouse and why it is needed beside operational databases; how DW relates to DM; business applications}{\m{1}\m{4}\m{5}\m{2+3}\m{2+6+2}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{82 Shr, \bo{80 Ch}, 79 Jth, 78 Ka, \bo{75 Bh}, \bo{72 Ash}, \bo{71 Bh}, \texttt{\bo{69 Bh}}, \texttt{65 Ba}} \gap$\cdot$\gap variants: ``process of generating business knowledge using DM'' (69 Bh); ``four areas of IS using data analytics'' (72 Ash)}
+
+{\centering\resizebox{0.9\textwidth}{!}{\figKDD}\par}
+{\color{sub}\footnotesize\centering The KDD process (from Joshi's step list).\par}
+
+\sbs{%
+\lead{Data mining}
+\begin{itemize}
+  \item Search for \textbf{hidden relationships and patterns} in large databases; also called \textbf{knowledge discovery in databases (KDD)}.
+  \item Extracts nuggets of knowledge for decision support, prediction, forecasting, estimation.
+  \item Finds what queries cannot: ``who is likely to buy?'', ``who will respond to a promotion?''
+  \item Functions: summarization, classification, regression, association, clustering.
+\end{itemize}
+\lead{Steps of KDD}
+\begin{enumerate}
+  \item Learn the application domain and goals.
+  \item Create the target data set (selection).
+  \item Clean and preprocess (often 60\% of the effort).
+  \item Reduce and transform (useful features).
+  \item Choose the mining function and algorithm.
+  \item Mine: search for patterns.
+  \item Evaluate patterns, present knowledge (visualize).
+  \item Use the discovered knowledge.
+\end{enumerate}}{%
+\lead{Data warehouse}
+\begin{itemize}
+  \item Physical repository of \textbf{enterprise-wide, cleansed data in a standard format}, organized for analysis.
+  \item \textbf{Subject-oriented}: customer, product, sales; not daily operations.
+  \item \textbf{Integrated}: from many heterogeneous sources, made consistent.
+  \item \textbf{Time-variant}: 5--10 years of history; time in every key.
+  \item \textbf{Non-volatile}: loaded and read, never updated in place.
+  \item Includes \textbf{metadata}.
+\end{itemize}
+\figDW\par
+{\color{sub}\footnotesize OLTP sources feed the warehouse through ETL; OLAP and mining read it.}
+\lead{Why a DW beside operational databases}
+\begin{itemize}
+  \item Heavy analysis would slow the operational systems.
+  \item Operational DBs keep only current data; analysis needs history.
+  \item Data in many systems is inconsistent; the DW integrates it.
+\end{itemize}
+\lead{How DW relates to DM}
+\begin{itemize}
+  \item DW provides clean, integrated, historical data: the best input for mining. Mining is the analysis; the warehouse is the store.
+\end{itemize}
+\lead{Business applications}
+\begin{itemize}
+  \item Market basket analysis and cross-selling; customer segmentation; churn prediction.
+  \item Credit scoring; fraud detection; sales forecasting.
+  \item Analytics in CRM, SCM, finance and HR (72 Ash).
+\end{itemize}}
+
+% ====================================================================
+\T{4.9 Anomaly and fraud detection}
+
+\Q{Anomaly and fraud detection}{}
+{\color{sub}\footnotesize syllabus, no PYQ yet \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Anomaly}
+\begin{itemize}
+  \item An \textbf{anomaly (outlier)} is data that differs sharply from the normal pattern.
+  \item \textbf{Point}: one odd value (Rs 5 lakh card purchase by a student).
+  \item \textbf{Contextual}: odd only in context (heavy AC use in winter).
+  \item \textbf{Collective}: a group odd together (many small transfers in minutes).
+\end{itemize}
+\lead{Fraud detection}
+\begin{itemize}
+  \item Anomaly detection applied to find \textbf{deliberate deception} for gain.
+  \item Card fraud: unusual place, amount, time or merchant.
+  \item Insurance: padded or repeated claims.
+  \item Banking: money laundering, account takeover.
+  \item Telecom: SIM-box bypass, subscription fraud.
+  \item E-commerce: fake accounts, return abuse.
+\end{itemize}}{%
+\lead{Techniques}
+\begin{itemize}
+  \item \textbf{Rules and thresholds}: ``flag over Rs 2 lakh abroad''.
+  \item \textbf{Statistical}: z-score, deviation from the customer's own history.
+  \item \textbf{Distance and density}: k-nearest neighbours, LOF; clustering (points far from every cluster).
+  \item \textbf{Supervised learning} on labelled frauds: decision trees, neural networks.
+  \item \textbf{Unsupervised}: isolation forest, autoencoders, when frauds are not labelled.
+\end{itemize}
+\lead{Process}
+\begin{itemize}
+  \item Score each transaction in real time $\rightarrow$ block, ask for OTP, or send to an analyst $\rightarrow$ confirmed cases retrain the model.
+\end{itemize}
+\lead{Challenges}
+\begin{itemize}
+  \item Fraud is rare (class imbalance); fraudsters adapt; false alarms annoy customers; privacy.
+\end{itemize}}
