@@ -1,0 +1,89 @@
+% Ch1 diagrams redrawn in TikZ from the lecture slides (simple box diagrams;
+% the user allowed recreating these). Content matches the source slides.
+\tikzset{
+  isgrp/.style={draw=acc, fill=acc, text=white, rounded corners=2pt, align=center,
+                inner sep=3pt, font=\footnotesize\bfseries},
+  isbox/.style={draw=acc, fill=accL, rounded corners=2pt, align=center,
+                inner sep=2.5pt, font=\footnotesize},
+  isnote/.style={text=sub, font=\scriptsize, align=center},
+  isline/.style={draw=sub, line width=0.6pt},
+  isarr/.style={draw=sub, line width=0.7pt, -latex},
+}
+
+% Classification of IS (Joshi, Ch1 slides p14)
+\newcommand{\figISClass}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=4cm] (is) at (0,0) {Information System};
+  \node[isgrp, minimum width=4.6cm] (ops) at (-5.3,-1.2) {Operations support system};
+  \node[isgrp, minimum width=4.6cm] (mgt) at (5.3,-1.2) {Management support system};
+  \node[isnote, anchor=west] at (-5.15,-1.78) {support of business operations};
+  \node[isnote, anchor=west] at (5.45,-1.78) {support of managerial decision making};
+  \coordinate (bar) at (0,-2.15);
+  \foreach \x/\n/\t/\e in {-8.2/tps/Transaction processing system/{billing, payroll, POS},
+                           -5.3/pcs/Process control system/refinery sensors,
+                           -2.4/ecs/Enterprise collaboration system/{email, video conference},
+                            2.4/mis/Management information system/daily sales report,
+                            5.3/dss/Decision support system/loan credit scoring,
+                            8.2/eis/Executive information system/CEO dashboard}{%
+    \node[isbox, text width=2.55cm, minimum height=1.25cm] (\n) at (\x,-3.0)
+      {\textbf{\t}\\[-1pt]{\scriptsize\color{sub}\e}};}
+  \draw[isline] (is.south) -- ++(0,-0.3) -| (ops.north);
+  \draw[isline] (is.south) -- ++(0,-0.3) -| (mgt.north);
+  \draw[isline] (ops.south) -- (ops.south |- bar);
+  \draw[isline] (mgt.south) -- (mgt.south |- bar);
+  \draw[isline] (tps.north |- bar) -- (ecs.north |- bar);
+  \draw[isline] (mis.north |- bar) -- (eis.north |- bar);
+  \foreach \c in {tps,pcs,ecs,mis,dss,eis}{\draw[isline] (\c.north) -- (\c.north |- bar);}
+\end{tikzpicture}}
+
+% IT is used to build IS (Ch1 deck, slide 21)
+\newcommand{\figITbuildsIS}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isbox, align=left, text width=2.0cm] (it) at (0,0)
+    {\textbf{Information technology}\\hardware\\software\\databases\\networks\\other related components};
+  \node[isgrp, minimum height=1cm, text width=1.45cm] (is) at (3.15,0) {Information systems};
+  \draw[isarr] (it.east) -- node[isnote, above, text width=0.9cm] {used to build} (is.west);
+  \foreach \y/\t in {1.55/Payroll system, 0.52/Inventory system, -0.52/Marketing system,
+                     -1.55/Customer service system}{%
+    \node[isbox, text width=1.75cm] (b) at (5.6,\y) {\t};
+    \draw[isline] (is.east) -- ++(0.3,0) |- (b.west);}
+\end{tikzpicture}}}
+
+% Balanced scorecard perspectives (Ch1 deck, slide 36; Kaplan and Norton)
+\newcommand{\figBSC}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[isgrp, minimum width=2.2cm, minimum height=0.9cm] (v) at (0,0) {Vision and\\strategy};
+  \node[isbox, text width=3.1cm] (f) at (0,2.2)
+    {\textbf{Financial}\\[-1pt]{\scriptsize To succeed financially, how should we appear to our shareholders?}};
+  \node[isbox, text width=3.1cm] (c) at (-3.9,0)
+    {\textbf{Customer}\\[-1pt]{\scriptsize To achieve our vision, how should we appear to our customers?}};
+  \node[isbox, text width=3.1cm] (p) at (3.9,0)
+    {\textbf{Internal business process}\\[-1pt]{\scriptsize To satisfy shareholders and customers, at which processes must we excel?}};
+  \node[isbox, text width=3.1cm] (l) at (0,-2.2)
+    {\textbf{Learning and growth}\\[-1pt]{\scriptsize To achieve our vision, how will we sustain our ability to change and improve?}};
+  \foreach \n in {f,c,p,l}{\draw[isarr, latex-latex] (v) -- (\n);}
+  \draw[isarr, latex-latex] (f.west) to[bend right=25] (c.north);
+  \draw[isarr, latex-latex] (c.south) to[bend right=25] (l.west);
+  \draw[isarr, latex-latex] (l.east) to[bend right=25] (p.south);
+  \draw[isarr, latex-latex] (p.north) to[bend right=25] (f.east);
+\end{tikzpicture}}}
+
+% Framework for IS architecture (Ch1 deck slide 29 / Joshi p32; Whitten and Bentley)
+\newcommand{\figISFramework}{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \foreach \y/\who/\what/\how in {
+      0/System owners/Information system scope/{purpose and vision; goals and objectives; costs and benefits},
+     -1.15/System users/Information system requirements/{WHAT the system ``is'' and ``must do'', independent of technology},
+     -2.3/System designers/Information system design/HOW the system will be implemented using technology,
+     -3.45/System builders/Information system components/{the actual, technical implementation of the system}}{%
+    \node[isbox, text width=1.6cm, minimum height=0.95cm] at (0.6,\y) {\textbf{\who}};
+    \node[isbox, fill=white, text width=5.2cm, minimum height=0.95cm] at (4.75,\y)
+      {\textbf{\what}\\[-1pt]{\scriptsize (\how)}};}
+  \node[isgrp, minimum width=4.4cm, rotate=90] at (-0.65,-1.725) {SYSTEM ANALYSTS};
+  \node[isnote, font=\footnotesize\bfseries] at (3.4,0.8) {INFORMATION SYSTEMS FRAMEWORK};
+  \foreach \x/\t in {1.3/Data, 3.2/Software, 5.1/Interface, 7.0/Networking}{%
+    \node[isbox, text width=1.55cm] at (\x,-4.6) {\t\\technology};}
+\end{tikzpicture}}}

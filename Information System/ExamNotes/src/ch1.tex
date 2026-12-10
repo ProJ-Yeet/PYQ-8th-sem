@@ -1,0 +1,525 @@
+\section{Information System}
+\input{ch1-figs}
+
+\T{Read this first}
+
+\sbs{%
+\lead{The questions that carry this chapter}
+\begin{itemize}
+  \item \textbf{Classify information systems} (TPS, PCS, ECS / MIS, DSS, EIS) with examples: in \textbf{12 of 25} papers, usually the [6] of a [6+2].
+  \item \textbf{Define IS and name its components}: 9 papers, the [1]--[2] opener.
+  \item \textbf{Balanced scorecard}: four perspectives, how it helps reach goals, a scorecard for a named company: 7 papers.
+  \item \textbf{Qualities of information / of an IS}: 5 papers.
+\end{itemize}}{%
+\lead{The one idea everything hangs off}
+\begin{itemize}
+  \item IS = \textbf{people + process + technology} turning \textbf{data into information} for decisions.
+  \item IT is only the \textbf{technology} part of it.
+  \item Each class of IS serves one \textbf{level of management}: operations $\rightarrow$ TPS, middle $\rightarrow$ MIS/DSS, top $\rightarrow$ EIS.
+\end{itemize}
+\lead{Asked together}
+\begin{itemize}
+  \item Classification $+$ IS Vs IT \m{6+2}; classification $+$ BSC perspectives \m{6+2}.
+  \item Why IS is needed $+$ IS Vs DBMS \m{4+4}.
+  \item Architecture framework $+$ qualities of IS \m{6+2}.
+\end{itemize}}
+
+% ====================================================================
+\T{1.1 What an information system is}
+
+\Q{Define information system; data Vs information; components of IS}{\m{1}\m{2}\m{2+2+2}}
+{\color{sub}\footnotesize \tS{9} \gap \yr{\bo{82 Ch}, 79 Shr, 79 Jth, \bo{77 Ch}, \bo{74 Bh}, \bo{72 Ash}, \bo{71 Bh}, \bo{70 Bh}, \texttt{\bo{69 Bh}}} \gap$\cdot$\gap always the opener of a classification or qualities question}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item IS = \textbf{interrelated components} working together to \textbf{collect, process, store and disseminate} information.
+  \item Purpose: support \textbf{decision making, coordination, control, analysis and visualization} in an organization.
+  \item Activities: \textbf{Input} (capture raw data) $\rightarrow$ \textbf{Processing} (convert to meaningful form) $\rightarrow$ \textbf{Output} (deliver to users) $+$ \textbf{Feedback} (output returned to correct input).
+\end{itemize}
+\lead{Data Vs information}
+\begin{itemize}
+  \item \textbf{Data}: raw, unorganized facts and figures (numbers, text, images); no meaning on its own.
+  \item \textbf{Information}: data processed, organized and put in context so it is useful for a decision.
+  \item Data does not depend on information; information depends on data.
+  \item Eg: visitors to a website by country = data; ``traffic from Nepal rose 20\% this month'' = information.
+\end{itemize}}{%
+\lead{Components}
+\begin{itemize}
+  \item \textbf{Hardware}: physical devices; computers, servers, keyboards, disks, printers.
+  \item \textbf{Software}: instructions telling hardware what to do.
+  \begin{itemize}
+    \item System software: OS, utilities.
+    \item Application software: payroll, MS Word, DBMS.
+  \end{itemize}
+  \item \textbf{Data}: collection of facts; address, phone number, sales records.
+  \item \textbf{Network} (telecommunications): links devices to share data and resources.
+  \item \textbf{People}: users and IS staff; help-desk, analysts, programmers, up to the CIO. The most important component.
+  \item \textbf{Procedures} (process): steps and rules for using the system to reach an outcome.
+\end{itemize}
+{\color{sub}\footnotesize The two decks differ: one lists network as the fifth component, the other process. Write all six.}}
+
+\Q{IS Vs IT}{\m{2}\m{3}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\bo{80 Ch}, 79 Shr, \bo{77 Ch}, \texttt{\bo{69 Bh}}} \gap$\cdot$\gap the [2] tail of a classification question}
+
+\sbsr{0.45}{%
+\vspace{0pt}\figITbuildsIS\par
+{\color{sub}\footnotesize IT components are used to build information systems (redrawn from the Ch1 deck).}
+\lead{Key line}
+\begin{itemize}
+  \item \textbf{IT is a subset of IS.}
+  \item IT = the tools; IS = tools $+$ people $+$ procedures, used for a business purpose.
+\end{itemize}}{%
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.7cm}XX@{}}
+\hrow \thead{Point} & \thead{IS} & \thead{IT} \\
+Meaning & system that provides the information needed to manage an organization & study, design and implementation of computer-based systems \\
+Made of & people, procedures, data, hardware, software, network & hardware, software, servers, OS, network \\
+Focus & business use: decisions, control & technology: build, run, maintain \\
+Scope & wider; IT is one part & narrower; part of IS \\
+Question & what information is needed, by whom & how to store, process, move it \\
+Role & bridges business and computing & acquisition, processing, storage, dissemination of data \\
+Eg & payroll, inventory, marketing system & database server, LAN, cloud VM \\
+\end{tabularx}}
+
+\Q{Why do organizations need an IS; IS Vs a typical DBMS}{\m{3}\m{4+4}}
+{\color{sub}\footnotesize \tF{3} \gap \yr{\bo{76 Bh}, 74 Ma, \bo{73 Bh}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Why an organization needs IS}
+\begin{itemize}
+  \item \textbf{Operational excellence}: faster, cheaper, error-free transactions (eg Walmart's POS-driven restocking).
+  \item \textbf{Better decisions}: right information, right time, right person.
+  \item \textbf{Competitive advantage}: lower cost, differentiation, new markets.
+  \item \textbf{New products, services, business models}: eg online banking, ride sharing.
+  \item \textbf{Customer and supplier intimacy}: CRM, SCM, personalized service.
+  \item \textbf{Survival}: regulation and reporting (tax, central bank), keeping up with rivals.
+  \item \textbf{Coordination and control} across departments and branches.
+  \item \textbf{Record keeping}: one reliable store of the organization's history.
+\end{itemize}}{%
+\lead{IS Vs a typical DBMS}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}XX@{}}
+\hrow \thead{Point} & \thead{IS} & \thead{DBMS} \\
+What & whole system: people, process, technology & software to define, store, retrieve data \\
+Purpose & support operations and decisions & manage data efficiently and safely \\
+Parts & hardware, software, data, network, people, procedures & engine, query language, catalogue \\
+Output & reports, dashboards, decisions & query results, records \\
+Users & managers, staff, customers & DBA, developers, applications \\
+Relation & contains a DBMS as one component & one building block of an IS \\
+Eg & bank's core banking and MIS & Oracle, MySQL, PostgreSQL \\
+\end{tabularx}
+\lead{One-line answer}
+\begin{itemize}
+  \item A DBMS stores data; an IS turns that data into information and gets it to the people who decide.
+\end{itemize}}
+
+% ====================================================================
+\T{1.2 Classification of information systems}
+
+\Q{Classification (types) of IS that support business operations and managerial decision making, with examples}{\m{3}\m{4}\m{5}\m{6}}
+{\color{sub}\footnotesize \tS{12} \gap \yr{82 Shr, \bo{80 Ch}, \bo{79 Ch}, 79 Shr, 79 Jth, \bo{77 Ch}, \bo{74 Bh}, 73 Ma, \bo{72 Ash}, \bo{71 Bh}, \bo{70 Bh}, \texttt{\bo{69 Bh}}} \gap$\cdot$\gap variants: ``with regard to different levels of management'' (71 Bh); ``at least four types'' (77 Ch)}
+
+{\centering\resizebox{0.97\textwidth}{!}{\figISClass}\par}
+{\color{sub}\footnotesize\centering Classification by use: operations support Vs management support (redrawn from Joshi, Ch1 slides).\par}
+
+\sbs{%
+\lead{Operations support systems (support business operations)}
+\begin{itemize}
+  \item \textbf{TPS}, Transaction Processing System: records and processes routine business transactions, updates operational databases, produces documents.
+  \begin{itemize}
+    \item Batch or real-time (online).
+    \item Eg: billing and invoicing, payroll, POS, ATM withdrawal, sales order entry.
+  \end{itemize}
+  \item \textbf{PCS}, Process Control System: monitors and controls physical processes; the computer adjusts the process automatically, in real time.
+  \begin{itemize}
+    \item Eg: refinery sensors adjusting a chemical process; production-line machines; power-grid load control.
+  \end{itemize}
+  \item \textbf{ECS}, Enterprise Collaboration System: helps teams communicate, share resources, coordinate work.
+  \begin{itemize}
+    \item Eg: email, discussion forums, video conferencing, MS Teams, shared documents.
+  \end{itemize}
+  \item \textbf{OAS}, Office Automation System (second deck lists it here): word processing, spreadsheets, scheduling, digital filing.
+\end{itemize}}{%
+\lead{Management support systems (support managerial decisions)}
+\begin{itemize}
+  \item \textbf{MIS}, Management Information System: summarizes TPS data into \textbf{scheduled, demand, exception} reports for routine decisions.
+  \begin{itemize}
+    \item Eg: daily sales report per salesperson; monthly inventory report.
+  \end{itemize}
+  \item \textbf{DSS}, Decision Support System: interactive, model-based support for semi-structured, non-routine decisions; \textbf{what-if} analysis. Supports, never replaces, the manager.
+  \begin{itemize}
+    \item Eg: bank loan credit scoring; GIS for siting a branch; product pricing.
+  \end{itemize}
+  \item \textbf{EIS / ESS}, Executive Information (Support) System: easy, graphical access to internal and external data for strategic goals; dashboards, drill-down.
+  \begin{itemize}
+    \item Eg: CEO dashboard of sales, market share, competitors' moves.
+  \end{itemize}
+\end{itemize}
+\lead{Other categories (cross both groups)}
+\begin{itemize}
+  \item \textbf{Expert system}: stored expert knowledge for non-experts (Ch4).
+  \item \textbf{KMS}: create, organize, share organizational knowledge (Ch4).
+  \item \textbf{Strategic IS}: IS used for competitive advantage (Ch5).
+  \item \textbf{Functional IS}: marketing, finance, HR, production (1.5).
+\end{itemize}}
+
+\sbs{%
+\lead{By level of management (the 71 Bh variant)}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.5cm}L{1.6cm}L{1.3cm}X@{}}
+\hrow \thead{Level} & \thead{Decision} & \thead{System} & \thead{Eg} \\
+Top (strategic) & unstructured, long term & EIS / ESS & 5-year plan, new market entry \\
+Middle (tactical) & semi-structured & MIS, DSS & budget, regional sales targets \\
+Knowledge workers & design, analysis & KWS, OAS & CAD, engineering workstations \\
+Operational & structured, routine & TPS, PCS & order entry, payroll, stock update \\
+\end{tabularx}}{%
+\lead{Answer skeleton, [6]}
+\begin{itemize}
+  \item 1 line: IS classified by the use made of its information.
+  \item Draw the tree (two groups, six boxes).
+  \item Each of TPS, PCS, ECS, MIS, DSS, EIS: 1 line meaning $+$ 1 example.
+  \item Close with the level-of-management link: TPS $\rightarrow$ operations, MIS $\rightarrow$ middle, EIS $\rightarrow$ top.
+\end{itemize}
+\lead{Commonly confused}
+\begin{itemize}
+  \item MIS reports on the past, routinely; DSS models alternatives for one decision.
+  \item EIS is a specialized DSS for executives, with external data and less modelling.
+\end{itemize}}
+
+\Q{``An Information System supports managers in decision making'': illustrate}{\m{5}}
+{\color{sub}\footnotesize \yr{72 Ma} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Simon's decision phases, and the IS behind each}
+\begin{itemize}
+  \item \textbf{Intelligence} (find the problem): TPS data, MIS exception reports flag it.
+  \item \textbf{Design} (develop options): DSS models, what-if, simulation.
+  \item \textbf{Choice} (pick one): DSS / EIS compare options against goals.
+  \item \textbf{Implementation} (act, monitor): MIS reports and feedback track the result.
+\end{itemize}}{%
+\lead{By type of decision}
+\begin{itemize}
+  \item Structured (routine, rule-based) $\rightarrow$ TPS, MIS can automate.
+  \item Semi-structured $\rightarrow$ DSS.
+  \item Unstructured (judgement) $\rightarrow$ EIS, GDSS support but the manager decides.
+\end{itemize}
+\lead{Eg}
+\begin{itemize}
+  \item A retail chain's MIS shows sales of one item falling (intelligence); a DSS models price cut Vs promotion (design, choice); the following weeks' reports confirm the effect (implementation).
+\end{itemize}}
+
+% ====================================================================
+\T{1.3 Balanced scorecard}
+
+\Q{Balanced scorecard: definition; four perspectives; how it helps an organization reach its goals}{\m{2}\m{4}\m{5}\m{6+2}}
+{\color{sub}\footnotesize \tS{7} \gap \yr{\bo{82 Ch}, 82 Shr, \bo{79 Ch}, 79 Jth, \bo{78 Ch}, \bo{73 Bh}, \bo{71 Bh}} \gap$\cdot$\gap variants: ``four perspectives'' is the [2] tail of a classification question (82 Shr, 79 Ch); 78 Ch quotes ``focuses on big-picture strategic goals'' and asks for an example company}
+
+\sbs{%
+\lead{Definition}
+\begin{itemize}
+  \item BSC = a \textbf{strategic planning and management system} (Kaplan and Norton, 1992).
+  \item Aligns business activities to the \textbf{vision and strategy} by monitoring performance against strategic goals.
+  \item Gives \textbf{balance} to the purely financial view.
+\end{itemize}
+\lead{What it balances}
+\begin{itemize}
+  \item Financial Vs non-financial measures.
+  \item Short-term Vs long-term.
+  \item Lagging (results) Vs leading (drivers) indicators.
+  \item Internal Vs external (customer) view.
+\end{itemize}
+\lead{The four perspectives}
+\begin{itemize}
+  \item \textbf{Financial}: to succeed financially, how should we appear to shareholders? ROCE, EVA, sales growth, cash flow.
+  \item \textbf{Customer}: how should we appear to customers? Satisfaction, retention, acquisition, market share.
+  \item \textbf{Internal business process}: at which processes must we excel? Quality, cost, cycle time, after-sales service.
+  \item \textbf{Learning and growth}: how will we sustain our ability to change and improve? Employee skills, retention, morale, information systems availability.
+\end{itemize}}{%
+\vspace{0pt}\figBSC\par
+{\color{sub}\footnotesize Four perspectives around vision and strategy (redrawn from the Ch1 deck).}
+\lead{How it helps reach goals}
+\begin{itemize}
+  \item Translates vision into \textbf{objectives $\rightarrow$ measures $\rightarrow$ targets $\rightarrow$ initiatives} per perspective.
+  \item \textbf{Strategy map}: cause and effect; learning $\rightarrow$ better processes $\rightarrow$ happier customers $\rightarrow$ financial results.
+  \item Measures \textbf{what matters}, not only profit.
+  \item Communicates strategy to every level; aligns daily work with it.
+  \item Prioritizes projects and budgets.
+  \item Feedback: tracks progress, shows where to correct.
+\end{itemize}
+\lead{Implementation success factors}
+\begin{itemize}
+  \item Executive sponsorship and commitment.
+  \item Broad involvement of leaders, managers, employees.
+  \item The right scorecard champion.
+  \item Two-way communication first.
+  \item A long-term journey, not a short project.
+\end{itemize}}
+
+\Q{Relationship between balanced scorecard and IS; importance of BSC for managing IS implementations}{\m{3}\m{5}}
+{\color{sub}\footnotesize \yr{\bo{73 Bh}, \bo{71 Bh}} \gap$\cdot$\gap counted in the 7 above \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{BSC needs IS}
+\begin{itemize}
+  \item Every measure is data: TPS and ERP capture it, the data warehouse integrates it.
+  \item MIS / EIS dashboards show the scorecard to managers in near real time.
+  \item ``Systems'' is itself a measure in learning and growth.
+\end{itemize}
+\lead{IS needs BSC}
+\begin{itemize}
+  \item BSC tells IS \textbf{what to measure} and which projects serve strategy.
+  \item Justifies IS spending beyond cost: customer and process gains count.
+\end{itemize}}{%
+\lead{IT balanced scorecard, for managing IS implementations}
+\begin{itemize}
+  \item Same four-way view adapted for the IS function (Van Grembergen):
+  \begin{itemize}
+    \item \textbf{Corporate contribution}: business value of IT spend.
+    \item \textbf{User orientation}: user satisfaction, service levels.
+    \item \textbf{Operational excellence}: uptime, project delivery on time and budget.
+    \item \textbf{Future orientation}: staff skills, emerging technology readiness.
+  \end{itemize}
+  \item Keeps an IS project aligned with business goals and measured after go-live, not only at delivery.
+\end{itemize}}
+
+\Q{A short balanced scorecard for a well-known (ICT) company}{\m{5}\m{6}}
+{\color{sub}\footnotesize \yr{\bo{82 Ch}, \bo{78 Ch}} \gap$\cdot$\gap counted in the 7 above \gap$\cdot$\gap \added{} \gap$\cdot$\gap worked case; the targets are illustrative, not company data}
+
+\lead{Eg: a telecom / internet service provider}
+\par\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}XXL{2.6cm}X@{}}
+\hrow \thead{Perspective} & \thead{Objective} & \thead{Measure} & \thead{Target} & \thead{Initiative} \\
+Financial & grow data revenue & data revenue growth per year & +15\% & bundled data packs \\
+ & control cost & operating cost per subscriber & $-$5\% & network energy saving \\
+Customer & keep subscribers & churn rate & below 2\% per month & loyalty rewards \\
+ & satisfy customers & customer satisfaction score & above 80\% & 24/7 app-based support \\
+Internal process & reliable network & network uptime & 99.9\% & redundant fibre links \\
+ & fast service & new connection time & within 24 h & online KYC and activation \\
+Learning and growth & skilled staff & training hours per employee & 40 h per year & 5G and cloud training \\
+ & better systems & share of services online & 90\% & self-care portal, CRM upgrade \\
+\end{tabularx}
+\normalsize
+\begin{itemize}
+  \item Read it bottom-up as a strategy map: trained staff and better systems $\rightarrow$ reliable, fast service $\rightarrow$ lower churn $\rightarrow$ revenue growth.
+  \item For Apple, Samsung or Nokia keep the same four rows; change the objectives (eg innovation pipeline, brand loyalty, supply-chain cost).
+\end{itemize}
+
+% ====================================================================
+\T{1.4 Qualities of information systems}
+
+\Q{Quality requirements that an IS (its information) should possess, with examples}{\m{2}\m{3}\m{4}\m{5}}
+{\color{sub}\footnotesize \tF{5} \gap \yr{\bo{81 Ch}, 78 Ka, \bo{72 Ash}, 72 Ma, \bo{71 Bh}} \gap$\cdot$\gap variant: ``quality parameters of any IS, justified with examples and analogies'' (78 Ka)}
+
+\sbsr{0.56}{%
+\lead{Qualities of the information it gives}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{2.15cm}XX@{}}
+\hrow \thead{Quality} & \thead{Meaning} & \thead{Eg / analogy} \\
+Relevant & pertinent to the decision and the user's area & a sales manager needs sales by region, not machine logs \\
+Accurate, reliable & correct, consistent with facts, verifiable & a wrong bank balance destroys trust \\
+Timely & right time, right place, right person & a weather forecast after the rain is useless \\
+Complete & all facts needed for the decision & a loan file missing income proof \\
+Concise & just enough; no overload & a one-page dashboard, not 500 rows \\
+Understandable & summarized, no undefined jargon & charts for executives \\
+Available & accessible in the desired form when needed & online 24/7 \\
+Cost-effective & benefit exceeds cost of collecting it & not a \$1000 survey for a \$100 decision \\
+\end{tabularx}
+{\color{sub}\footnotesize The PPTX deck adds \textbf{exhaustive}: gather widely at first, then narrow like an upside-down triangle.}}{%
+\lead{Qualities of the system itself (78 Ka)}
+\begin{itemize}
+  \item \textbf{Reliability}: runs without failure; backups, recovery.
+  \item \textbf{Usability}: easy to learn and use.
+  \item \textbf{Security}: confidentiality, integrity, availability (Ch2).
+  \item \textbf{Performance}: response time, throughput.
+  \item \textbf{Scalability}: grows with users and data.
+  \item \textbf{Maintainability, flexibility}: easy to change as business changes.
+  \item \textbf{Interoperability}: works with other systems.
+\end{itemize}
+{\color{sub}\footnotesize \added{} for this list: the decks give only the information qualities.}
+\lead{Answer skeleton, [5]}
+\begin{itemize}
+  \item 1 line definition of IS.
+  \item 5--6 qualities, each 1 line $+$ example.
+  \item If ``components'' is also asked, list the six from 1.1 first.
+\end{itemize}}
+
+% ====================================================================
+\T{1.5 IS in functional areas}
+
+\Q{IS in functional areas; short notes on marketing IS, IS for inventory control, human resource IS}{\m{2}\m{3.5}}
+{\color{sub}\footnotesize \tF{4} \gap \yr{\texttt{\bo{69 Bh}}, \texttt{\bo{67 Mng}}, \texttt{\bo{66 Ma}}, \texttt{65 Ba}} \gap$\cdot$\gap all four are older-course papers; no CT 751 paper has asked it yet}
+
+\sbsr{0.46}{%
+\figT{ch1_functional_mis}
+{\color{sub}\footnotesize Functional MIS: each function draws on TPS data and produces scheduled, demand, exception and key-indicator reports (Joshi).}
+\lead{Finance and accounting IS}
+\begin{itemize}
+  \item Finance: cash management, budgeting, capital investment, financial forecasting.
+  \item Accounting: general ledger, receivables, payables, payroll, depreciation.
+\end{itemize}
+\lead{Manufacturing / production IS}
+\begin{itemize}
+  \item Product design (CAD), production planning and scheduling, MRP, quality control, facilities maintenance.
+\end{itemize}}{%
+\lead{Marketing IS (short note)}
+\begin{itemize}
+  \item Supports identifying customers, their needs, developing and promoting products, selling.
+  \item Sub-systems: sales forecasting, market research, pricing, promotion and advertising, sales management and tracking, customer service.
+  \item Inputs: POS and order data, market surveys, competitor data.
+  \item Eg: CRM, loyalty-card analysis, online campaign analytics.
+\end{itemize}
+\lead{IS for inventory control (short note)}
+\begin{itemize}
+  \item Tracks stock levels, receipts, issues in real time (barcode, RFID).
+  \item Triggers reorder at the \textbf{reorder level}; order size by \textbf{EOQ}.
+  \item ABC analysis: tight control on the few high-value items.
+  \item Reports: stock-outs, slow-moving and excess stock, valuation.
+  \item Benefits: less capital tied in stock, fewer stock-outs. \added
+\end{itemize}
+\lead{Human resource IS (HRIS, short note)}
+\begin{itemize}
+  \item Attracts, develops and keeps the workforce.
+  \item Manpower planning, recruitment, employee records, training and development, performance appraisal, payroll and benefits.
+\end{itemize}}
+
+% ====================================================================
+\T{1.6 Information system architecture}
+
+\Q{Framework for information system architecture}{\m{3}\m{6}}
+{\color{sub}\footnotesize \tP{2} \gap \yr{\bo{81 Ch}, 73 Ma} \gap$\cdot$\gap 81 Ch pairs it with ``main qualities of IS'' (1.4) as [6+2]}
+
+\sbsr{0.55}{%
+\lead{Definition}
+\begin{itemize}
+  \item A \textbf{unifying framework} in which people with \textbf{different perspectives} organize and view the building blocks of an IS.
+  \item Each \textbf{stakeholder} has something ``at stake'' in the system's success, and a different view of it.
+\end{itemize}
+\lead{The four stakeholder views}
+\begin{itemize}
+  \item \textbf{System owners} $\rightarrow$ \textbf{scope}: purpose and vision, goals, costs and benefits.
+  \begin{itemize}
+    \item Pay for the system, set priorities and policies; usually middle or top managers.
+    \item Ask: what is it for, what will it cost, will benefits cover the cost?
+  \end{itemize}
+  \item \textbf{System users} $\rightarrow$ \textbf{requirements}: WHAT the system is and must do, independent of technology.
+  \begin{itemize}
+    \item Internal (clerical, managers), remote and mobile, external (customers, suppliers).
+  \end{itemize}
+  \item \textbf{System designers} $\rightarrow$ \textbf{design}: HOW it will be built with technology; files, databases, inputs, outputs, screens, networks.
+  \item \textbf{System builders} $\rightarrow$ \textbf{components}: the actual technical implementation; construct, test, deliver (eg application programmer).
+\end{itemize}
+\lead{System analyst}
+\begin{itemize}
+  \item Sits across all four: builds and validates owners' and users' views, keeps designers' and builders' views consistent with them.
+\end{itemize}}{%
+\vspace{0pt}\figISFramework\par
+{\color{sub}\footnotesize IS framework: four stakeholder views over four technology building blocks, the analyst spanning them (redrawn from the Ch1 deck).}
+\lead{Building blocks (bottom row)}
+\begin{itemize}
+  \item Data technology, software technology, interface technology, networking technology.
+\end{itemize}
+\lead{Answer skeleton, [6]}
+\begin{itemize}
+  \item Define IS architecture (1 line).
+  \item Draw the framework.
+  \item Four stakeholders: who, their view, their question.
+  \item Role of the analyst; the four technologies.
+\end{itemize}}
+
+% ====================================================================
+\T{1.7 Managing information system resources}
+
+\Q{Types of resources an IS professional has to manage}{\m{3}}
+{\color{sub}\footnotesize \yr{78 Ka}}
+
+\sbs{%
+\lead{IS resources}
+\begin{itemize}
+  \item \textbf{Hardware}: computers, servers, peripherals.
+  \item \textbf{Software}: system and application software, licences.
+  \item \textbf{Data / information}: databases, knowledge bases.
+  \item \textbf{Network}: telecommunications linking computers, portable and wearable devices.
+  \item \textbf{People}: end users and IS specialists.
+  \item \textbf{Procedures}: steps and policies for running the system.
+\end{itemize}}{%
+\lead{Benefits of managing them}
+\begin{itemize}
+  \item A context for IS resource decisions.
+  \item IS goals aligned with business goals.
+  \item Easier approval of IT capital investment.
+\end{itemize}
+\lead{Steps}
+\begin{enumerate}
+  \item Assess current information resources.
+  \item Set an IS vision.
+  \item Set an IT architecture for that vision.
+  \item Formulate an IS strategic plan to move from current state to the vision.
+  \item Formulate short-term operational IS plans from the strategic plan.
+\end{enumerate}}
+
+\Q{``Information is always costlier than hardware'': agree or disagree? Justify with an example}{\m{8}}
+{\color{sub}\footnotesize \tP{1} \gap \yr{\bo{75 Bh}} \gap$\cdot$\gap \added}
+
+\sbs{%
+\lead{Stand: agree, for almost every organization}
+\begin{itemize}
+  \item \textbf{Hardware is a commodity}: bought off the shelf, prices fall every year, replaced in days.
+  \item \textbf{Information is unique}: built over years (customer histories, designs, transactions); often cannot be bought back at any price.
+  \item \textbf{Its full cost is large}: collection, data entry, cleaning, storage, backup, security, staff, compliance.
+  \item \textbf{Cost of losing it} dwarfs the disk it sat on: lost sales, fines, lawsuits, reputation.
+  \item \textbf{Its value} drives decisions and competitive advantage; hardware only carries it.
+\end{itemize}
+\lead{Example}
+\begin{itemize}
+  \item A bank's database server fails: a new server costs a few lakh and arrives in a week.
+  \item The same bank loses its customer account records without backup: balances, loans and KYC cannot be rebuilt; the bank may not survive.
+\end{itemize}}{%
+\lead{The other side (show you weighed it)}
+\begin{itemize}
+  \item Capital-heavy settings (data centres, supercomputing, a new start-up) may spend more on hardware at first.
+  \item Low-value, short-lived information (temporary logs) can cost less than the device.
+\end{itemize}
+\lead{Conclusion}
+\begin{itemize}
+  \item Over its life, information costs and is worth more than the hardware; so it, not the hardware, is protected first (backup, security, Ch2).
+\end{itemize}
+\lead{Answer skeleton, [8]}
+\begin{itemize}
+  \item State the stand in one line.
+  \item 4--5 arguments, each with a reason.
+  \item One concrete example (the bank).
+  \item One counter-point, then the conclusion.
+\end{itemize}}
+
+% ====================================================================
+\T{1.8 Evolution of IS and emerging trends}
+
+\Q{Evolution of IS; IS evolving with contemporary technologies; emerging trends in IS development}{\m{3}\m{4}}
+{\color{sub}\footnotesize \yr{\bo{82 Ch}, \bo{76 Bh}} \gap$\cdot$\gap 76 Bh pairs it with ``why organizations need IS'' (1.1)}
+
+\sbsr{0.56}{%
+\lead{Evolution}
+\par\small
+\begin{tabularx}{\linewidth}{@{}L{1.4cm}L{2.2cm}X@{}}
+\hrow \thead{Period} & \thead{Era} & \thead{What changed} \\
+1950--60 & Electronic data processing (TPS) & repetitive, high-volume transactions, record keeping, accounting; helps workers \\
+1960--70 & Management reporting (MIS) & summarized reports for routine decisions; helps middle managers \\
+1970--80 & Decision support (DSS) & PCs; support for complex, non-routine decisions; helps senior managers \\
+1980--90 & Executive and end-user support (EIS, expert systems) & departmental computing, executives' own systems, stored expert knowledge \\
+1990--2000 & Knowledge management, global internetworking & internet, intranet, extranet, ERP, AI in business \\
+2000 on & E-business and e-commerce & web, mobile, tight integration across applications \\
+\end{tabularx}
+{\color{sub}\footnotesize The two decks label 1980--90 differently (EIS Vs strategic and end-user support); the dates agree.}}{%
+\lead{Emerging trends \added}
+\begin{itemize}
+  \item \textbf{Cloud and SaaS}: rent, do not own, infrastructure (Ch8).
+  \item \textbf{Mobile-first} and app-based services.
+  \item \textbf{Big data and analytics}: decisions from very large data (Ch4, Ch8).
+  \item \textbf{AI and machine learning}, now generative AI and chatbots.
+  \item \textbf{IoT}: sensors feeding IS in real time.
+  \item \textbf{Low-code / no-code} development by end users.
+  \item \textbf{Agile and DevOps}: continuous delivery.
+  \item \textbf{Zero-trust security} and privacy regulation.
+  \item \textbf{Blockchain} for shared, tamper-proof records.
+\end{itemize}}
