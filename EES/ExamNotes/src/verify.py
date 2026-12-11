@@ -212,6 +212,20 @@ chk("P13 farm", 200 * 0.85 * pw, "2921248.51")
 chk("P13 energy MWh", 200 * 0.85 * pw * 8760 / 1e6, "25590.14", tol=0.05)
 chk("P13 energy GWh", 200 * 0.85 * pw * 8760 / 1e9, "25.59")
 
+# ---- alternative method (EES Chapter 4 class notes)
+e_alt = 18 * 4 + 60 * 2 + 75 * 12
+chk("ALT load", e_alt, "1092")
+chk("ALT panels Wh", e_alt * 1.3, "1419.6")
+chk("ALT Wp", e_alt * 1.3 / 3.43, "413.88")
+chk("ALT modules", e_alt * 1.3 / 3.43 / 110, "3.76")
+chk("ALT inverter", (18 + 60 + 75) * 1.3, "198.9")
+chk("ALT battery", e_alt * 3 / (0.85 * 0.6 * 12), "535.29")
+chk("ALT controller", 4 * 7.5 * 1.3, "39")
+chk("ALT2 load", (2 * 18 + 2 * 60) * 6, "936")
+chk("ALT2 panel W", 40 * 0.75 * 0.81, "24.3")
+chk("ALT2 panel Wh", 40 * 0.75 * 0.81 * 8, "194.4")
+chk("ALT2 panels", 936 / 194.4, "4.81")
+
 if FAIL:
     print("\n".join(FAIL))
     sys.exit(f"{len(FAIL)} FAILED, {N_OK} ok")

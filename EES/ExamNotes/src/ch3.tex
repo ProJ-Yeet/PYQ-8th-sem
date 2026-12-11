@@ -560,7 +560,7 @@
 \lead{Components}
 \begin{itemize}
   \item PV array; controller (MPPT) or VFD/inverter for an AC pump.
-  \item Pump: submersible (borehole, deep well) or surface (shallow lift). DC or AC motor.
+  \item Pump: submersible (borehole, deep well) or surface (water within about 6 m / 20 ft). DC (BLDC) motor needs no inverter and is more efficient; an AC motor needs an inverter.
   \item \textbf{Storage tank} on high ground: stores water instead of a battery $\rightarrow$ gravity supply to taps at night.
 \end{itemize}
 \lead{Working}
@@ -588,6 +588,8 @@
   \item Output follows the sun: none at night, low in monsoon $\rightarrow$ needs a big tank.
   \item Limited by well yield and drawdown; deep lifts need large arrays.
   \item Needs trained technicians; pump and controller repairs are hard to get in remote areas.
+  \item Free water once installed $\rightarrow$ risk of over-pumping and \textbf{depleting groundwater}.
+  \item Still cheaper than extending a grid line (about USD 10{,}000--16{,}000 per km) to a small remote load.
 \end{itemize}}
 
 % ====================================================================
@@ -614,6 +616,8 @@
   \begin{itemize}
     \item 1 kg rice in a 12 V, 300 W DC rice cooker: about 166 Wh (15 Ah at 12 V), from a 200 Wp module, 4.5 h sun, 100 Ah battery.
     \item Induction is the most efficient: 2 L water to 94$^\circ$C takes 0.233 kWh (induction), 0.266 (infrared), 0.666 (coil heater).
+    \item Example system (Ch5 class notes): 2 $\times$ 250 Wp in parallel $\rightarrow$ charge controller $\rightarrow$ 24 V bank (2 $\times$ 12 V, 150 Ah in series) $\rightarrow$ circuit breaker $\rightarrow$ DC induction cooker (over 80\% efficient, no smoke or CO).
+    \item \textbf{ISEC} (insulated solar electric cooker) $=$ small panel $+$ resistive heater $+$ insulation: panel wired straight to a heater in a well-insulated box (rice hulls, straw, perlite); no battery, so cheap; slow cooking.
   \end{itemize}
 \end{itemize}}
 

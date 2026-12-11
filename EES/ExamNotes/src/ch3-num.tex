@@ -60,6 +60,34 @@
 
 {\color{sub}\footnotesize \textbf{Slide correction.} The worked example on Ch4 slides 29--32 (950 W for 24 h, 48 V, 3 days autonomy) puts one 12 V battery in the denominator: $C_B = 22800 \times 3/(12 \times 0.8 \times 0.8) = 8906.25$ Ah, then divides by 300 Ah and prints 59.375; the quotient is 29.6875. Sized at the system voltage, as above: $C_B = 22800 \times 3/(48 \times 0.64) = 2226.56$ Ah at 48 V, which is the same energy as 8906.25 Ah at 12 V. The same example sets $N_S = 48/17.7 = 2.71 \rightarrow 3$ from $V_{mp}$; three 12 V-nominal modules cannot fully charge a 48 V bank, so use $N_S = 48/12 = 4$.\par}
 
+\T{Alternative method: loss factor and panel generation factor (EES Chapter 4 class notes)}
+
+\sbs{%
+\lead{Steps}
+\begin{enumerate}
+  \item Load: $E = \sum(\text{W} \times \text{h})$ Wh/day; energy from panels $= 1.3\,E$ (system losses).
+  \item Array: $\text{Wp} = 1.3E/\text{PGF}$, PGF = panel generation factor of the site (3.43 in the textbook example; use the site's peak sun hours otherwise). Modules $=$ Wp$/P_{module}$, rounded up.
+  \item Inverter: 25--30\% above the total connected watts; more for motor starting.
+  \item Battery: $C_B = \dfrac{E \times N_A}{0.85 \times 0.6 \times V_{nom}}$ (0.85 battery loss, 0.6 DOD).
+  \item Controller: $1.3 \times (\text{strings} \times I_{sc})$.
+\end{enumerate}
+{\color{sub}\footnotesize Use this when the paper gives no derating or coulombic factor. Name the method and its factors in the answer; either method is accepted if stated.}}{%
+\lead{Worked example: lamp, fan, fridge on 12 V}
+\begin{itemize}
+  \item 18 W lamp 4 h, 60 W fan 2 h, 75 W fridge running 12 of 24 h; 110 Wp module ($I_{sc}$ 7.5 A); 3 days autonomy.
+  \item $E = 72 + 120 + 900 = $ \textbf{1092 Wh/day}; from panels $1092 \times 1.3 = $ \textbf{1419.6 Wh/day}.
+  \item Array $1419.6/3.43 = $ \textbf{413.88 Wp} $\rightarrow$ $413.88/110 = 3.76 \rightarrow$ \textbf{4 modules}.
+  \item Inverter: $(18+60+75) \times 1.3 = $ \textbf{198.9 W} $\rightarrow$ 250 W or more (fridge starting).
+  \item Battery: $1092 \times 3/(0.85 \times 0.6 \times 12) = $ \textbf{535.29 Ah} $\rightarrow$ 12 V, 600 Ah.
+  \item Controller: $4 \times 7.5 \times 1.3 = $ \textbf{39 A} $\rightarrow$ 40 A, 12 V.
+\end{itemize}
+\lead{Variant: operating factor (same notes, Example 2)}
+\begin{itemize}
+  \item 2 CFLs of 18 W $+$ 2 fans of 60 W for 6 h: $156 \times 6 = $ \textbf{936 Wh/day}.
+  \item One 40 Wp panel: $40 \times 0.75$ (operating factor) $\times 0.81$ (combined efficiency) $= $ \textbf{24.3 W}; $\times 8$ h $= $ \textbf{194.4 Wh/day}.
+  \item Panels $= 936/194.4 = 4.81 \rightarrow$ \textbf{5}.
+\end{itemize}}
+
 %=====================================================================
 \T{A. Solar PV system design}
 
