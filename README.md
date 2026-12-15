@@ -23,7 +23,7 @@ Each subject folder contains:
 - the scanned question papers the compilations were built from
 - `ocr/` — a verbatim transcription of every scanned paper, one archive per scan, with each paper's marks reconciled to its Full Marks
 
-`Syllabus/` holds each subject's syllabus as LaTeX, with its source noted at the top of the file.
+`Syllabus/` holds each subject's syllabus as LaTeX. The authority for all of them is the official TU curriculum, `Syllabus/TU_BEI_Curriculum_official_2026-12-11.pdf` ([source](https://portal.tu.edu.np/downloads/BEICurriculum-YearItoIV_2026_12_11_10_39_53.pdf)); each file's header says how it compares.
 
 ## Exam notes
 

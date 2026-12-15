@@ -32,22 +32,6 @@
   \node[isnote] at (5.4,-1.95) {medium to low head, large flow};
 \end{tikzpicture}}}
 
-% Biomass conversion routes (All Chapter Notes 3.5.2; Bikal sir syllabus line)
-\newcommand{\figChThreeBBiomass}{%
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[isgrp] (b) at (4.5,1.2) {Biomass};
-  \node[isgrp, text width=2.0cm] (t) at (0,0) {Thermo-chemical};
-  \node[isgrp, text width=2.0cm] (c) at (3,0) {Bio-chemical};
-  \node[isgrp, text width=2.0cm] (p) at (6,0) {Physio-chemical};
-  \node[isgrp, text width=2.0cm] (m) at (9,0) {Physical};
-  \node[isbox, text width=2.4cm] at (0,-1.25) {combustion $\rightarrow$ heat; pyrolysis $\rightarrow$ char, bio-oil, gas; gasification $\rightarrow$ producer gas / syngas; liquefaction $\rightarrow$ fuel oil};
-  \node[isbox, text width=2.4cm] at (3,-1.25) {anaerobic digestion $\rightarrow$ biogas (CH$_4$); fermentation $\rightarrow$ ethanol};
-  \node[isbox, text width=2.4cm] at (6,-1.25) {oil extraction (pressing) + transesterification $\rightarrow$ biodiesel};
-  \node[isbox, text width=2.4cm] at (9,-1.25) {chipping, drying, densification $\rightarrow$ briquettes, pellets};
-  \foreach \n in {t,c,p,m}{\draw[isarr] (b) -- (\n);}
-\end{tikzpicture}}}
-
 % PEM fuel cell (Bikal sir Ch3 session 3, p11; redrawn: deck image renders unlabelled)
 \newcommand{\figChThreeBPem}{%
 \resizebox{\linewidth}{!}{%

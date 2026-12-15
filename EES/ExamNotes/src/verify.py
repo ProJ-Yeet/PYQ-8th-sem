@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Independently recompute every published numerical answer in ch3-num.tex.
+"""Independently recompute every published numerical answer in ch3-num.tex and ch4-num.tex.
 
 Run from src\\:  python verify.py
 Each answer is recomputed from the problem statement and the stated
 assumptions, compared with the value the notes print, and that printed
-string is also looked up in ch3-num.tex so the page and this check cannot
+string is also looked up in those files so the page and this check cannot
 drift apart.
 """
 import math
@@ -12,7 +12,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEX = open(os.path.join(HERE, "ch3-num.tex"), encoding="utf8").read()
+TEX = "".join(open(os.path.join(HERE, f), encoding="utf8").read()
+              for f in ("ch3-num.tex", "ch4-num.tex"))
 
 N_OK = 0
 FAIL = []
@@ -27,7 +28,7 @@ def chk(label, got, printed, tol=None):
     if abs(got - want) > tol:
         FAIL.append(f"{label}: recomputed {got:.6f} but notes print {printed}")
     elif printed not in TEX:
-        FAIL.append(f"{label}: value {printed} not found in ch3-num.tex")
+        FAIL.append(f"{label}: value {printed} not found in ch3-num.tex / ch4-num.tex")
     else:
         N_OK += 1
 
@@ -184,33 +185,33 @@ chk("P7 NA=1 bank", c / 2, "1041.67")
 
 # ---- hydropower
 RHO_W, G = 1000, 9.81
-chk("P8 power W", RHO_W * G * 0.2 * 100 * 0.5, "98100")
+chk("Ch3 P1 power W", RHO_W * G * 0.2 * 100 * 0.5, "98100")
 p9 = RHO_W * G * 0.6 * 75 * 0.75
-chk("P9 power W", p9, "331087.5")
-chk("P9 energy kWh", p9 / 1000 * 300 * 24, "2383830")
-chk("P10 head", 2525 - 2500, "25")
+chk("Ch3 P2 power W", p9, "331087.5")
+chk("Ch3 P2 energy kWh", p9 / 1000 * 300 * 24, "2383830")
+chk("Ch3 P3 head", 2525 - 2500, "25")
 p10 = RHO_W * G * 0.1 * 25
-chk("P10 power W", p10, "24525")
-chk("P10 at 70%", 0.7 * p10 / 1000, "17.17")
+chk("Ch3 P3 power W", p10, "24525")
+chk("Ch3 P3 at 70%", 0.7 * p10 / 1000, "17.17")
 
 # ---- wind
 a11 = math.pi * 49 ** 2
-chk("P11 area", a11, "7542.96")
-chk("P11 power", 0.45 * 0.5 * 1.23 * a11 * 10 ** 3, "2087515.28")
-chk("P11 wind power", 0.5 * 1.23 * a11 * 1000, "4638922.84")
+chk("Ch3 P4 area", a11, "7542.96")
+chk("Ch3 P4 power", 0.45 * 0.5 * 1.23 * a11 * 10 ** 3, "2087515.28")
+chk("Ch3 P4 wind power", 0.5 * 1.23 * a11 * 1000, "4638922.84")
 a12 = math.pi * 62 ** 2
-chk("P12 area", a12, "12076.28")
-chk("P12 v3", 24 ** 3, "13824")
-chk("P12 power", 0.6 * 0.5 * 1.50 * a12 * 24 ** 3, "75124136.06")
-chk("P12 Betz", 16 / 27, "0.593", tol=0.0005)
+chk("Ch3 P5 area", a12, "12076.28")
+chk("Ch3 P5 v3", 24 ** 3, "13824")
+chk("Ch3 P5 power", 0.6 * 0.5 * 1.50 * a12 * 24 ** 3, "75124136.06")
+chk("Ch3 P5 Betz", 16 / 27, "0.593", tol=0.0005)
 a13 = math.pi * 3.5 ** 2
-chk("P13 area", a13, "38.48")
+chk("Ch3 P6 area", a13, "38.48")
 pw = 0.5 * 1.225 * a13 * 9 ** 3
-chk("P13 wind power", pw, "17183.81")
-chk("P13 generated", 0.85 * pw, "14606.24")
-chk("P13 farm", 200 * 0.85 * pw, "2921248.51")
-chk("P13 energy MWh", 200 * 0.85 * pw * 8760 / 1e6, "25590.14", tol=0.05)
-chk("P13 energy GWh", 200 * 0.85 * pw * 8760 / 1e9, "25.59")
+chk("Ch3 P6 wind power", pw, "17183.81")
+chk("Ch3 P6 generated", 0.85 * pw, "14606.24")
+chk("Ch3 P6 farm", 200 * 0.85 * pw, "2921248.51")
+chk("Ch3 P6 energy MWh", 200 * 0.85 * pw * 8760 / 1e6, "25590.14", tol=0.05)
+chk("Ch3 P6 energy GWh", 200 * 0.85 * pw * 8760 / 1e9, "25.59")
 
 # ---- alternative method (EES Chapter 4 class notes)
 e_alt = 18 * 4 + 60 * 2 + 75 * 12

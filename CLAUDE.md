@@ -126,6 +126,14 @@ expensive.
 10. **Rebuild, verify, then commit sources and PDFs together.** A `.tex` committed without
    its rebuilt `.pdf` leaves the published document stale.
 
+## Syllabus authority
+
+`Syllabus/TU_BEI_Curriculum_official_2026-12-11.pdf` (176 pp, text layer, Years I-IV) is the official TU curriculum and
+the truth for every chapter list, topic, hour and code; the user said so on 2026-12-15. Where a slide, a website or an
+older note disagrees, this PDF wins. Year IV Part I is p. 98 on, Part II p. 134 on. It prints marks per chapter only for
+EES; other subjects' chapter marks come from lecture slides. EES therefore uses the official 7 chapters plus Ch8 Extra
+(this replaced the 6-chapter EX 701 layout).
+
 ## Model routing
 
 Everything in this repo's recorded history ran on Opus in one thread: 18 sessions,

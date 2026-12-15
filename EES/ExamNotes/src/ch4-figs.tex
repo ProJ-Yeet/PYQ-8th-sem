@@ -1,48 +1,35 @@
-% Ch4 diagrams redrawn in TikZ (simple box diagrams; the user allowed
-% recreating these). Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+% Ch4 diagrams in TikZ. Styles isgrp/isbox/isnote/isline/isarr live in preamble.tex.
+% Macro names keep the chapter they were first drawn for (figs_tikz.py PNG names).
 
-% Emission hazard: sources -> pollutants -> scale of effect (Ch7 deck slides 7-12,
-% emission-hazards deck slides 7-13)
-\newcommand{\figChFourEmission}{%
+% Solar home system / institutional PV system (Ch4 deck p15, redrawn)
+\newcommand{\figChThreeSHS}{%
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \node[isgrp, text width=2.3cm] (s) at (0,2.2) {Sources};
-  \node[isbox, text width=2.3cm] (s1) at (0,1.3) {Vehicles (ICE exhaust)};
-  \node[isbox, text width=2.3cm] (s2) at (0,0.45) {Industry, brick kilns, thermal plants};
-  \node[isbox, text width=2.3cm] (s3) at (0,-0.45) {Households: firewood, dung, kerosene};
-  \node[isgrp, text width=2.6cm] (p) at (3.6,2.2) {Pollutants};
-  \node[isbox, text width=2.6cm, minimum height=2.5cm] (p1) at (3.6,0.42) {CO, CO$_2$, NO$_x$, SO$_2$\\ unburnt HC, VOCs\\ PM$_{2.5}$, PM$_{10}$\\ ground-level O$_3$\\ CH$_4$, CFCs, Pb, Hg};
-  \node[isgrp, text width=3.1cm] (e) at (7.3,2.2) {Effects};
-  \node[isbox, text width=3.1cm] (e1) at (7.3,1.3) {\textbf{Local}: direct toxins, respiratory and heart disease};
-  \node[isbox, text width=3.1cm] (e2) at (7.3,0.45) {\textbf{Regional}: smog, haze, acid rain};
-  \node[isbox, text width=3.1cm] (e3) at (7.3,-0.45) {\textbf{Global}: global warming, ozone depletion};
-  \foreach \a in {s1,s2,s3}{\draw[isarr] (\a.east) -- (p1.west |- \a.east);}
-  \foreach \b in {e1,e2,e3}{\draw[isarr] (p1.east |- \b.west) -- (\b.west);}
-\end{tikzpicture}}}
+  \node[isgrp, minimum width=1.6cm, minimum height=0.8cm] (pv) at (0,1.2) {PV array};
+  \node[isbox, minimum height=0.7cm] (jb) at (2.3,1.2) {Junction box\\+ fuse};
+  \node[isbox, minimum height=0.7cm] (cc) at (4.8,1.2) {Charge\\controller};
+  \node[isbox, minimum height=0.7cm] (bat) at (4.8,-0.4) {Battery bank};
+  \node[isbox, minimum height=0.7cm] (dc) at (7.4,1.2) {DC loads\\(LED, router)};
+  \node[isbox, minimum height=0.7cm] (inv) at (7.4,-0.4) {Inverter};
+  \node[isbox, minimum height=0.7cm] (ac) at (9.8,-0.4) {AC loads\\(TV, laptop)};
+  \draw[isarr] (pv) -- (jb);  \draw[isarr] (jb) -- (cc);
+  \draw[isarr, <->] (cc) -- (bat);  \draw[isarr] (cc) -- node[above, isnote] {switch} (dc);
+  \draw[isarr] (bat) -- (inv);  \draw[isarr] (inv) -- (ac);
+  \node[isnote] at (2.3,0.35) {array side: 3\% drop};
+  \node[isnote] at (7.4,2.0) {load side: 5\% drop};
+\end{tikzpicture}}\par}
 
-% Lead acid battery recycling (All Chapter Notes 4.2.6)
-\newcommand{\figChFourRecycle}{%
+% Rooftop / BTS PV system, 48 V DC load (Ch4 deck p29-31)
+\newcommand{\figChThreeBTS}{%
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-  \foreach \x/\n/\t in {0/a/{Collect used battery}, 2.2/b/{Separate plastic case}, 4.4/c/{Drain and neutralise acid},
-                        6.6/d/{Separate plastic, metallic lead, paste}, 8.8/e/{Reduce, refine, cast lead}}{%
-    \node[isbox, text width=1.75cm, minimum height=0.95cm] (\n) at (\x,0) {\t};}
-  \foreach \p/\q in {a/b, b/c, c/d, d/e}{\draw[isarr] (\p) -- (\q);}
-  \node[isnote] at (4.4,-0.85) {plastic $\rightarrow$ new cases \quad acid $\rightarrow$ neutralised or reused \quad lead $\rightarrow$ new plates (lead is about 99\% recyclable)};
-\end{tikzpicture}}}
-
-% Nuclear radiation: sources -> effects (Ch7 deck slides 21-24)
-\newcommand{\figChFourNuclear}{%
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}
-  \node[isgrp, text width=2.6cm] (r) at (0,0) {Ionising radiation\\ ($\alpha$, $\beta$, $\gamma$, neutrons)};
-  \node[isbox, text width=3.2cm] (som) at (4,0.7) {\textbf{Somatic}: body cells of the exposed person (burns, sickness, cancer, cataract)};
-  \node[isbox, text width=3.2cm] (gen) at (4,-0.7) {\textbf{Genetic}: sex cells $\rightarrow$ mutations passed to offspring};
-  \node[isbox, text width=2.4cm] (sh) at (7.6,0.7) {\textbf{Short term}: radiation sickness, WBC drop, death at high dose};
-  \node[isbox, text width=2.4cm] (lo) at (7.6,-0.7) {\textbf{Long term}: leukaemia, tumours, birth defects};
-  \draw[isarr] (r.east) -- (som.west);
-  \draw[isarr] (r.east) -- (gen.west);
-  \draw[isarr] (som.east) -- (sh.west);
-  \draw[isarr] (som.east) -- (lo.west);
-  \draw[isarr] (gen.east) -- (lo.west);
-\end{tikzpicture}}}
+  \node[isgrp, text width=2.1cm] (pv) at (0,0.8) {PV array\\ $N_s$ in series $\times$ $N_p$ strings};
+  \node[isbox, text width=1.7cm] (cc) at (3.0,0.8) {MPPT charge controller, 48 V};
+  \node[isbox, text width=1.9cm] (bat) at (3.0,-0.8) {48 V battery bank (4 $\times$ 12 V in series, strings in parallel)};
+  \node[isbox, text width=1.8cm] (bts) at (6.0,0.8) {BTS / telecom equipment, 48 V DC};
+  \node[isbox, text width=1.8cm] (inv) at (6.0,-0.8) {Inverter $\rightarrow$ AC lights, chargers};
+  \node[isbox, text width=1.4cm, dashed] (dg) at (0,-0.8) {backup DG or wind (hybrid)};
+  \draw[isarr] (pv) -- (cc); \draw[isarr, <->] (cc) -- (bat);
+  \draw[isarr] (cc) -- (bts); \draw[isarr] (bat) -- (inv);
+  \draw[isarr, dashed] (dg) -- (bat);
+\end{tikzpicture}}\par}

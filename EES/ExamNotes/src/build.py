@@ -25,9 +25,12 @@ TARGETS = {
     "ch2": ("ch2-standalone", "Ch2 - Energy Basics.pdf"),
     "ch3": ("ch3-standalone", "Ch3 - Renewable Energy Sources.pdf"),
     "ch3-num": ("ch3-num-standalone", "Ch3 - Renewable Energy Sources - Numerical Problems & Solutions.pdf"),
-    "ch4": ("ch4-standalone", "Ch4 - Environmental Impact of Energy Sources.pdf"),
-    "ch5": ("ch5-standalone", "Ch5 - Energy Storage.pdf"),
-    "ch6": ("ch6-standalone", "Ch6 - Case Studies.pdf"),
+    "ch4": ("ch4-standalone", "Ch4 - Application of RE Sources to Power Electronic Equipment.pdf"),
+    "ch4-num": ("ch4-num-standalone", "Ch4 - Application of RE Sources to Power Electronic Equipment - Numerical Problems & Solutions.pdf"),
+    "ch5": ("ch5-standalone", "Ch5 - Solar Electricity for Better Livelihood.pdf"),
+    "ch6": ("ch6-standalone", "Ch6 - Energy Storage.pdf"),
+    "ch7": ("ch7-standalone", "Ch7 - Environmental Impact of Energy Sources.pdf"),
+    "ch8": ("ch8-standalone", "Ch8 - Extra (old EX 701 topics).pdf"),
     # masters last: thin wrappers over the same chapter files
     "master": ("master", "Energy, Environment and Society - Complete Exam Notes.pdf"),
     "master-num": ("master-num", "Energy, Environment and Society - Complete Numerical Problems & Solutions.pdf"),
@@ -111,4 +114,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
